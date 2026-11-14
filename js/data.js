@@ -1,0 +1,1427 @@
+/* Kasu & Co: all site content. Edit this file to add or change projects.
+   It is plain JavaScript data, loaded before js/app.js. Nothing here needs a build step.
+
+   GROUPS    The four disciplines. The key letter is used in WORKS.
+   WORKS     One row per project, newest year first:
+             [year, name, group letter, one-line detail, icon key, slug]
+             The slug links the row to its page in PROJECTS, its dates in SPAN and its articles in PRESS.
+             Icon keys are drawn in js/app.js (search for "const ICON").
+   SPAN      Optional date range shown beside a project name, by slug.
+   PROJECTS  One page per slug:
+             f  facts shown at the top, as [label, value] pairs
+             t  intro text ("" for none)
+             l  YouTube link for a film ("" for none)
+             i  images, each ["file.webp", width, height, kind, caption]; the files live in img/p/
+                kinds: plan, section, elev, axo, 3d, built, ill, detail, mood (see KIND in js/app.js)
+             x  optional embedded sub-page (used by Hyderabad Farmhouse), xn its caption
+   PRESS     Magazine features by slug, each [publication, title, link, date]
+*/
+window.KASU = {};
+
+window.KASU.GROUPS = {s:'Set design',a:'Architecture',v:'Visualisation',e:'Experiences'};
+
+window.KASU.WORKS = [
+[2026,'Hyderabad Farmhouse','a','Farm destination, near Shamshabad · 5.25 acres · concept proposal','palm','hyderabad-farmhouse'],
+[2026,'Beta Builder','s','Invideo · Director Hridaye','vid','beta-builder'],
+[2026,'D Decor','s','Set designs · PD Anindya Choudhury (Bodo)','drape','d-decor'],
+[2026,'Kohler','s','Set designs · PD Twisha Pal','tap','kohler-26'],
+[2026,'Dabur','s','Set designs · PD Anindya Choudhury (Bodo)','leaf','dabur'],
+[2026,'Crocs','s','Set designs · PD Lavanya Grover','clog','crocs'],
+[2026,'Sobisco','s','Set designs · PD Lavanya Grover','biscuit','sobisco'],
+[2026,'Gym','s','Set designs · PD Lavanya Grover','dumbbell','gym'],
+[2026,'Tanishq','s','Set designs · PD Priya Ahluwalia','bangle','tanishq-26'],
+[2026,'Oreo','s','Set designs · PD Juhi Agarwal','cookie','oreo'],
+[2026,'Wagh Bakri','s','Set designs · PD Priya Ahluwalia','tea','wagh-bakri'],
+[2026,'Quaker','s','Ad · PD Priya Ahluwalia','bowl','quaker'],
+[2026,'Giva','s','Set designs · PD Arzoo Ali','necklace','giva'],
+[2026,'Mumbai Indians','s','Ad · PD Juhi Agarwal','stumps','mumbai-indians'],
+[2026,'Lakme','s','Ad · PD Anindya Choudhury (Bodo)','lipstick','lakme'],
+[2026,'Colgate','s','Ad · PD Anindya Choudhury (Bodo)','brush','colgate'],
+[2026,'Boiler Room × The Cathedral of Music','e','Designed by PD Nikita Jain for Altair events','cathedral','boiler-room'],
+[2026,'Red Bull Checkmate','e','Concept proposal for Potatoheads','king','checkmate'],
+[2026,'Red Bull Symphonic','e','Sunidhi Chauhan concert','notes','symphonic'],
+[2026,'Mood Indigo','e','Concept for IIT Mumbai','stage','mood-indigo'],
+[2026,'Belly of the Beast','e','Concept design and visualisation · by Adyam','jaw','belly-of-the-beast'],
+[2025,'Hatond Farmhouse','a','Architecture · ongoing','shed','hatond-farmhouse'],
+[2025,'Romalina Classic','a','Interiors','lamp','romalina-classic'],
+[2025,'Studio Tunnel Office','a','Office interiors, Khar, Mumbai','desk','studio-tunnel'],
+[2025,'Gera','s','Ad · PD Arzoo Ali','window','gera'],
+[2025,'TVS','s','Ad · PD Raveena Singh','scooter','tvs'],
+[2025,'Kohler','s','Ad · PD Anindya Choudhury (Bodo)','tap','kohler'],
+[2025,'Spicejet','s','Ad · PD Lavanya Grover','plane','spicejet'],
+[2025,'Serendipity: Tree of Life','e','Experiential art walk · Serendipity Arts Festival, Goa · PD Avyakta','tree','serendipity'],
+[2025,'Tanishq','s','Ad · PD Juhi Agarwal','ring','tanishq-25'],
+[2025,'JadeBlue Bespoke','s','Ad · PD Arzoo Ali','needle','jadeblue'],
+[2025,'Hettich','s','Ad · PD Daaku Aunties','drawers','hettich'],
+[2025,'Wellbeing Nutrition','s','Ad · PD Raveena Singh','pill','wellbeing-nutrition'],
+[2025,'Tata Capital','s','Ad · PD Arzoo Ali','coins','tata-capital'],
+[2025,'CMF','s','Ad · PD Arzoo Ali','buds','cmf'],
+[2025,'Plix','s','Ad · PD Arzoo Ali','jar','plix'],
+[2025,'Pilgrim','s','Set designs · PD Arzoo Ali','dropper','pilgrim'],
+[2025,'Dream 11','s','Ad · PD Arzoo Ali','bat','dream-11'],
+[2024,'Tide','s','Ad · PD Anindya Choudhury (Bodo)','washer','tide'],
+[2024,'Spotify','s','Ad · PD Arzoo Ali','phones','spotify'],
+[2024,'Asian Paints','s','Ad · 3D modelling and setting out · PD Dhara Jain','roller','asian-paints'],
+[2024,'Van Heusen','s','Ad · PD Raveena Singh','shirt','van-heusen'],
+[2024,'Aankhon Ki Gustakhiyan','s','Film · cottage and train sets · PD Daaku Aunties','train','aankhon-ki-gustakhiyan'],
+[2024,'Sarzameen','s','Film · turbine room sets · PD Daaku Aunties','turbine','sarzameen'],
+[2024,'E3','s','Plywood and veneer ad · PD Bhavani','ply','e3'],
+[2024,'Rendezvous Taj Event','s','Event · biophilic set · PD Lavanya Grover','leafarch','rendezvous-taj'],
+[2024,'Oppo','s','Phone ad · PD Arzoo Ali','phone','oppo'],
+[2024,'Cellecor','s','Ad · PD Arzoo Ali','watch','cellecor'],
+[2024,'Star Cement','s','Cement ad · PD Arzoo Ali','wall','star-cement'],
+[2024,'Netflix × 4700 BC','s','Popcorn ad · PD Arzoo Ali','popcorn','netflix-4700bc'],
+[2024,'Beardo','s','Evolution of Man artwork · PD Arzoo Ali','beard','beardo'],
+[2024,'Matunga Home','v','Interior renders','window','matunga-home'],
+[2023,'Olakh: T2 security area','a','Mumbai airport · 1,50,000 ft² · 2023 to ongoing · with MuseLAB','portal','olakh'],
+[2022,'SR Khar','a','High-rise facade, Mumbai · 2022 to ongoing · with MuseLAB','tower','sr-khar'],
+[2022,'Kulkarni Residence','a','Home, Nashik · 12,000 ft² · 2022 to ongoing · with MuseLAB','blocks','kulkarni'],
+[2022,'Shiloh 2.0','a','Resort villas and master plan, Igatpuri · 2022 to 2026 · with MuseLAB','villas','shiloh'],
+[2021,'Singhal Farmhouse','a','Home, Raipur · 12,000 ft² · 2021 to 2023 · with MuseLAB','farmhouse','singhal-farmhouse'],
+[2021,'3 Palm Trees','a','Holiday home, Khattalwada, Gujarat · 3,000 ft² · 2021 to 2024 · with MuseLAB','palms3','three-palm-trees'],
+[2021,'Tango Dreams','a','Flat interiors, Chembur · 1,800 ft² · 2021 to 2022 · with MuseLAB','armchair','tango-dreams'],
+[2020,'Hacienda','a','Home, Coimbatore · 12,000 ft² · 2020 to 2023 · with MuseLAB','hacienda','hacienda'],
+[2019,'Works for MZP','v','Interior and exterior renders · Doha','towers','mzp']
+];
+
+window.KASU.SPAN = {
+  "hyderabad-farmhouse": "2026",
+  "hatond-farmhouse": "2025–now",
+  "romalina-classic": "2025",
+  "studio-tunnel": "2025",
+  "olakh": "2023–now",
+  "sr-khar": "2022–now",
+  "kulkarni": "2022–now",
+  "shiloh": "2022–2026",
+  "singhal-farmhouse": "2021–2023",
+  "three-palm-trees": "2021–2024",
+  "tango-dreams": "2021–2022",
+  "hacienda": "2020–2023"
+};
+
+window.KASU.PROJECTS = {
+  "three-palm-trees": {
+    "f": [
+      ["Year", "2021 to 2024"],
+      ["Sector", "Residential, holiday home"],
+      ["Location", "Khattalwada, Valsad district, Gujarat"],
+      ["Area", "3,000 ft²"],
+      ["Services", "Architecture and interiors"],
+      ["Architects", "MuseLAB"],
+      ["Role", "Junior Architect"],
+      ["Design", "A neglected village cottage rebuilt on new foundations as a holiday home. Two blocks, one for living and dining and one for three bedrooms, are joined by a breezeway that brings in light and cross-ventilation. The three palms on the plot were kept and built around, with wood-framed windows, geometric mullions, local timber and Khattalwadi textiles."],
+      ["Photographs", "Ekansh Goel"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "studio-tunnel": {
+    "f": [
+      ["Year", "2025"],
+      ["Type", "Office interiors"],
+      ["Location", "Khar, Mumbai"],
+      ["Client", "Studio Tunnel"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "beta-builder": {
+    "f": [
+      ["Year", "2026"],
+      ["Client", "Invideo"],
+      ["Director", "Hridaye"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "d-decor": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Anindya Choudhury (Bodo)"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "kohler-26": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Twisha Pal"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "dabur": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Anindya Choudhury (Bodo)"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "hatond-farmhouse": {
+    "f": [
+      ["Year", "2025 to ongoing"],
+      ["Type", "Architecture"],
+      ["Status", "Ongoing"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "romalina-classic": {
+    "f": [
+      ["Year", "2025"],
+      ["Type", "Interiors"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "hyderabad-farmhouse": {
+    "x": "hf/index.html",
+    "xn": "The animated proposal, 26 slides. Use the arrows under the picture or your keyboard to move through it, and the button at the right of the bar for full screen.",
+    "f": [
+      ["Year", "2026"],
+      ["Type", "Concept proposal, October 2026"],
+      ["Location", "Near Shamshabad, Hyderabad"],
+      ["Site", "5.25 acres, a triangle 292 m from tip to tip, entered at its west corner, plus a parking plot for about 65 cars"],
+      ["Existing", "An old orchard of 90 to 105 fruit trees, about 50 of them mango, a row of 13 palms, four sheds and a stream"],
+      ["Programme", "Covered court and padel court, a lawn for 300 to 400 guests, a hall for about 300, a 70-cover café, produce house, learning garden, six farmhouses with 16 bedrooms, two walled pools, animal yard, fish pond, kitchen garden and polyhouse"],
+      ["Layouts", "Three concepts for one programme: A layered, B palm avenue, C shared square"],
+      ["Phasing", "2027 courts and the farm, 2028 lawn and café, 2030 hall and pools, 2032 the homes"],
+      ["Stage", "Concept. No boundary, tree or level survey yet, so all areas are concept-stage figures"]
+    ],
+    "t": "",
+    "l": "",
+    "i": []
+  },
+
+  "beardo": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Evolution of Man Artwork for a hair product commercial"],
+      ["Role", "AI Artwork Creation"],
+      ["Duration", "1 day"],
+      ["Medium", "Mid Journey"],
+      ["Film title", "Redefining Grooming For Modern Man | Evolution Theory | Hrithik Roshan | Beardo"],
+      ["YouTube channel", "Beardo"],
+      ["Film released", "23 Dec 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=Xlxa0NFjadM",
+    "i": [
+      ["beardo-01.webp", 1280, 341, "3d", ""]
+    ]
+  },
+
+  "netflix-4700bc": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Set Design for a Popcorn Commercial"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "4 days"],
+      ["Medium", "SketchUp, ProCreate"],
+      ["Film title", "Karan's Watch Party | 4700BC x Netflix | Best Enjoyed Together"],
+      ["YouTube channel", "Netflix India"],
+      ["Film released", "4 Sep 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=hDiBL2e-5EU",
+    "i": [
+      ["netflix-4700bc-01.webp", 1280, 589, "3d", ""],
+      ["netflix-4700bc-02.webp", 1260, 581, "3d", ""],
+      ["netflix-4700bc-03.webp", 1260, 581, "3d", ""],
+      ["netflix-4700bc-04.webp", 1260, 581, "3d", ""]
+    ]
+  },
+
+  "star-cement": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs for a Cement Commercial"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "3 days"],
+      ["Medium", "SketchUp, ProCreate"],
+      ["Film title", "Har Ghar Mein Star - Riyan Parag"],
+      ["YouTube channel", "Star Cement"],
+      ["Film released", "4 Oct 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=Hgv9G0Y9YHc",
+    "i": [
+      ["star-cement-01.webp", 1280, 589, "3d", ""],
+      ["star-cement-02.webp", 1280, 589, "3d", ""],
+      ["star-cement-03.webp", 1280, 589, "3d", ""],
+      ["star-cement-04.webp", 1280, 589, "3d", ""]
+    ]
+  },
+
+  "cellecor": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["cellecor-01.webp", 1280, 853, "3d", ""],
+      ["cellecor-02.webp", 1280, 853, "3d", ""],
+      ["cellecor-03.webp", 1280, 853, "3d", ""],
+      ["cellecor-04.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "oppo": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs for a Phone Commercial"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "3 days"],
+      ["Medium", "SketchUp"],
+      ["Film title", "From dull to dazzling — the new OPPO F27 5G truly knows how to set the mood!"],
+      ["YouTube channel", "OPPO India"],
+      ["Film released", "23 Aug 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=WIou8ZCsWZg",
+    "i": [
+      ["oppo-01.webp", 1280, 589, "3d", ""],
+      ["oppo-02.webp", 1280, 589, "3d", ""],
+      ["oppo-03.webp", 1280, 861, "3d", ""],
+      ["oppo-04.webp", 1280, 590, "3d", ""]
+    ]
+  },
+
+  "rendezvous-taj": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Lavanya Grover"],
+      ["Brief", "Set Design with Conceptual Biophilic Elements"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "5 days"],
+      ["Medium", "SketchUp, ProCreate"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["rendezvous-taj-01.webp", 1260, 709, "3d", ""],
+      ["rendezvous-taj-02.webp", 1280, 720, "3d", ""],
+      ["rendezvous-taj-03.webp", 1260, 709, "3d", ""],
+      ["rendezvous-taj-04.webp", 1280, 720, "3d", ""]
+    ]
+  },
+
+  "e3": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Bhavani"],
+      ["Brief", "Plywood / Veneer Commercial"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "3 days"],
+      ["Medium", "SketchUp"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["e3-01.webp", 1260, 581, "3d", ""],
+      ["e3-02.webp", 1280, 589, "3d", ""],
+      ["e3-03.webp", 1280, 589, "3d", ""]
+    ]
+  },
+
+  "sarzameen": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Daaku Aunties"],
+      ["Brief", "Set Designs for a Turbine Room"],
+      ["Role", "3D Design, Drawings"],
+      ["Duration", "22 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["sarzameen-01.webp", 1261, 581, "3d", ""],
+      ["sarzameen-02.webp", 1280, 589, "3d", ""],
+      ["sarzameen-03.webp", 1261, 581, "3d", ""],
+      ["sarzameen-04.webp", 1280, 591, "3d", ""]
+    ]
+  },
+
+  "aankhon-ki-gustakhiyan": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Daaku Aunties"],
+      ["Brief", "Set Designs for a cottage and train set"],
+      ["Role", "3D Design, Drawings"],
+      ["Duration", "30 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["aankhon-ki-gustakhiyan-01.webp", 1280, 589, "3d", ""],
+      ["aankhon-ki-gustakhiyan-02.webp", 1280, 589, "3d", ""],
+      ["aankhon-ki-gustakhiyan-03.webp", 1280, 589, "3d", ""],
+      ["aankhon-ki-gustakhiyan-04.webp", 1260, 581, "3d", ""],
+      ["aankhon-ki-gustakhiyan-05.webp", 1280, 589, "3d", ""],
+      ["aankhon-ki-gustakhiyan-06.webp", 1260, 581, "3d", ""],
+      ["aankhon-ki-gustakhiyan-07.webp", 1260, 581, "3d", ""],
+      ["aankhon-ki-gustakhiyan-08.webp", 1260, 581, "3d", ""]
+    ]
+  },
+
+  "van-heusen": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Raveena Singh"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["van-heusen-01.webp", 1280, 591, "3d", ""],
+      ["van-heusen-02.webp", 945, 1260, "3d", ""],
+      ["van-heusen-03.webp", 1280, 591, "3d", ""]
+    ]
+  },
+
+  "asian-paints": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Dhara Jain"],
+      ["Brief", "Assisting team in modelling of 3D Set Designs, Setting Out Plan"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "1.5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Ultima Protek - \"The Safe House\" Powered by Graphene ft Ranbir Kapoor | Teaser"],
+      ["YouTube channel", "Asian Paints"],
+      ["Film released", "21 Nov 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=bWUOnbLtkZ8",
+    "i": [
+      ["asian-paints-01.webp", 1280, 577, "axo", ""],
+      ["asian-paints-02.webp", 1280, 577, "axo", ""]
+    ]
+  },
+
+  "spotify": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "SPOTIFY ORRY X URFI"],
+      ["YouTube channel", "Pranay Shedge"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=w0v1jGybJg0",
+    "i": [
+      ["spotify-01.webp", 1280, 720, "3d", ""],
+      ["spotify-02.webp", 1280, 720, "3d", ""],
+      ["spotify-03.webp", 1280, 720, "3d", ""]
+    ]
+  },
+
+  "tide": {
+    "f": [
+      ["Year", "2024"],
+      ["Production designer", "Anindya Choudhury (Bodo)"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["tide-01.webp", 1280, 720, "3d", ""],
+      ["tide-02.webp", 1275, 717, "3d", ""]
+    ]
+  },
+
+  "dream-11": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["dream-11-01.webp", 1280, 720, "3d", ""]
+    ]
+  },
+
+  "pilgrim": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "3 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Jennifer's Favorite Face Serum | Pilgrim 10% Vitamin C Serum"],
+      ["YouTube channel", "Pilgrim"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=OSKRc2Tzmx4",
+    "i": [
+      ["pilgrim-01.webp", 1111, 625, "3d", ""],
+      ["pilgrim-02.webp", 1272, 716, "3d", ""],
+      ["pilgrim-03.webp", 1272, 716, "3d", ""],
+      ["pilgrim-04.webp", 1272, 716, "3d", ""]
+    ]
+  },
+
+  "plix": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Plix ACV | Shehnaaz Gill x Plix | Weight Loss Ka Big Boss"],
+      ["YouTube channel", "Plix TV"],
+      ["Film released", "17 Jun 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=KNMwIoc7L2w",
+    "i": [
+      ["plix-01.webp", 1272, 716, "3d", ""],
+      ["plix-02.webp", 1111, 625, "3d", ""],
+      ["plix-03.webp", 1272, 716, "3d", ""],
+      ["plix-04.webp", 1272, 716, "3d", ""]
+    ]
+  },
+
+  "cmf": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "3 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Introducing CMF Phone 2 Pro - Wonderful by design"],
+      ["YouTube channel", "CMF"],
+      ["Film released", "2 May 2025"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=fvpb6P0bkB8",
+    "i": [
+      ["cmf-01.webp", 1271, 715, "3d", ""],
+      ["cmf-02.webp", 1271, 950, "3d", ""],
+      ["cmf-03.webp", 1271, 715, "3d", ""],
+      ["cmf-04.webp", 1271, 715, "3d", ""],
+      ["cmf-05.webp", 1271, 715, "3d", ""],
+      ["cmf-06.webp", 1271, 715, "3d", ""],
+      ["cmf-07.webp", 1271, 715, "3d", ""],
+      ["cmf-08.webp", 1271, 715, "3d", ""]
+    ]
+  },
+
+  "tata-capital": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "5 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["tata-capital-01.webp", 1110, 624, "3d", ""],
+      ["tata-capital-02.webp", 1110, 624, "3d", ""],
+      ["tata-capital-03.webp", 1110, 624, "3d", ""],
+      ["tata-capital-04.webp", 1110, 624, "3d", ""]
+    ]
+  },
+
+  "wellbeing-nutrition": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Raveena Singh"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "1 day"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Slow Release Supplements. Designed for Better Absorption."],
+      ["YouTube channel", "Wellbeing Nutrition"],
+      ["Film released", "29 Aug 2025"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=Z-wH69l0RWM",
+    "i": [
+      ["wellbeing-nutrition-01.webp", 1024, 1024, "3d", ""],
+      ["wellbeing-nutrition-02.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "hettich": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Daaku Aunties"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "10 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "#FeelTheMagic in your Home with Hettich's Youngest Magician"],
+      ["YouTube channel", "Hettich India"],
+      ["Film released", "9 Sep 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=pe9ICMILwX0",
+    "i": [
+      ["hettich-01.webp", 1260, 709, "3d", ""],
+      ["hettich-02.webp", 1260, 709, "3d", ""],
+      ["hettich-03.webp", 1260, 709, "3d", ""],
+      ["hettich-04.webp", 1260, 709, "3d", ""]
+    ]
+  },
+
+  "jadeblue": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "3 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "JadeBlue Bespoke | JB x JB | What You Wear Matters | Jasprit Bumrah x JadeBlue"],
+      ["YouTube channel", "JadeBlue Lifestyle"],
+      ["Film released", "7 Dec 2025"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=A9BCkLcuB_U",
+    "i": [
+      ["jadeblue-01.webp", 1260, 1260, "3d", ""],
+      ["jadeblue-02.webp", 1260, 1260, "3d", ""],
+      ["jadeblue-03.webp", 1101, 619, "3d", ""],
+      ["jadeblue-04.webp", 1101, 619, "3d", ""],
+      ["jadeblue-05.webp", 1101, 619, "3d", ""],
+      ["jadeblue-06.webp", 1101, 619, "3d", ""]
+    ]
+  },
+
+  "tanishq-25": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Juhi Agarwal"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Tanishq Festival of Diamonds | Ananya Panday | Give Wings to the Girl Within"],
+      ["YouTube channel", "TanishqJewellery"],
+      ["Film released", "7 Jan 2026"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=cZqwsd0QYdY",
+    "i": [
+      ["tanishq-25-01.webp", 1280, 853, "3d", ""],
+      ["tanishq-25-02.webp", 1280, 853, "3d", ""],
+      ["tanishq-25-03.webp", 1280, 853, "3d", ""],
+      ["tanishq-25-04.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "serendipity": {
+    "f": [
+      ["Year", "December 2025"],
+      ["Festival", "Serendipity Arts Festival 2025, the 10th edition, Panaji, Goa"],
+      ["Installation", "What Does Loss Taste Like?, a 30 minute multisensory walk through food in the India of 2100"],
+      ["By", "Chef Thomas Zacharias and The Locavore, with Immerse and Quasar Thakore Padamsee"],
+      ["Venue", "Directorate of Accounts, Panaji"],
+      ["Dates", "14 to 21 December 2025"],
+      ["Production designer", "Avyakta"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["serendipity-01.webp", 1280, 853, "3d", ""],
+      ["serendipity-02.webp", 1280, 853, "3d", ""],
+      ["serendipity-03.webp", 1024, 1024, "3d", ""],
+      ["serendipity-04.webp", 1280, 853, "3d", ""],
+      ["serendipity-05.webp", 853, 1280, "3d", ""],
+      ["serendipity-06.webp", 853, 1280, "3d", ""],
+      ["serendipity-07.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "spicejet": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Lavanya Grover"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Kripiya Dhyaan DJ | SpiceJet x Malaika Arora | Hip Hop India Season 2"],
+      ["YouTube channel", "SpiceJet"],
+      ["Film released", "22 May 2025"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=YAJZ6sAVko4",
+    "i": [
+      ["spicejet-01.webp", 1110, 624, "3d", ""],
+      ["spicejet-02.webp", 1271, 715, "3d", ""],
+      ["spicejet-03.webp", 1271, 715, "3d", ""],
+      ["spicejet-04.webp", 1110, 624, "3d", ""]
+    ]
+  },
+
+  "kohler": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Anindya Choudhury (Bodo)"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "The Moment After The Moment."],
+      ["YouTube channel", "KOHLER India"],
+      ["Film released", "30 Dec 2025"]
+    ],
+    "t": "",
+    "l": "https://youtu.be/tN4UhcaJmto?si=XYRLndJNoixO3gw3",
+    "i": [
+      ["kohler-01.webp", 1036, 582, "3d", ""],
+      ["kohler-02.webp", 1171, 658, "3d", ""],
+      ["kohler-03.webp", 1171, 658, "3d", ""],
+      ["kohler-04.webp", 1280, 720, "3d", ""],
+      ["kohler-05.webp", 1198, 674, "3d", ""],
+      ["kohler-06.webp", 1048, 589, "3d", ""],
+      ["kohler-07.webp", 1048, 589, "3d", ""],
+      ["kohler-08.webp", 1048, 589, "3d", ""]
+    ]
+  },
+
+  "gera": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Arzoo Ali"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Gera X Hrithik Roshan Wellness Teaser"],
+      ["YouTube channel", "Real Estate Update"],
+      ["Film released", "22 Apr 2026"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=t3htXSUb-2Q",
+    "i": [
+      ["gera-01.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "tvs": {
+    "f": [
+      ["Year", "2025"],
+      ["Production designer", "Raveena Singh"],
+      ["Brief", "Multiple Set Designs"],
+      ["Role", "Artist Impressions, Layouts"],
+      ["Duration", "1 day"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "All New TVS Raider iGO - Fastest 125cc motorcycle in segment"],
+      ["YouTube channel", "TVS Raider"],
+      ["Film released", "24 Oct 2024"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=WSL48miOLBk",
+    "i": [
+      ["tvs-01.webp", 1262, 581, "3d", ""],
+      ["tvs-02.webp", 1260, 581, "3d", ""],
+      ["tvs-03.webp", 1260, 581, "3d", ""]
+    ]
+  },
+
+  "colgate": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Anindya Choudhury (Bodo)"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "1 day"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Colgate Visible White Purple | The Beauty Secret | Hindi"],
+      ["YouTube channel", "Colgate India"],
+      ["Film released", "12 Feb 2026"]
+    ],
+    "t": "",
+    "l": "https://youtu.be/IuukMB96fe0?si=500MI-NSgLqz8Lkk",
+    "i": [
+      ["colgate-01.webp", 1048, 589, "3d", ""],
+      ["colgate-02.webp", 1198, 674, "3d", ""],
+      ["colgate-03.webp", 1198, 674, "3d", ""],
+      ["colgate-04.webp", 1048, 589, "3d", ""]
+    ]
+  },
+
+  "lakme": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Anindya Choudhury (Bodo)"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "1 day"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["lakme-01.webp", 1280, 853, "3d", ""],
+      ["lakme-02.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "mumbai-indians": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Juhi Agarwal"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2.5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Inko sab pata hai… inhe fans kaise bulayein? Yeh toh humaare #FansNahiFam hai | #MumbaiIndians"],
+      ["YouTube channel", "Mumbai Indians"],
+      ["Film released", "28 Mar 2026"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=xdqOKn-PsCQ",
+    "i": [
+      ["mumbai-indians-01.webp", 1280, 853, "3d", ""],
+      ["mumbai-indians-02.webp", 1280, 853, "3d", ""],
+      ["mumbai-indians-03.webp", 1280, 853, "3d", ""],
+      ["mumbai-indians-04.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "giva": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Arzoo Ali"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Stepping into a new chapter with pieces that make my heart sing"],
+      ["YouTube channel", "GIVA"],
+      ["Film released", "22 May 2026"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=JDsrAuph-ZY",
+    "i": [
+      ["giva-01.webp", 1280, 853, "3d", ""],
+      ["giva-02.webp", 1280, 853, "3d", ""],
+      ["giva-03.webp", 1280, 853, "3d", ""],
+      ["giva-04.webp", 1280, 853, "3d", ""],
+      ["giva-05.webp", 1280, 853, "3d", ""],
+      ["giva-06.webp", 1280, 853, "3d", ""],
+      ["giva-07.webp", 853, 1280, "3d", ""],
+      ["giva-08.webp", 853, 1280, "3d", ""]
+    ]
+  },
+
+  "quaker": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Priya Ahluwalia"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2.5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Quaker Oats | Protein and Fibre in one bowl | Hindi"],
+      ["YouTube channel", "QuakerIndia"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=uFIY2NHCvWM",
+    "i": [
+      ["quaker-01.webp", 1108, 623, "3d", ""],
+      ["quaker-02.webp", 1108, 623, "3d", ""],
+      ["quaker-03.webp", 1108, 623, "3d", ""],
+      ["quaker-04.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "wagh-bakri": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Priya Ahluwalia"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2.5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Itti Si Wagh Bakri, Itti Kadak Swaad-bhari! | Wagh Bakri Tea New Campaign | Hindi | 25 Secs"],
+      ["YouTube channel", "WaghBakri"],
+      ["Film released", "16 Jun 2026"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=OSmb-8JJWus",
+    "i": [
+      ["wagh-bakri-01.webp", 1280, 853, "3d", ""],
+      ["wagh-bakri-02.webp", 1280, 853, "3d", ""],
+      ["wagh-bakri-03.webp", 1280, 853, "3d", ""],
+      ["wagh-bakri-04.webp", 1280, 853, "3d", ""],
+      ["wagh-bakri-05.webp", 1280, 853, "3d", ""]
+    ]
+  },
+
+  "oreo": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Juhi Agarwal"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "The All-New Oreo Golden!"],
+      ["YouTube channel", "Oreo India"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=rTPqAzf_PUg",
+    "i": [
+      ["oreo-01.webp", 1280, 519, "3d", ""]
+    ]
+  },
+
+  "tanishq-26": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Priya Ahluwalia"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "5 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Tanishq Festival of Diamonds | Ananya Panday | Make Every Moment Sparkle Brighter"],
+      ["YouTube channel", "TanishqJewellery"],
+      ["Film released", "21 Jul 2026"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=HgD4k2IWn48",
+    "i": [
+      ["tanishq-26-01.webp", 1280, 613, "3d", ""],
+      ["tanishq-26-02.webp", 1280, 832, "3d", ""]
+    ]
+  },
+
+  "gym": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Lavanya Grover"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["gym-01.webp", 1280, 626, "3d", ""]
+    ]
+  },
+
+  "sobisco": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Lavanya Grover"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "2.5 days"],
+      ["Medium", "SketchUp, Layout"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["sobisco-01.webp", 1280, 960, "3d", ""],
+      ["sobisco-02.webp", 1280, 624, "3d", ""],
+      ["sobisco-03.webp", 1280, 619, "3d", ""]
+    ]
+  },
+
+  "crocs": {
+    "f": [
+      ["Year", "2026"],
+      ["Production designer", "Lavanya Grover"],
+      ["Brief", "Set Designs"],
+      ["Role", "3D Design, Layouts"],
+      ["Duration", "4 days"],
+      ["Medium", "SketchUp, Layout"],
+      ["Film title", "Monsoon Ready With Crocs feat. Rashmika Mandanna"],
+      ["YouTube channel", "Crocs India"],
+      ["Film released", "17 Jun 2026"]
+    ],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=RI0rdO5H5sw",
+    "i": [
+      ["crocs-01.webp", 1280, 602, "3d", ""],
+      ["crocs-02.webp", 1280, 613, "3d", ""],
+      ["crocs-03.webp", 1280, 862, "3d", ""],
+      ["crocs-04.webp", 1280, 615, "3d", ""]
+    ]
+  },
+
+  "hacienda": {
+    "f": [
+      ["Year", "2020 to 2022, completed 2023"],
+      ["Sector", "Residential, home"],
+      ["Location", "Coimbatore, Tamil Nadu"],
+      ["Area", "12,000 ft²"],
+      ["Services", "Design (architecture and interiors), design execution and co-ordination"],
+      ["Architects", "MuseLAB"],
+      ["Role", "Junior Architect"],
+      ["Design", "A home drawn from the Spanish hacienda and laid out to Manaiyadi Shastram, the traditional South Indian rules for sizing and placing rooms. Its pool lounge runs 77 feet under a mosaic vault and sweeping arches."],
+      ["Design team", "Jasem Pirani, Huzefa Rangwala, Sohan Kadam, Aishwarya Lakhani, Idrees Kasu"],
+      ["Consultants", "Archetype (structure), LightAlive (lighting), Enersave Solutions (HVAC)"],
+      ["Photographs", "Ishita Sitwala"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["hacienda-01.webp", 1280, 853, "built", ""],
+      ["hacienda-02.webp", 2000, 1302, "plan", "Ground floor plan"],
+      ["hacienda-03.webp", 2000, 1250, "plan", "First floor plan"],
+      ["hacienda-04.webp", 1280, 720, "3d", ""],
+      ["hacienda-05.webp", 1280, 960, "built", "Under construction"],
+      ["hacienda-06.webp", 1280, 720, "3d", ""],
+      ["hacienda-07.webp", 1280, 720, "3d", ""],
+      ["hacienda-08.webp", 1280, 720, "3d", ""],
+      ["hacienda-09.webp", 1280, 720, "3d", ""],
+      ["hacienda-10.webp", 1280, 853, "built", ""],
+      ["hacienda-11.webp", 1280, 968, "built", ""],
+      ["hacienda-12.webp", 853, 1280, "built", ""],
+      ["hacienda-13.webp", 1280, 853, "built", ""],
+      ["hacienda-14.webp", 921, 1280, "built", ""],
+      ["hacienda-15.webp", 852, 1280, "built", ""],
+      ["hacienda-16.webp", 854, 1280, "built", ""],
+      ["hacienda-17.webp", 854, 1280, "built", ""],
+      ["hacienda-18.webp", 809, 1280, "built", ""],
+      ["hacienda-19.webp", 853, 1280, "built", ""],
+      ["hacienda-20.webp", 824, 1280, "built", ""],
+      ["hacienda-21.webp", 771, 1280, "built", ""],
+      ["hacienda-22.webp", 853, 1280, "built", ""],
+      ["hacienda-23.webp", 853, 1280, "built", ""],
+      ["hacienda-24.webp", 853, 1280, "built", ""],
+      ["hacienda-25.webp", 960, 1280, "built", ""],
+      ["hacienda-26.webp", 1280, 895, "built", ""],
+      ["hacienda-27.webp", 894, 1280, "built", ""],
+      ["hacienda-28.webp", 924, 1280, "built", ""],
+      ["hacienda-29.webp", 1280, 711, "3d", ""],
+      ["hacienda-30.webp", 1280, 709, "3d", ""],
+      ["hacienda-31.webp", 1280, 720, "3d", ""],
+      ["hacienda-32.webp", 1280, 720, "3d", ""],
+      ["hacienda-33.webp", 1280, 720, "3d", ""],
+      ["hacienda-34.webp", 1280, 720, "3d", ""],
+      ["hacienda-35.webp", 1280, 723, "3d", ""],
+      ["hacienda-36.webp", 721, 1280, "3d", ""],
+      ["hacienda-37.webp", 720, 1280, "3d", ""],
+      ["hacienda-38.webp", 720, 1280, "3d", ""],
+      ["hacienda-39.webp", 1280, 720, "3d", ""],
+      ["hacienda-40.webp", 2000, 1415, "plan", "Interiors: lighting plan"],
+      ["hacienda-41.webp", 2000, 1413, "elev", "Interior elevations"],
+      ["hacienda-42.webp", 2000, 1413, "elev", "Interior elevations"]
+    ]
+  },
+
+  "tango-dreams": {
+    "f": [
+      ["Year", "2021 to 2022"],
+      ["Sector", "Residential, flat"],
+      ["Location", "Chembur, Mumbai"],
+      ["Area", "1,800 ft²"],
+      ["Services", "Design (interiors), design execution and co-ordination"],
+      ["Architects", "MuseLAB"],
+      ["Design", "A modern rustic flat for a family of three, planned over video calls during the pandemic. Knotty oak doors and dark oak ceiling rafters, sliding glass partitions between kitchen, dining and living, patterned tiles, and a guest room with a fold-away bed that doubles as a yoga and ballet room."],
+      ["Photographs", "Ishita Sitwala"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["tango-dreams-01.webp", 1280, 853, "built", ""],
+      ["tango-dreams-02.webp", 1413, 2000, "plan", "Floor plan"],
+      ["tango-dreams-03.webp", 853, 1280, "built", ""],
+      ["tango-dreams-04.webp", 1280, 854, "built", ""],
+      ["tango-dreams-05.webp", 853, 1280, "built", ""],
+      ["tango-dreams-06.webp", 853, 1280, "built", ""],
+      ["tango-dreams-07.webp", 1280, 852, "built", ""],
+      ["tango-dreams-08.webp", 853, 1280, "built", ""],
+      ["tango-dreams-09.webp", 854, 1280, "built", ""],
+      ["tango-dreams-10.webp", 807, 1280, "built", ""],
+      ["tango-dreams-11.webp", 854, 1280, "built", ""],
+      ["tango-dreams-12.webp", 853, 1280, "built", ""],
+      ["tango-dreams-13.webp", 841, 1280, "built", ""],
+      ["tango-dreams-14.webp", 854, 1280, "built", ""],
+      ["tango-dreams-15.webp", 854, 1280, "built", ""],
+      ["tango-dreams-16.webp", 853, 1280, "built", ""],
+      ["tango-dreams-17.webp", 853, 1280, "built", ""],
+      ["tango-dreams-18.webp", 853, 1280, "built", ""],
+      ["tango-dreams-19.webp", 853, 1280, "built", ""],
+      ["tango-dreams-20.webp", 854, 1280, "built", ""],
+      ["tango-dreams-21.webp", 960, 1280, "built", ""],
+      ["tango-dreams-22.webp", 853, 1280, "built", ""],
+      ["tango-dreams-23.webp", 835, 1280, "built", ""],
+      ["tango-dreams-24.webp", 853, 1280, "built", ""],
+      ["tango-dreams-25.webp", 2000, 1415, "plan", "Interiors: furniture layout"],
+      ["tango-dreams-26.webp", 2000, 1415, "plan", "Interiors: setting out plan"],
+      ["tango-dreams-27.webp", 2000, 1415, "plan", "Interiors: flooring plan"],
+      ["tango-dreams-28.webp", 2000, 1415, "plan", "Interiors: electrical plan"],
+      ["tango-dreams-29.webp", 2000, 1415, "detail", "Interiors: furniture details"]
+    ]
+  },
+
+  "singhal-farmhouse": {
+    "f": [
+      ["Year", "2021 to 2023"],
+      ["Published as", "The Three Stooges"],
+      ["Sector", "Residential, home"],
+      ["Location", "Raipur, Chhattisgarh"],
+      ["Area", "12,000 ft² on a 2 acre site"],
+      ["Services", "Design (architecture and interiors), design execution and co-ordination"],
+      ["Architects", "MuseLAB"],
+      ["Role", "Project Architect"],
+      ["Design", "Three structures on a lakefront site with lawns and a mango orchard: the main house, its forms tied together by vaults, a concrete outhouse across the garden, and a pavilion for entertaining, all linked by one long pool. Brick runs outside and in, under an ivory wash. Three bedrooms."],
+      ["Design team", "Huzefa Rangwala, Jasem Pirani, Idrees Kasu, Shikha Mehta, Sakina Kothawala, Bhakti Loonawat"],
+      ["Consultants", "Patel Structural Consultants (structure), SK MEP Consultants (MEP), RP Group (HVAC)"],
+      ["Photographs", "Avesh Gaur"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["singhal-farmhouse-01.webp", 1280, 720, "3d", ""],
+      ["singhal-farmhouse-02.webp", 1413, 2000, "plan", "Ground and first floor plans"],
+      ["singhal-farmhouse-03.webp", 1413, 2000, "plan", "Ground and first floor plans"],
+      ["singhal-farmhouse-04.webp", 1280, 720, "3d", ""],
+      ["singhal-farmhouse-05.webp", 1280, 720, "3d", ""],
+      ["singhal-farmhouse-06.webp", 1280, 960, "built", ""],
+      ["singhal-farmhouse-07.webp", 1280, 720, "3d", ""],
+      ["singhal-farmhouse-08.webp", 1280, 720, "3d", ""],
+      ["singhal-farmhouse-09.webp", 1280, 720, "3d", ""],
+      ["singhal-farmhouse-10.webp", 1280, 720, "3d", ""],
+      ["singhal-farmhouse-11.webp", 960, 1280, "built", ""],
+      ["singhal-farmhouse-12.webp", 960, 1280, "built", ""],
+      ["singhal-farmhouse-13.webp", 1202, 753, "3d", ""],
+      ["singhal-farmhouse-14.webp", 960, 1280, "built", ""],
+      ["singhal-farmhouse-15.webp", 960, 1280, "built", ""],
+      ["singhal-farmhouse-16.webp", 1280, 720, "3d", ""]
+    ]
+  },
+
+  "shiloh": {
+    "f": [
+      ["Year", "Feb 2022 to 2026, completed"],
+      ["Sector", "Hospitality, resort"],
+      ["Location", "Igatpuri, Maharashtra"],
+      ["Area", "6,00,000 ft²"],
+      ["Villas shown", "TH02 and TH03"],
+      ["Services", "Design (architecture, interiors and master plan), design execution and co-ordination"],
+      ["Role", "Project Architect, at MuseLAB"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["shiloh-01.webp", 1280, 720, "3d", ""],
+      ["shiloh-02.webp", 2000, 1413, "plan", "Entrance level plan"],
+      ["shiloh-03.webp", 2000, 1413, "plan", "Lower level floor plan"],
+      ["shiloh-04.webp", 1280, 719, "3d", ""],
+      ["shiloh-05.webp", 1280, 720, "3d", ""],
+      ["shiloh-06.webp", 1280, 720, "3d", ""],
+      ["shiloh-07.webp", 1280, 720, "3d", ""],
+      ["shiloh-08.webp", 1280, 720, "3d", ""],
+      ["shiloh-09.webp", 2000, 1413, "plan", "Architecture: centre line plan"],
+      ["shiloh-10.webp", 2000, 1413, "plan", "Architecture: landscape plan"],
+      ["shiloh-11.webp", 2000, 1413, "section", "Architecture: sections"],
+      ["shiloh-12.webp", 2000, 1413, "detail", "Architecture: details sheet"]
+    ]
+  },
+
+  "kulkarni": {
+    "f": [
+      ["Year", "2022 to ongoing"],
+      ["Sector", "Residential, home"],
+      ["Location", "Nashik, India"],
+      ["Area", "12,000 ft²"],
+      ["Services", "Design (architecture and interiors), design execution and co-ordination"],
+      ["Architects", "MuseLAB"],
+      ["Role", "Project Architect"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["kulkarni-01.webp", 1280, 720, "3d", ""],
+      ["kulkarni-02.webp", 1754, 1241, "plan", "Ground and first floor plans"],
+      ["kulkarni-03.webp", 1754, 1241, "plan", "Ground and first floor plans"],
+      ["kulkarni-04.webp", 1754, 1241, "plan", "Second floor and terrace / gym floor plans"],
+      ["kulkarni-05.webp", 1754, 1241, "plan", "Second floor and terrace / gym floor plans"],
+      ["kulkarni-06.webp", 1280, 720, "3d", ""],
+      ["kulkarni-07.webp", 1280, 720, "3d", ""]
+    ]
+  },
+
+  "sr-khar": {
+    "f": [
+      ["Year", "2022 to ongoing"],
+      ["Sector", "Residential, high rise"],
+      ["Location", "Mumbai, India"],
+      ["Area", "14,000 ft² surface area"],
+      ["Services", "Full design (facade design), design execution and co-ordination"],
+      ["Architects", "MuseLAB"],
+      ["Role", "Project Architect"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["sr-khar-01.webp", 1280, 720, "3d", ""],
+      ["sr-khar-02.webp", 1280, 720, "3d", ""],
+      ["sr-khar-03.webp", 1280, 720, "3d", ""],
+      ["sr-khar-04.webp", 1280, 720, "3d", ""],
+      ["sr-khar-05.webp", 1280, 720, "3d", ""],
+      ["sr-khar-06.webp", 658, 1080, "elev", "Elevation"]
+    ]
+  },
+
+  "olakh": {
+    "f": [
+      ["Year", "2023 to ongoing"],
+      ["Sector", "Commercial, hospitality"],
+      ["Client", "Adani"],
+      ["Location", "Mumbai, India"],
+      ["Area", "1,50,000 ft²"],
+      ["Services", "Design (interiors), design execution and co-ordination"],
+      ["Stage", "Competition (1st prize) and execution"],
+      ["Architects", "MuseLAB"],
+      ["Role", "Project Architect"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["olakh-01.webp", 960, 540, "3d", ""],
+      ["olakh-02.webp", 960, 540, "plan", "Master plan with modules"],
+      ["olakh-03.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
+      ["olakh-04.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
+      ["olakh-05.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
+      ["olakh-06.webp", 960, 540, "3d", "Module B: Non permissible items display within terrarium"],
+      ["olakh-07.webp", 960, 540, "3d", "Module B: Non permissible items display within terrarium"],
+      ["olakh-08.webp", 960, 540, "3d", "Module C: Portal (glass screen)"],
+      ["olakh-09.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
+      ["olakh-10.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
+      ["olakh-11.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
+      ["olakh-12.webp", 960, 540, "3d", "Module F: Frisking booth"],
+      ["olakh-13.webp", 960, 540, "3d", "Module G: Dfmd portals"],
+      ["olakh-14.webp", 960, 540, "3d", "Module G: Dfmd portals"],
+      ["olakh-15.webp", 960, 540, "3d", "Module H: Frisking booth"],
+      ["olakh-16.webp", 960, 540, "3d", "Module H: Frisking booth"],
+      ["olakh-17.webp", 960, 540, "3d", "Module I: Repackaging module"],
+      ["olakh-18.webp", 960, 540, "3d", "Module I: Repackaging module"],
+      ["olakh-19.webp", 960, 540, "3d", "Module J: Display module"],
+      ["olakh-20.webp", 960, 540, "3d", "Module J: Display module"],
+      ["olakh-21.webp", 960, 540, "3d", "Module J: Live cube"],
+      ["olakh-22.webp", 960, 540, "3d", "Module J: Live cube"]
+    ]
+  },
+
+  "matunga-home": {
+    "f": [
+      ["Year", "2024"],
+      ["Type", "Interior renders"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["matunga-home-01.webp", 1280, 904, "3d", ""],
+      ["matunga-home-02.webp", 1280, 853, "3d", ""],
+      ["matunga-home-03.webp", 1280, 853, "3d", ""],
+      ["matunga-home-04.webp", 1280, 853, "3d", ""],
+      ["matunga-home-05.webp", 853, 1280, "3d", ""]
+    ]
+  },
+
+  "mzp": {
+    "f": [
+      ["Year", "2019"],
+      ["Type", "Interior and exterior renders"],
+      ["Location", "Doha, Qatar"],
+      ["Role", "Trainee Architect, at MZP"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["mzp-01.webp", 1280, 905, "3d", ""],
+      ["mzp-02.webp", 1280, 905, "3d", ""],
+      ["mzp-03.webp", 1280, 907, "3d", ""]
+    ]
+  },
+
+  "boiler-room": {
+    "f": [
+      ["Year", "2026"],
+      ["Type", "After-party experience, moodboard"],
+      ["Credit", "Designed by PD Nikita Jain for Altair events"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["boiler-room-01.webp", 1280, 720, "mood", ""],
+      ["boiler-room-02.webp", 1280, 720, "mood", ""],
+      ["boiler-room-03.webp", 1280, 720, "mood", ""],
+      ["boiler-room-04.webp", 1280, 720, "mood", ""],
+      ["boiler-room-05.webp", 1280, 720, "mood", ""],
+      ["boiler-room-06.webp", 1280, 720, "mood", ""],
+      ["boiler-room-07.webp", 1280, 720, "mood", ""],
+      ["boiler-room-08.webp", 1280, 720, "mood", ""],
+      ["boiler-room-09.webp", 1280, 720, "mood", ""],
+      ["boiler-room-10.webp", 1280, 720, "mood", ""],
+      ["boiler-room-11.webp", 1280, 720, "mood", ""],
+      ["boiler-room-12.webp", 1280, 720, "mood", ""],
+      ["boiler-room-13.webp", 1280, 720, "mood", ""],
+      ["boiler-room-14.webp", 1280, 720, "mood", ""],
+      ["boiler-room-15.webp", 1280, 720, "mood", ""],
+      ["boiler-room-16.webp", 1280, 720, "mood", ""],
+      ["boiler-room-17.webp", 1280, 720, "mood", ""]
+    ]
+  },
+
+  "checkmate": {
+    "f": [
+      ["Year", "2026"],
+      ["Type", "Concept proposal"],
+      ["For", "Potatoheads"],
+      ["Event", "Red Bull Checkmate"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["checkmate-01.webp", 1280, 720, "3d", ""],
+      ["checkmate-02.webp", 1280, 720, "3d", ""],
+      ["checkmate-03.webp", 1280, 720, "3d", ""],
+      ["checkmate-04.webp", 1280, 720, "3d", ""],
+      ["checkmate-05.webp", 1280, 720, "3d", ""],
+      ["checkmate-06.webp", 1280, 720, "3d", ""],
+      ["checkmate-07.webp", 1280, 720, "3d", ""],
+      ["checkmate-08.webp", 1280, 720, "3d", ""],
+      ["checkmate-09.webp", 1280, 720, "3d", ""],
+      ["checkmate-10.webp", 1280, 720, "3d", ""],
+      ["checkmate-11.webp", 1280, 720, "3d", ""],
+      ["checkmate-12.webp", 1280, 720, "3d", "Players' den, exterior"],
+      ["checkmate-13.webp", 1280, 720, "3d", "Players' den, interior"],
+      ["checkmate-14.webp", 1280, 720, "3d", ""],
+      ["checkmate-15.webp", 1280, 720, "3d", ""],
+      ["checkmate-16.webp", 1280, 720, "3d", ""],
+      ["checkmate-17.webp", 1280, 720, "3d", ""],
+      ["checkmate-18.webp", 1800, 1013, "plan", "Venue plan"],
+      ["checkmate-19.webp", 1800, 1013, "plan", "Arena plan"],
+      ["checkmate-20.webp", 1800, 1013, "elev", "Chess arena: plan and elevations"]
+    ]
+  },
+
+  "symphonic": {
+    "f": [
+      ["Year", "2026"],
+      ["Type", "Concept design pitch for an orchestra concert"],
+      ["Event", "Red Bull Symphonic, Sunidhi Chauhan's concert"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["symphonic-01.webp", 1280, 720, "3d", "Concept 01"],
+      ["symphonic-02.webp", 1280, 720, "3d", "Concept 03B"],
+      ["symphonic-03.webp", 1280, 720, "3d", "Concept 04"]
+    ]
+  },
+
+  "mood-indigo": {
+    "f": [
+      ["Year", "2026"],
+      ["Type", "Concept design visuals for the concert experience"],
+      ["For", "IIT Mumbai"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["mood-indigo-01.webp", 1280, 720, "3d", ""],
+      ["mood-indigo-02.webp", 1280, 720, "3d", ""]
+    ]
+  },
+
+  "belly-of-the-beast": {
+    "f": [
+      ["Year", "2026"],
+      ["Type", "Concept design and visualisation"],
+      ["By", "Adyam"]
+    ],
+    "t": "",
+    "l": "",
+    "i": [
+      ["belly-of-the-beast-01.webp", 477, 598, "mood", "Poster"],
+      ["belly-of-the-beast-02.webp", 1280, 1029, "built", ""],
+      ["belly-of-the-beast-03.webp", 772, 960, "built", ""],
+      ["belly-of-the-beast-04.webp", 1280, 1029, "built", ""],
+      ["belly-of-the-beast-05.webp", 1280, 1029, "built", ""]
+    ]
+  }
+};
+
+window.KASU.PRESS = {
+  "hacienda": [
+    ["Elle Decor India", "Under the Indian sun: MuseLAB designs a Spanish hacienda inspired home in Coimbatore", "https://elledecor.in/under-the-indian-sun-muselab-designs-a-spanish-hacienda-inspired-home-in-coimbatore-expressing-architectural-artistry/", "19 Jan 2024"],
+    ["ArchDaily", "Hacienda / MuseLAB", "https://www.archdaily.com/1015440/hacienda-muselab", "13 Apr 2024"],
+    ["Tatler Asia", "Home tour: a hacienda-inspired home in Coimbatore, India with a 77-foot vaulted pool lounge", "https://www.tatlerasia.com/homes/home-tours/home-tour-hacienda-inspired-coimbatore-india-vaulted-pool-muselab", "24 Sep 2025"],
+    ["Design Milk", "Good vibes only in this Coimbatore hacienda by MuseLAB", "https://design-milk.com/good-vibes-only-in-this-coimbatore-hacienda-by-muselab/", ""],
+    ["India Design ID", "This Spanish hacienda inspired home seamlessly integrates with Chettinad principles", "https://indiadesignid.com/this-spanish-hacienda-inspired-home-seamlessly-integrates-with-chettinad-principles/", ""],
+    ["World Architecture", "Hacienda House by MuseLAB, a one-of-a-kind abode nestled in Coimbatore", "https://worldarchitecture.org/architecture-news/fhhpz/hacienda-house-by-muselab-a-one-of-a-kind-abode-nestled-in-coimbatore.html", ""],
+    ["Archello", "Hacienda", "https://archello.com/project/hacienda", ""]
+  ],
+  "singhal-farmhouse": [
+    ["Elle Decor India", "Rustic Raipur farmhouse: The Three Stooges", "https://elledecor.in/?p=89096", "12 Nov 2024"],
+    ["Habitus Living", "Sculpture on the farm: The Three Stooges", "https://www.habitusliving.com/projects/muselab-three-stooges", "18 Dec 2024"],
+    ["Amazing Architecture", "The Three Stooges, Raipur, India by MuseLAB", "https://amazingarchitecture.com/houses/the-three-stooges-raipur-india-by-muselab", "17 Mar 2025"]
+  ],
+  "tango-dreams": [
+    ["Elle Decor India", "A bright amalgamation of opposing textures forms the crux of this Mumbai home designed by MuseLAB", "https://elledecor.in/a-bright-amalgamation-of-opposing-textures-forms-the-crux-of-this-mumbai-home-designed-by-muselab/", "27 Jan 2023"]
+  ],
+  "three-palm-trees": [
+    ["India Design ID", "Reliving Indian summers with 3 Palm Trees: MuseLAB turns a cosy cottage into a sun-drenched holiday home", "https://indiadesignid.com/muselab-turns-3-palm-trees-a-cosy-cottage-into-a-sun-drenched-holiday-home/", "3 Jun 2025"]
+  ],
+  "serendipity": [
+    ["The Nod", "Goa’s Serendipity Arts Festival turns 10. Here’s what you can’t miss", "https://thenodmag.com/content/serendipity-arts-festival-goa-food-chef-thomas-zacharias", "11 Dec 2025"],
+    ["The Navhind Times", "A bite of tomorrow", "https://navhindtimes.in/a-bite-of-tomorrow/", ""],
+    ["Serendipity Arts", "What Does Loss Taste Like?", "https://serendipityarts.org/festival/what-does-loss-taste-like/", ""]
+  ]
+};
