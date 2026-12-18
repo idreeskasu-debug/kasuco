@@ -274,22 +274,23 @@ function mRibo(a){const sc=Scene(a,.4);surface(sc,sph(2.6),8,6,{hatch:false});su
 function mVes(){const sc=Scene(.4,.4);surface(sc,sph(4.5),10,7,{});return sc;}
 
 /* ================= portfolio sections ================= */
+const workCount=group=>WORKS.filter(work=>work[2]===group).length;
 const SECTIONS=[
  {key:'studio',mesh:mNucleus,latin:'Nucleus',label:'Studio',title:'Kasu & Co',
   text:'The Mumbai studio of Idrees Kasu, architect, concept artist and 3D artist. Buildings and interiors, sets for film and advertising, renders, and concepts for live events. Press Enter for the full story of the studio and of Idrees.',
   m1:'Architect · Concept · 3D',m2:'Mumbai',img:[],home:[-.04,.04]},
  {key:'sets',mesh:mMito,latin:'Mitochondrion',label:'Set design',title:'Sets for film & advertising',
   text:'Artist impressions, 3D sets and layouts with production designers Arzoo Ali, Lavanya Grover, Juhi Agarwal, Priya Ahluwalia and others. Crocs, Spotify, Tanishq, Oreo, Kohler, Mumbai Indians, and the films Sarzameen and Aankhon Ki Gustakhiyan.',
-  m1:'42 productions',m2:'2024–2026',img:['sets-1','sets-2','sets-3'],home:[.44,-.28]},
+  m1:workCount('s')+' productions',m2:'2024–2026',img:['sets-1','sets-2','sets-3'],home:[.44,-.28]},
  {key:'architecture',mesh:mGolgi,latin:'Golgi apparatus',label:'Architecture',title:'Architecture & interiors',
   text:'Homes, resort villas, a high-rise facade, an airport and a farm destination. Hyderabad Farmhouse, Hacienda, Singhal Farmhouse, 3 Palm Trees, Kulkarni Residence, Shiloh 2.0, Tango Dreams, SR Khar, and Olakh, the first-prize redesign of the T2 security check area at Mumbai airport.',
-  m1:'12 projects',m2:'2020–2026',img:['arch-1','arch-2','arch-3'],home:[-.46,-.3]},
+  m1:workCount('a')+' projects',m2:'2020–2026',img:['arch-1','arch-2','arch-3'],home:[-.46,-.3]},
  {key:'renders',mesh:mER,latin:'Endoplasmic reticulum',label:'Visualisation',title:'Renders & visualisation',
   text:'Interior, exterior and product renders, several shown beside the built result. Matunga Home (2024) and interiors and towers for MZP in Doha (2019). The Singhal Farmhouse and Shiloh 2.0 renders sit with those projects under Architecture.',
   m1:'Interior · Exterior · Product',m2:'',img:['render-1','render-2','render-3'],home:[-.4,.4]},
  {key:'experiences',mesh:mVacuole,latin:'Contractile vacuole',label:'Experiences',title:'Experiences & concepts',
   text:'Concept design and visualisation for live events. Boiler Room × The Cathedral of Music, Red Bull Checkmate, Red Bull Symphonic, Mood Indigo’s 56th edition, Belly of the Beast, and the Tree of Life art walk at the Serendipity Arts Festival in Goa.',
-  m1:'6 concepts',m2:'2025–2026',img:['exp-1','exp-2','exp-3'],home:[.42,.38]},
+  m1:workCount('e')+' concepts',m2:'2025–2026',img:['exp-1','exp-2','exp-3'],home:[.42,.38]},
  {key:'contact',mesh:mCentro,latin:'Kasu & Co',label:'Contact',title:'Contact',
   text:'For commissions, collaborations and set work.',contact:'idreeskasuworks@gmail.com<br>+91 882 8889 882<br>Mumbai, India',
   m1:'Kasu & Co',m2:'',img:[],home:[.06,-.6]},
@@ -712,54 +713,80 @@ pool:["M6 30V16h22v14 M4 16h26 M10 30v-8h6v8 M2 30h44 M36 30V20 M36 22c-5-3-6-6-
 towers:["M8 42V20l8-6v28 M20 42V8h10v34 M34 42V18l6 4v20 M4 42h40","M23 14h4M23 20h4M23 26h4M23 32h4M11 24h2M11 30h2M36 28h2M36 34h2"]
 };
 const idx=$('idx'),idxBody=$('idx-body');let idxOpen=false,idxFilter='';
-const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 function icon(k){const p=ICON[k];return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+p[0]+'"/><path class="h" d="'+p[1]+'"/></svg>';}
 const idxInfo=$('idx-info');let idxN=0;
-function idxHint(){idxInfo.textContent=idxN+(idxN===1?' work':' works')+' by year · '+(matchMedia('(hover:hover)').matches?'Hover a project for details, click to open':'Tap a project to open it');}
+function idxHint(){if(!idxN){idxInfo.textContent='No matching projects. Try another name or discipline.';return;}idxInfo.textContent=idxN+(idxN===1?' work':' works')+' by year · '+(matchMedia('(hover:hover)').matches?'Hover a project for details, click to open':'Tap a project to open it');}
+const search=$('idx-search');
+function matchesWork(w){
+  const query=search.value.trim().toLowerCase();
+  return (!idxFilter||w[2]===idxFilter) && [w[1],w[0],G[w[2]],w[3]].join(' ').toLowerCase().includes(query);
+}
+search.addEventListener('input',buildIdx);
 function buildIdx(){const ys=[...new Set(WORKS.map(w=>w[0]))];let h='';idxN=0;
-  for(const y of ys){const ws=WORKS.filter(w=>w[0]===y&&(!idxFilter||w[2]===idxFilter));if(!ws.length)continue;idxN+=ws.length;
+  for(const y of ys){const ws=WORKS.filter(w=>w[0]===y&&matchesWork(w));if(!ws.length)continue;idxN+=ws.length;
     h+='<section class="yr"><h3'+(y?'':' class="w"')+'>'+(y||'Undated')+'<small>'+ws.length+(y?'':' · year to be confirmed')+'</small></h3><ul>'+
       ws.map(w=>'<li tabindex="0" data-i="'+WORKS.indexOf(w)+'">'+icon(w[4])+'<b>'+esc(w[1])+(SPAN[w[5]]?' <em>'+SPAN[w[5]]+'</em>':'')+'</b></li>').join('')+'</ul></section>';}
-  idxBody.innerHTML=h;idxHint();fitIdx();}
-function fitIdx(){if(!idxOpen||!idxBody.firstChild)return;const w=idxBody.clientWidth,h=idxBody.clientHeight,u=idxBody.querySelectorAll('li').length+idxBody.querySelectorAll('h3').length*1.4;
-  const rOf=c=>Math.floor(h/(Math.ceil(u/c)+1.5));let c=Math.max(2,Math.min(6,Math.floor(w/185)));while(c>2&&rOf(c-1)>=26)c--;
-  let r=Math.max(12,Math.min(34,rOf(c)));const put=()=>{idxBody.style.setProperty('--c',c);idxBody.style.setProperty('--r',r+'px');idxBody.classList.toggle('sm',r<22);};put();
-  while(idxBody.scrollWidth>idxBody.clientWidth+1&&r>12){r--;put();}}
+  idxBody.innerHTML=h;idxBody.scrollTop=0;idxHint();}
 function idxShow(e){const li=e.target.closest&&e.target.closest('li');if(!li)return;const w=WORKS[+li.dataset.i];idxInfo.innerHTML='<b>'+esc(w[1])+'</b> · '+G[w[2]]+(w[3]?' · '+esc(w[3]):'');}
 idxBody.addEventListener('pointerover',idxShow);idxBody.addEventListener('focusin',idxShow);
 idxBody.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')idxHint();});
-addEventListener('resize',()=>fitIdx(),{passive:true});
+
 function idxFly(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!idxBody.animate)return;const W=innerWidth,H=innerHeight,R=Math.min(W,H)*.3,E='cubic-bezier(.16,.84,.24,1)';
   idxBody.querySelectorAll('h3').forEach((h,i)=>h.animate([{opacity:0},{opacity:1}],{duration:500,delay:500+i*60,fill:'backwards'}));
   idxBody.querySelectorAll('li').forEach((li,i)=>{const sv=li.firstElementChild,b=li.lastElementChild,r=sv.getBoundingClientRect();if(!r.width)return;const a=Math.random()*TAU,q=Math.sqrt(Math.random())*R,dx=W/2+Math.cos(a)*q-(r.left+r.width/2),dy=H/2+Math.sin(a)*q*.85-(r.top+r.height/2),d=120+i*16;
     sv.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(2.4) rotate('+(Math.random()*90-45)+'deg)',opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:1100,delay:d,easing:E,fill:'backwards'});
     b.animate([{opacity:0,transform:'translateX(-8px)'},{opacity:1,transform:'none'}],{duration:450,delay:d+800,easing:'ease-out',fill:'backwards'});});}
 function setIdx(on){idxOpen=on;idx.classList.toggle('on',on);idx.setAttribute('aria-hidden',on?'false':'true');
-  if(on){select(null);if(!idxBody.firstChild)buildIdx();else fitIdx();if(!pjOpen)idxFly();stop();$('idx-close').focus();document.fonts&&document.fonts.ready.then(fitIdx);}else{start();$('idxBtn').focus();}}
+  if(on){select(null);if(!idxBody.firstChild)buildIdx();if(!pjOpen)idxFly();stop();$('idx-close').focus();}else{start();$('idxBtn').focus();}}
 $('idxBtn').addEventListener('click',()=>setIdx(true));$('idx-close').addEventListener('click',()=>setIdx(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&idxOpen)setIdx(false);});
 const pressList=k=>'<div class="covs">'+PRESS[k].map((x,n)=>'<a class="cov'+(n%3===1?' k':n%3===2?' m':'')+'" href="'+x[2]+'" target="_blank" rel="noopener"><span class="cov-i">'+(x[3]?x[3]:'Feature')+'</span><b>'+esc(x[0])+'</b><span class="cov-t">'+esc(x[1])+'</span><span class="cov-r">Read the feature</span></a>').join('')+'</div>';
-const KIND={plan:'Plans',section:'Sections',elev:'Elevations',axo:'Axo and model views','3d':'3Ds',built:'Built',detail:'Details',mood:'Moodboard',ill:'Illustrations'},KORD=['plan','section','elev','axo','3d','built','ill','detail','mood'];
+const KIND={plan:'Plans',section:'Sections',elev:'Elevations',axo:'Axonometrics','3d':'3D views',built:'Built',detail:'Details',mood:'Moodboard',ill:'Illustrations'},KORD=['plan','section','elev','axo','3d','built','ill','detail','mood'];
 const pj=$('pj'),pjS=$('pj-scroll'),lb=$('lb');let pjOpen=false,pjI=-1,lbL=[],lbI=0;
-function pjList(){return WORKS.map((w,i)=>i).filter(i=>!idxFilter||WORKS[i][2]===idxFilter);}
-function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p.i,by={};im.forEach((x,n)=>{(by[x[3]]=by[x[3]]||[]).push(n);});
-  const ks=KORD.filter(k=>by[k]),arch=w[2]==='a',hero=im.findIndex(x=>x[3]==='3d'||x[3]==='built'||x[3]==='mood'||x[3]==='ill'),hi=hero<0?0:hero;
-  let h='<header class="pj-head"><div><p class="pj-k">'+G[w[2]]+(SPAN[w[5]]?' · '+SPAN[w[5]]:w[0]?' · '+w[0]:'')+'</p><h2>'+esc(w[1])+'</h2></div><dl>'+p.f.map(f=>'<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>').join('')+(p.l?'<dt>Film</dt><dd><a href="'+p.l+'" target="_blank" rel="noopener">Watch on YouTube</a></dd>':'')+'</dl></header>';
-  if(p.x)h='<div class="pj-film pj-live"><iframe src="'+p.x+'" title="'+esc(w[1])+', animated presentation" allow="fullscreen" allowfullscreen></iframe></div><p class="pj-fl">'+esc(p.xn||'')+'</p>'+h;
-  else if(im.length)h+='<img class="pj-hero" src="img/p/'+im[hi][0]+'" width="'+im[hi][1]+'" height="'+im[hi][2]+'" alt="'+esc(w[1])+'" decoding="async">';
+function pjList(){return WORKS.map((w,i)=>i).filter(i=>matchesWork(WORKS[i]));}
+function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p.i.map(([file,...info])=>[(p.imageBase||'img/p/')+file,...info]),by={};im.forEach((x,n)=>{(by[x[3]]=by[x[3]]||[]).push(n);});
+  const drawings=['plan','section','elev','axo','detail','ill'];
+  const ks=KORD.filter(k=>by[k]&&!drawings.includes(k)),hero=im.findIndex(x=>x[3]==='3d'||x[3]==='built'||x[3]==='mood'||x[3]==='ill'),hi=hero<0?0:hero;
+  let h='<header class="pj-head"><div><p class="pj-k">'+G[w[2]]+(SPAN[w[5]]?' · '+SPAN[w[5]]:w[0]?' · '+w[0]:'')+'</p><h2>'+esc(w[1])+'</h2>'+(p.t?'<p class="pj-intro">'+esc(p.t)+'</p>':'')+'</div><dl>'+p.f.map(f=>'<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>').join('')+(p.l?'<dt>Film</dt><dd><a href="'+p.l+'" target="_blank" rel="noopener">Watch on YouTube</a></dd>':'')+'</dl></header>';
+  if(p.x)h+='<div class="pj-film pj-live"><iframe src="'+p.x+'" title="'+esc(w[1])+', animated presentation" allow="fullscreen" allowfullscreen></iframe></div><p class="pj-fl">'+esc(p.xn||'')+'</p>';
+  else if(hero>=0)h+='<img class="pj-hero" src="'+im[hi][0]+'" width="'+im[hi][1]+'" height="'+im[hi][2]+'" alt="'+esc(w[1])+'" decoding="async">';
   const yt=p.l&&(p.l.match(/[?&]v=([\w-]{6,})/)||p.l.match(/youtu\.be\/([\w-]{6,})/)),ft=(p.f.find(f=>f[0]==='Film title')||[])[1];
-  if(ks.length>1||yt)h+='<nav id="pj-tabs" aria-label="Drawings and images">'+(yt?'<button type="button" data-k="film">Film</button>':'')+ks.map(k=>'<button type="button" data-k="'+k+'">'+KIND[k]+'<sup>'+by[k].length+'</sup></button>').join('')+'</nav>';
-  if(yt)h+='<section class="pj-sec" id="pj-film"><h3>Film</h3><div class="pj-film"><button type="button" class="pj-play" data-yt="'+yt[1]+'" style="background-image:url(img/p/'+im[hi][0]+')" aria-label="Play the film"><span>Play film</span></button></div><p class="pj-fl">'+(ft?esc(ft)+' · ':'')+'<a href="'+p.l+'" target="_blank" rel="noopener">Open on YouTube</a></p></section>';
-  for(const k of ks){const line=k==='plan'||k==='section'||k==='elev'||k==='detail'||k==='mood'||k==='ill';
-    h+='<section class="pj-sec" id="pj-'+k+'"><h3>'+KIND[k]+'<small>'+by[k].length+'</small></h3><div class="pj-grid'+(line?' wide':'')+'">'+by[k].map(n=>{const x=im[n];return '<figure><button type="button" data-n="'+n+'" aria-label="Open image '+(n+1)+'"><img loading="lazy" decoding="async" src="img/p/'+x[0]+'" width="'+x[1]+'" height="'+x[2]+'" alt="'+esc(x[4]||w[1]+', '+KIND[k])+'"></button>'+(x[4]?'<figcaption>'+esc(x[4])+'</figcaption>':'')+'</figure>';}).join('')+'</div></section>';}
+  h+='<nav id="pj-tabs" aria-label="Drawings and images"><button type="button" data-k="drawings">Drawings</button>'+(yt?'<button type="button" data-k="film">Film</button>':'')+ks.map(k=>'<button type="button" data-k="'+k+'">'+KIND[k]+'<sup>'+by[k].length+'</sup></button>').join('')+'</nav>';
+  if(yt)h+='<section class="pj-sec" id="pj-film"><h3>Film</h3><div class="pj-film"><button type="button" class="pj-play" data-yt="'+yt[1]+'" '+(im.length?'style="background-image:url('+im[hi][0]+')"':'')+' aria-label="Play the film"><span>Play film</span></button></div><p class="pj-fl">'+(ft?esc(ft)+' · ':'')+'<a href="'+p.l+'" target="_blank" rel="noopener">Open on YouTube</a></p></section>';
+  function gallery(kind,wide){
+    const figures=by[kind].map((n,index)=>{
+      const [src,width,height,,caption]=im[n];
+      const label=caption||w[1]+' · '+KIND[kind]+' · '+(index+1);
+      return `<figure><button type="button" data-n="${n}" aria-label="Open ${esc(label)}">
+        <img loading="lazy" decoding="async" src="${esc(src)}" width="${width}" height="${height}" alt="${esc(label)}">
+        </button>${caption?'<figcaption>'+esc(caption)+'</figcaption>':''}</figure>`;
+    });
+    return '<div class="pj-grid'+(wide?' wide':'')+'">'+figures.join('')+'</div>';
+  }
+  const firstDrawing=drawings.find(k=>by[k]);
+  h+='<section class="pj-sec" id="pj-drawings"><h3>Project drawings</h3>';
+  for(const kind of drawings){
+    const count=by[kind]?.length||0;
+    if(count){
+      h+=`<details class="pj-sheet" ${kind===firstDrawing?'open':''}>
+        <summary>${KIND[kind]}<small>${count} ${count===1?'sheet':'sheets'}</small></summary>
+        ${gallery(kind,true)}</details>`;
+    }else if(kind!=='detail'&&kind!=='ill'){
+      h+=`<div class="pj-sheet pj-empty"><span>${KIND[kind]}</span><small>No sheets published</small></div>`;
+    }
+  }
+  h+='</section>';
+  for(const kind of ks){
+    h+=`<section class="pj-sec" id="pj-${kind}"><h3>${KIND[kind]}<small>${by[kind].length}</small></h3>
+      ${gallery(kind,kind==='mood')}</section>`;
+  }
   if(PRESS[w[5]])h+='<section class="pj-sec" id="pj-press"><h3>Published in<small>'+PRESS[w[5]].length+'</small></h3>'+pressList(w[5])+'</section>';
-  if(p.x&&!im.length);else if(!im.length)h+='<p class="pj-miss">Drawings and images for this project are not on this page yet.</p>';
-  else if(arch){const miss=['plan','section','elev','axo'].filter(k=>!by[k]).map(k=>KIND[k].toLowerCase().replace(' and model views',''));if(miss.length)h+='<p class="pj-miss">Not yet on this page: '+miss.join(', ')+'.</p>';}
   const L=pjList(),at=L.indexOf(i),pv=L[(at-1+L.length)%L.length],nx=L[(at+1)%L.length];
   if(L.length>1)h+='<nav class="pj-nav" aria-label="More projects"><button type="button" data-go="'+pv+'"><small>Previous</small>'+esc(WORKS[pv][1])+'</button><button type="button" data-go="'+nx+'"><small>Next</small>'+esc(WORKS[nx][1])+'</button></nav>';
   pjS.innerHTML=h;pjS.scrollTop=0;lbL=im.map(x=>x);pjOpen=true;pj.classList.add('on');pj.setAttribute('aria-hidden','false');$('pj-back').focus();}
 function closeProj(home){if(abOpen){abOpen=false;pjOpen=false;pj.classList.remove('on');pj.setAttribute('aria-hidden','true');$('pj-back').textContent='Index';if(home||!idxOpen){if(idxOpen)setIdx(false);else{start();$('abBtn').focus();}}return;}pjOpen=false;pjS.querySelectorAll('iframe').forEach(f=>f.remove());pj.classList.remove('on');pj.setAttribute('aria-hidden','true');if(home)setIdx(false);else{const li=idxBody.querySelector('li[data-i="'+pjI+'"]');if(li)li.focus();}}
-function lbShow(n){lbI=(n+lbL.length)%lbL.length;const x=lbL[lbI];$('lb-img').src='img/p/'+x[0];$('lb-img').alt=x[4]||WORKS[pjI][1];$('lb-cap').textContent=x[4]||'';$('lb-n').textContent=(lbI+1)+' / '+lbL.length+' · '+KIND[x[3]];lb.classList.add('on');}
+function lbShow(n){lbI=(n+lbL.length)%lbL.length;const x=lbL[lbI];$('lb-img').src=x[0];$('lb-img').alt=x[4]||WORKS[pjI][1];$('lb-cap').textContent=x[4]||'';$('lb-n').textContent=(lbI+1)+' / '+lbL.length+' · '+KIND[x[3]];lb.classList.add('on');}
 function lbHide(){lb.classList.remove('on');$('lb-img').removeAttribute('src');}
 pjS.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.yt){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title='Film';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);}else if(b.dataset.n){lbShow(+b.dataset.n);$('lb-close').focus();}else if(b.dataset.k){const t=$('pj-'+b.dataset.k);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}else if(b.dataset.go)openProj(+b.dataset.go);});
 $('pj-back').addEventListener('click',()=>closeProj(false));$('pj-home').addEventListener('click',()=>closeProj(true));
@@ -769,7 +796,7 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb
 addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape'){lbHide();e.stopImmediatePropagation();}else if(e.key==='ArrowRight')lbShow(lbI+1);else if(e.key==='ArrowLeft')lbShow(lbI-1);}else if(pjOpen&&e.key==='Escape'){closeProj(false);e.stopImmediatePropagation();}},true);
 idxBody.addEventListener('click',e=>{const li=e.target.closest('li');if(li)openProj(+li.dataset.i);});
 idxBody.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const li=e.target.closest('li');if(li){e.preventDefault();openProj(+li.dataset.i);}}});
-$('c-enter').addEventListener('click',()=>{if(selected&&selected.def.key==='studio'){select(null);openAbout();return;}const g={sets:'s',architecture:'a',renders:'v',experiences:'e'}[selected&&selected.def.key]||'';idxFilter=g;for(const x of $('idx-filter').children)x.classList.toggle('on',x.dataset.g===g);setIdx(true);buildIdx();});
+$('c-enter').addEventListener('click',()=>{if(selected&&selected.def.key==='studio'){select(null);openAbout();return;}const g={sets:'s',architecture:'a',renders:'v',experiences:'e'}[selected&&selected.def.key]||'';idxFilter=g;search.value='';for(const x of $('idx-filter').children)x.classList.toggle('on',x.dataset.g===g);setIdx(true);buildIdx();});
 
 /* ================= about ================= */
 let abOpen=false;
@@ -777,10 +804,10 @@ const ABOUT=`<div class="ab"><header class="pj-head"><div><p class="pj-k">Studio
 <p class="lead">Kasu &amp; Co is the Mumbai studio of Idrees Kasu, an architect who also works as a concept artist and 3D artist.</p>
 <p>The studio designs buildings and interiors, draws and models sets for films and advertising, produces renders, and develops concepts for live events. Every project on this site, from a twelve thousand square foot house to a set drawn in a single day, starts the same way: a plan, a 3D model, and an image that shows the space before it exists.</p></div></header>
 <section class="pj-sec"><h3>What the studio does</h3><div class="ab-4">
-<div><h4>Set design</h4><b>42</b><p>Productions between 2024 and 2026. Artist impressions, 3D sets, layouts and setting-out drawings made with production designers, for ads such as Crocs, Spotify, Tanishq, Oreo, Kohler and Mumbai Indians, and for the films Sarzameen and Aankhon Ki Gustakhiyan. Most are designed in one to five days.</p></div>
-<div><h4>Architecture and interiors</h4><b>12</b><p>Projects shown here. Eight were carried out at MuseLAB between 2020 and 2024: homes, resort villas, a high-rise facade and an airport security hall, from design through execution and co-ordination. Four are the studio's own: Hyderabad Farmhouse, a 2026 concept proposal for a farm destination on 5.25 acres, Hatond Farmhouse, an ongoing architecture project begun in 2025, Romalina Classic, a 2025 interior, and an office in Khar for Studio Tunnel, also 2025. Olakh, the redesign of the T2 security check area at Mumbai airport, won first prize in competition.</p></div>
-<div><h4>Visualisation</h4><b>2</b><p>Render sets shown here, alongside the renders on each architecture page. Interior, exterior and product renders, several of them shown beside the finished building.</p></div>
-<div><h4>Experiences</h4><b>6</b><p>Concepts for live events in 2025 and 2026: Boiler Room × The Cathedral of Music, Red Bull Checkmate, Red Bull Symphonic, Mood Indigo, Belly of the Beast, and the Tree of Life art walk at the Serendipity Arts Festival in Goa. Concept design, visual identity and visualisation of stages, arenas and after-parties.</p></div></div></section>
+<div><h4>Set design</h4><b>${workCount('s')}</b><p>Productions between 2024 and 2026. Artist impressions, 3D sets, layouts and setting-out drawings made with production designers, for ads such as Crocs, Spotify, Tanishq, Oreo, Kohler and Mumbai Indians, and for the films Sarzameen and Aankhon Ki Gustakhiyan. Most are designed in one to five days.</p></div>
+<div><h4>Architecture and interiors</h4><b>${workCount('a')}</b><p>Projects shown here. Eight were carried out at MuseLAB between 2020 and 2024: homes, resort villas, a high-rise facade and an airport security hall, from design through execution and co-ordination. The studio’s own work includes Hyderabad Farmhouse, a 2026 concept proposal for a farm destination on 5.25 acres, Hatond Farmhouse, an ongoing architecture project begun in 2025, Romalina Classic, a 2025 interior, and an office in Khar for Studio Tunnel, also 2025. Olakh, the redesign of the T2 security check area at Mumbai airport, won first prize in competition.</p></div>
+<div><h4>Visualisation</h4><b>${workCount('v')}</b><p>Render sets shown here, alongside the renders on each architecture page. Interior, exterior and product renders, several of them shown beside the finished building.</p></div>
+<div><h4>Experiences</h4><b>${workCount('e')}</b><p>Concepts for live events in 2025 and 2026: Boiler Room × The Cathedral of Music, Red Bull Checkmate, Red Bull Symphonic, Mood Indigo, Belly of the Beast, and the Tree of Life art walk at the Serendipity Arts Festival in Goa. Concept design, visual identity and visualisation of stages, arenas and after-parties.</p></div></div></section>
 <section class="pj-sec"><h3>Idrees Kasu</h3><div class="ab-2"><div>
 <p class="lead">Architect, concept artist and 3D artist, based in Mumbai.</p>
 <p>Idrees Kasu began in architecture, at MZP in Qatar in 2019 and then for more than three years at MuseLAB in Mumbai, first as Junior Architect and then as Project Architect. The work there covered houses, apartment interiors, a resort master plan, a high-rise facade and the T2 airport project, taken from concept to working drawings and site.</p>
@@ -817,7 +844,7 @@ const CONTACT='<div class="ct"><p class="pj-k">Contact · Mumbai</p><h2 class="c
 function openContact(){select(null);abOpen=true;pjOpen=true;pjS.innerHTML=CONTACT;pjS.scrollTop=0;$('pj-back').textContent='Back';pj.classList.add('on');pj.setAttribute('aria-hidden','false');stop();$('pj-back').focus();}
 function openAbout(){select(null);abOpen=true;pjOpen=true;pjS.innerHTML=ABOUT;pjS.scrollTop=0;$('pj-back').textContent='Back';pj.classList.add('on');pj.setAttribute('aria-hidden','false');stop();$('pj-back').focus();}
 $('abBtn').addEventListener('click',openAbout);
-pjS.addEventListener('click',e=>{const b=e.target.closest('button[data-idx]');if(b){closeProj(false);idxFilter='';for(const x of $('idx-filter').children)x.classList.toggle('on',x.dataset.g==='');setIdx(true);buildIdx();}});
+pjS.addEventListener('click',e=>{const b=e.target.closest('button[data-idx]');if(b){closeProj(false);idxFilter='';search.value='';for(const x of $('idx-filter').children)x.classList.toggle('on',x.dataset.g==='');setIdx(true);buildIdx();}});
 
 $('idx-filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idxFilter=b.dataset.g;for(const x of $('idx-filter').children)x.classList.toggle('on',x===b);buildIdx();});
 
@@ -831,18 +858,56 @@ $('idx-filter').addEventListener('click',e=>{const b=e.target.closest('button');
   // the neck between two dividing dots, drawn by hand so it never depends on a browser filter
   const neck=(x,y1,r1,y2,r2,w)=>{if(w<=.2)return;const m=(y1+y2)/2;g.globalAlpha=1;g.beginPath();g.moveTo(x-r1*.92,y1+r1*.38);g.bezierCurveTo(x-r1*.7,y1+r1*1.05,x-w,m-(m-y1)*.35,x-w,m);g.bezierCurveTo(x-w,m+(y2-m)*.35,x-r2*.7,y2-r2*1.05,x-r2*.92,y2-r2*.38);
     g.lineTo(x+r2*.92,y2-r2*.38);g.bezierCurveTo(x+r2*.7,y2-r2*1.05,x+w,m+(y2-m)*.35,x+w,m);g.bezierCurveTo(x+w,m-(m-y1)*.35,x+r1*.7,y1+r1*1.05,x+r1*.92,y1+r1*.38);g.closePath();g.fill();};
+  // The membrane leans towards the pointer, then unfurls as the nucleus divides.
+  let reachX=0,reachY=0,leanX=0,leanY=0;
+  gate.addEventListener('pointermove',event=>{
+    const dx=event.clientX-ccx,dy=event.clientY-ccy;
+    const pull=12/Math.max(70,Math.hypot(dx,dy));
+    reachX=dx*pull;
+    reachY=dy*pull;
+  });
+  gate.addEventListener('pointerleave',()=>{reachX=reachY=0;});
+  function membrane(time,elapsed,dt){
+    const release=cl(elapsed/1.55);
+    const opacity=cl(time*2.5)*(1-release);
+    if(!opacity)return;
+    leanX+=(reachX-leanX)*Math.min(1,dt*5);
+    leanY+=(reachY-leanY)*Math.min(1,dt*5);
+    const radius=37+3*Math.sin(time*2.1)+release*release*Math.min(sw,sh)*.42;
+    for(let layer=0;layer<2;layer++){
+      g.beginPath();
+      for(let step=0;step<=96;step++){
+        const angle=TAU*step/96;
+        const wobble=3*Math.sin(3*angle+time*1.4)+2*Math.cos(5*angle-time*1.8);
+        const r=radius+layer*5+wobble+layer*Math.sin(2*angle+time)*2;
+        g.lineTo(ccx+leanX+r*Math.cos(angle),ccy+leanY+r*Math.sin(angle)*.88);
+      }
+      g.closePath();
+      g.globalAlpha=opacity*(layer?.21:.48);
+      g.lineWidth=.85;
+      g.stroke();
+    }
+    for(let i=0;i<22;i++){
+      const angle=i*2.4+time*(.15+.05*(i%4));
+      const r=radius*(.54+(i%7)*.044)+2*Math.sin(time*2+i);
+      const x=ccx+leanX+r*Math.cos(angle),y=ccy+leanY+r*Math.sin(angle)*.88;
+      if(i%4===0)ring(x,y,2.2,opacity*.54,0,TAU);
+      else disc(x,y,.65+i%3*.35,opacity*.6);
+    }
+  }
   root.classList.add('pre');gate.focus({preventScroll:true});
   const finish=()=>{sv.remove();seedTick=null;};
   seedTick=now=>{if(!t0){t0=now;lastN=now;}const t=(now-t0)/1000,dtt=Math.min(.1,(now-lastN)/1000);lastN=now;const X=ccx,Y=ccy;
     g.globalAlpha=1;g.clearRect(0,0,sw,sh);g.fillStyle=INK;g.strokeStyle=INK;
-    const wake=cl((t-.3)/1.6),eb=wake<=0?0:back(wake),br=1+.09*Math.sin(t*2.3)+.03*Math.sin(t*5.1);
+    if(!reduce)membrane(t,phase===0?0:(now-tc)/1000,dtt);
+    const wake=reduce?1:cl(t/.85),eb=wake<=0?0:back(wake),br=1+.09*Math.sin(t*2.3)+.03*Math.sin(t*5.1);
     let built=0;for(const o of orgs)if(o.spr)built++;const p=built/orgs.length;pS+=(p-pS)*Math.min(1,dtt*5);if(pS>.985&&wake>=1)rdy+=dtt;
     if(phase===0){
       disc(X,Y,R0*eb*br,1);disc(X+Math.cos(t*1.3)*6.4*eb,Y+Math.sin(t*1.9)*6.4*eb,5.4*eb,1);disc(X+Math.cos(t*.9+2)*7*eb,Y+Math.sin(t*1.45+4)*6*eb,4.6*eb,1);disc(X+Math.cos(-t*1.1+1)*5.8*eb,Y+Math.sin(-t*.8+3)*6.8*eb,4*eb,1);
       const ro=cl(wake*1.4)*(1-cl(rdy/.7)),a0=t*.9-Math.PI/2;ring(X,Y,22,.55*ro,a0,a0+TAU*Math.max(.02,pS));
       if(rdy>0){for(let i=0;i<2;i++){const q=((rdy+i*1.2)%2.4)/2.4;ring(X,Y,12+34*q,.5*(1-q)*(1-q)*cl(rdy/.6),0,TAU);}}
       if(document.activeElement===gate&&gate.matches(':focus-visible'))ring(X,Y,30,.35,0,TAU);
-      const ta=cl((rdy-.3)/1)*(.7+.3*Math.sin(t*2.3));if(ta>0){g.globalAlpha=ta;g.fillStyle=MUTED;g.font='500 10px Jost, Futura, sans-serif';g.textAlign='center';try{g.letterSpacing='3px';}catch(_){}g.fillText('ENTER',X+1.5,Y+62);try{g.letterSpacing='0px';}catch(_){}}
+      const ta=reduce?1:cl(t*3)*(.85+.15*Math.sin(t*2.3));if(ta>0){g.globalAlpha=ta;g.fillStyle=MUTED;g.font='500 12px Jost, Futura, sans-serif';g.textAlign='center';try{g.letterSpacing='3px';}catch(_){}g.fillText('ENTER',X+1.5,Y+74);try{g.letterSpacing='0px';}catch(_){}}
       return;}
     // click: swell, stretch, pinch apart, then travel
     const u=(now-tc)/1000,off=1-cl(u/.4);if(off>0){const q=cl(u/.4);ring(X,Y,12+40*q,.5*off,0,TAU);}
@@ -858,8 +923,15 @@ $('idx-filter').addEventListener('click',e=>{const b=e.target.closest('button');
   const open=()=>{if(phase)return;for(const o of orgs){o.tx0=o.x;o.ty0=o.y;o.appear=0;}
     root.classList.remove('pre');root.classList.add('wait','form');lead.style.opacity='0';gate.classList.add('go');T=0;phase=1;cx=ccx;cy=ccy;tc=performance.now();if(!t0)t0=tc;
     setTimeout(()=>gate.remove(),2600);
-    const r=mk.getBoundingClientRect();LX=r.left+r.width/2;LY=r.top+r.height/2;LR=r.width/2;};
-  gate.addEventListener('click',open);if(location.hash==='#skip'){open();T=IEND;root.classList.remove('wait');finish();}}
+    const r=mk.getBoundingClientRect();LX=r.left+r.width/2;LY=r.top+r.height/2;LR=r.width/2;
+    if(reduce||location.hash==='#skip'){
+      T=IEND;
+      root.classList.remove('wait');
+      gate.remove();
+      finish();
+    }
+  };
+  gate.addEventListener('click',open);if(location.hash==='#skip')open();}
 document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
 start();
 window.__perf=()=>({resScale,DPR,costAvg,sprites:orgs.filter(o=>o.spr).length});

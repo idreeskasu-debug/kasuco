@@ -57,8 +57,9 @@ canvas#cell,canvas#gl{position:fixed;z-index:0;display:block;pointer-events:none
 #idx-close{color:var(--ink)}
 #idx-info{flex:none;height:26px;line-height:26px;font-size:10.5px;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #idx-info b{font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.08em}
-#idx-body{flex:1;min-height:0;overflow:hidden;--r:28px;column-count:var(--c,4);column-gap:28px;column-fill:auto}
-.yr{margin:0}
+#idx-body{flex:1;min-height:0;overflow-y:auto;--r:32px;padding-bottom:24px}
+.yr{margin:0 0 14px}
+.yr ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));column-gap:24px}
 .yr h3{height:calc(var(--r)*1.4);box-sizing:border-box;display:flex;align-items:flex-end;gap:8px;padding-bottom:3px;margin:0;border-bottom:1px solid var(--faint);font:300 calc(var(--r)*.74)/1 var(--display);letter-spacing:.04em;font-variant-numeric:lining-nums;break-after:avoid;white-space:nowrap;overflow:hidden}
 .yr h3.w{font-style:italic}
 .yr h3 small{font:400 9.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
@@ -196,3 +197,21 @@ canvas#cell,canvas#gl{position:fixed;z-index:0;display:block;pointer-events:none
 @media (max-height:520px){.br,.bl .disc,.tr .plate{display:none}}
 .idx li b em{font-style:normal;color:var(--muted);font-size:.82em;letter-spacing:.02em;margin-left:.35em;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.card,.hint{transition:none}}
+
+
+#idx-search{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--muted);padding:5px 0;width:min(13em,46vw)}
+.pj-intro{font-size:clamp(16px,2vw,21px);line-height:1.45;max-width:42ch;margin:16px 0 0}
+.pj-sheet{border-top:1px solid var(--faint)}
+.pj-sheet:last-child{border-bottom:1px solid var(--faint)}
+.pj-sheet summary,.pj-empty{padding:15px 0;font:400 clamp(16px,2vw,22px)/1.35 var(--display)}
+.pj-sheet summary{cursor:pointer}
+.pj-sheet small{float:right;font:400 12px/1.8 var(--mono);color:var(--muted)}
+.pj-empty{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pj-empty small{text-align:right}
+.pj-sheet .pj-grid{padding-top:8px}
+.pj-sheet .pj-grid:has(figure:only-child){columns:1}
+@media(max-width:600px){
+  #pj-tabs{position:static}
+  .pj-sheet small{font-size:11px}
+  #idx-body{--r:42px}
+}

@@ -21,6 +21,14 @@ window.KASU = {};
 window.KASU.GROUPS = {s:'Set design',a:'Architecture',v:'Visualisation',e:'Experiences'};
 
 window.KASU.WORKS = [
+[2026, "Baushar Heights", "a", "Concept design pitch for a six-villa development", "hacienda", "baushar-heights"],
+[2026, "Ajio", "v", "Visualisation and drawings", "towers", "ajio"],
+[2026, "Lux", "v", "3D visualisation", "towers", "lux"],
+[2026, "Coke", "v", "Visualisation and drawings", "towers", "coke"],
+[2026, "Tata Sierra", "s", "Set construction", "vid", "tata-sierra"],
+[2026, "Google", "v", "3D visualisation", "towers", "google"],
+[2026, "Hinge", "v", "Visualisation and drawings", "towers", "hinge"],
+[2026, "Ixigo", "s", "3D visualisation and set drawings", "vid", "ixigo"],
 [2026,'Hyderabad Farmhouse','a','Farm destination, near Shamshabad · 5.25 acres · concept proposal','palm','hyderabad-farmhouse'],
 [2026,'Beta Builder','s','Invideo · Director Hridaye','vid','beta-builder'],
 [2026,'D Decor','s','Set designs · PD Anindya Choudhury (Bodo)','drape','d-decor'],
@@ -42,6 +50,10 @@ window.KASU.WORKS = [
 [2026,'Red Bull Symphonic','e','Sunidhi Chauhan concert','notes','symphonic'],
 [2026,'Mood Indigo','e','Concept for IIT Mumbai','stage','mood-indigo'],
 [2026,'Belly of the Beast','e','Concept design and visualisation · by Adyam','jaw','belly-of-the-beast'],
+[2025, "Del Monte", "v", "Rendering", "towers", "del-monte"],
+[2025, "Malabar Jeweller", "v", "Rendering", "towers", "malabar-jeweller"],
+[2025, "Edifice — Show Flat", "v", "Show flat rendering", "armchair", "edifice-show-flat"],
+[2025, "Meta", "s", "Rendering, drawings and construction of 17 sets", "vid", "meta"],
 [2025,'Hatond Farmhouse','a','Architecture · ongoing','shed','hatond-farmhouse'],
 [2025,'Romalina Classic','a','Interiors','lamp','romalina-classic'],
 [2025,'Studio Tunnel Office','a','Office interiors, Khar, Mumbai','desk','studio-tunnel'],
@@ -59,6 +71,11 @@ window.KASU.WORKS = [
 [2025,'Plix','s','Ad · PD Arzoo Ali','jar','plix'],
 [2025,'Pilgrim','s','Set designs · PD Arzoo Ali','dropper','pilgrim'],
 [2025,'Dream 11','s','Ad · PD Arzoo Ali','bat','dream-11'],
+[2024, "Balewadi", "v", "3D visualisation", "towers", "balewadi"],
+[2024, "Merari", "v", "3D visualisation", "towers", "merari"],
+[2024, "Krisala", "v", "3D visualisation", "towers", "krisala"],
+[2024, "Indica", "v", "3D visualisation", "towers", "indica"],
+[2024, "Limca", "v", "3D visualisation", "towers", "limca"],
 [2024,'Tide','s','Ad · PD Anindya Choudhury (Bodo)','washer','tide'],
 [2024,'Spotify','s','Ad · PD Arzoo Ali','phones','spotify'],
 [2024,'Asian Paints','s','Ad · 3D modelling and setting out · PD Dhara Jain','roller','asian-paints'],
@@ -100,6 +117,23 @@ window.KASU.SPAN = {
 };
 
 window.KASU.PROJECTS = {
+  "baushar-heights": {"f": [["Year", "2026"], ["Scope", "Concept design pitch for a six-villa development"]], "t": "The six-villa proposal includes a master plan and landscape concept for a 2,200 m² site, a primary villa with a penthouse and a corner villa variant.", "l": "", "i": []},
+  "ajio": {"f": [["Year", "2026"], ["Scope", "Visualisation and drawings"]], "t": "", "l": "", "i": []},
+  "lux": {"f": [["Year", "2026"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
+  "coke": {"f": [["Year", "2026"], ["Scope", "Visualisation and drawings"]], "t": "", "l": "", "i": []},
+  "tata-sierra": {"f": [["Year", "2026"], ["Scope", "Set construction"]], "t": "", "l": "", "i": []},
+  "google": {"f": [["Year", "2026"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
+  "hinge": {"f": [["Year", "2026"], ["Scope", "Visualisation and drawings"]], "t": "", "l": "", "i": []},
+  "ixigo": {"f": [["Year", "2026"], ["Scope", "3D visualisation and set drawings"]], "t": "", "l": "", "i": []},
+  "del-monte": {"f": [["Year", "2025"], ["Scope", "Rendering"]], "t": "", "l": "", "i": []},
+  "malabar-jeweller": {"f": [["Year", "2025"], ["Scope", "Rendering"]], "t": "", "l": "", "i": []},
+  "edifice-show-flat": {"f": [["Year", "2025"], ["Scope", "Show flat rendering"]], "t": "", "l": "", "i": []},
+  "meta": {"f": [["Year", "2025"], ["Scope", "Rendering, drawings and construction of 17 sets"]], "t": "", "l": "", "i": []},
+  "balewadi": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
+  "merari": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
+  "krisala": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
+  "indica": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
+  "limca": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
   "three-palm-trees": {
     "f": [
       ["Year", "2021 to 2024"],
@@ -207,7 +241,13 @@ window.KASU.PROJECTS = {
     ],
     "t": "",
     "l": "",
-    "i": []
+    "imageBase": "hf/bg/",
+    "i": [
+      ["a-plan.webp",1920,1080,"plan","Concept A · Layered site plan"],
+      ["b-plan.webp",1920,1080,"plan","Concept B · Palm avenue site plan"],
+      ["c-plan.webp",1920,1080,"plan","Concept C · Shared square site plan"],
+      ["across-section.webp",1920,1080,"section","Concept A · North–south site section"]
+    ]
   },
 
   "beardo": {
