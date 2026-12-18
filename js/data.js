@@ -18,9 +18,25 @@
 */
 window.KASU = {};
 
-window.KASU.GROUPS = {s:'Set design',a:'Architecture',v:'Visualisation',e:'Experiences'};
+window.KASU.GROUPS = {s:'Set design',a:'Architecture',v:'Visualisation',e:'Experiences',u:'Other projects'};
 
 window.KASU.WORKS = [
+[2026, "Oman Villa 06", "a", "", "hacienda", "oman-villa-06"],
+[2026, "Ishaaq Flat", "a", "", "hacienda", "ishaaq-flat"],
+[2026, "Bhojraj Residence", "a", "", "hacienda", "bhojraj-residence"],
+[2026, "Dhruv Residence", "a", "", "hacienda", "dhruv-residence"],
+[2026, "Jade Residence", "a", "", "hacienda", "jade-residence"],
+[2026, "Max", "u", "", "ply", "max"],
+[2026, "Scalpe", "u", "", "ply", "scalpe"],
+[2026, "TOI", "u", "", "ply", "toi"],
+[2026, "Plasto", "u", "", "ply", "plasto"],
+[2026, "Bodo Bathroom", "u", "", "ply", "bodo-bathroom"],
+[2026, "Marina Bay", "u", "", "ply", "marina-bay"],
+[2026, "Indriya Festive", "u", "", "ply", "indriya-festive"],
+[2026, "Nuhome", "u", "", "ply", "nuhome"],
+[2026, "Dove", "u", "", "ply", "dove"],
+[2026, "Coca Cola", "u", "", "ply", "coca-cola"],
+[2026, "Tunnel Set", "s", "", "vid", "tunnel-set"],
 [2026, "Baushar Heights", "a", "Concept design pitch for a six-villa development", "hacienda", "baushar-heights"],
 [2026, "Ajio", "v", "Visualisation and drawings", "towers", "ajio"],
 [2026, "Lux", "v", "3D visualisation", "towers", "lux"],
@@ -71,7 +87,27 @@ window.KASU.WORKS = [
 [2025,'Plix','s','Ad · PD Arzoo Ali','jar','plix'],
 [2025,'Pilgrim','s','Set designs · PD Arzoo Ali','dropper','pilgrim'],
 [2025,'Dream 11','s','Ad · PD Arzoo Ali','bat','dream-11'],
-[2024, "Balewadi", "v", "3D visualisation", "towers", "balewadi"],
+[2024, "Bait Al Riyam", "a", "", "hacienda", "bait-al-riyam"],
+[2024, "Muscat Master Plan", "a", "", "hacienda", "muscat-master-plan"],
+[2024, "Aashiyana", "a", "", "hacienda", "aashiyana"],
+[2024, "Panchgani Bungalow", "a", "", "hacienda", "panchgani-bungalow"],
+[2024, "Urvi Bhatia Residence", "a", "", "hacienda", "urvi-bhatia-residence"],
+[2024, "Makhija Office Design", "a", "", "hacienda", "makhija-office-design"],
+[2024, "Peack Park Reception", "a", "", "hacienda", "peack-park-reception"],
+[2024, "Atlantis Lawn Area", "a", "", "hacienda", "atlantis-lawn-area"],
+[2024, "Tiger Baby Office", "a", "", "hacienda", "tiger-baby-office"],
+[2024, "Project 24.12", "u", "", "ply", "project-24-12"],
+[2024, "Soul AI", "u", "", "ply", "soul-ai"],
+[2024, "Crew Cut", "u", "", "ply", "crew-cut"],
+[2024, "Darwaza", "u", "", "ply", "darwaza"],
+[2024, "Project 24.33", "u", "", "ply", "project-24-33"],
+[2024, "Sovereign Spaces", "u", "", "ply", "sovereign-spaces"],
+[2024, "Bodo", "u", "", "ply", "bodo"],
+[2024, "Lavanya Set", "s", "", "vid", "lavanya-set"],
+[2024, "KHRD Show Flat", "v", "", "towers", "khrd-show-flat"],
+[2024, "JD Wedding", "e", "", "leafarch", "jd-wedding"],
+[2024, "Kevinn’s Den", "a", "Residential design", "hacienda", "kevinns-den"],
+[2024, "Balewadi Commercial Interior", "v", "3D visualisation", "towers", "balewadi"],
 [2024, "Merari", "v", "3D visualisation", "towers", "merari"],
 [2024, "Krisala", "v", "3D visualisation", "towers", "krisala"],
 [2024, "Indica", "v", "3D visualisation", "towers", "indica"],
@@ -90,10 +126,14 @@ window.KASU.WORKS = [
 [2024,'Netflix × 4700 BC','s','Popcorn ad · PD Arzoo Ali','popcorn','netflix-4700bc'],
 [2024,'Beardo','s','Evolution of Man artwork · PD Arzoo Ali','beard','beardo'],
 [2024,'Matunga Home','v','Interior renders','window','matunga-home'],
+[2023, "Padali Farmhouse", "a", "Maharashtra · MuseLAB", "hacienda", "padali-farmhouse"],
 [2023,'Olakh: T2 security area','a','Mumbai airport · 1,50,000 ft² · 2023 to ongoing · with MuseLAB','portal','olakh'],
+[2022, "Shrey Villa", "a", "Pune · MuseLAB", "hacienda", "shrey-villa"],
 [2022,'SR Khar','a','High-rise facade, Mumbai · 2022 to ongoing · with MuseLAB','tower','sr-khar'],
 [2022,'Kulkarni Residence','a','Home, Nashik · 12,000 ft² · 2022 to ongoing · with MuseLAB','blocks','kulkarni'],
 [2022,'Shiloh 2.0','a','Resort villas and master plan, Igatpuri · 2022 to 2026 · with MuseLAB','villas','shiloh'],
+[2021, "Raju Residence", "a", "Mumbai · MuseLAB", "hacienda", "raju-residence"],
+[2021, "Anklesaria Residence", "a", "Khattalwada, Gujarat · MuseLAB", "hacienda", "anklesaria-residence"],
 [2021,'Singhal Farmhouse','a','Home, Raipur · 12,000 ft² · 2021 to 2023 · with MuseLAB','farmhouse','singhal-farmhouse'],
 [2021,'3 Palm Trees','a','Holiday home, Khattalwada, Gujarat · 3,000 ft² · 2021 to 2024 · with MuseLAB','palms3','three-palm-trees'],
 [2021,'Tango Dreams','a','Flat interiors, Chembur · 1,800 ft² · 2021 to 2022 · with MuseLAB','armchair','tango-dreams'],
@@ -117,6 +157,47 @@ window.KASU.SPAN = {
 };
 
 window.KASU.PROJECTS = {
+  "bait-al-riyam": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "muscat-master-plan": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "aashiyana": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "panchgani-bungalow": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "urvi-bhatia-residence": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "makhija-office-design": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "peack-park-reception": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "atlantis-lawn-area": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "tiger-baby-office": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "project-24-12": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "soul-ai": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "crew-cut": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "darwaza": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "project-24-33": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "sovereign-spaces": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "bodo": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "lavanya-set": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "khrd-show-flat": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "jd-wedding": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "oman-villa-06": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "ishaaq-flat": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "bhojraj-residence": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "dhruv-residence": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "jade-residence": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "max": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "scalpe": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "toi": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "plasto": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "bodo-bathroom": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "marina-bay": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "indriya-festive": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "nuhome": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "dove": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "coca-cola": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "tunnel-set": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "kevinns-den": {"f": [["Year", "2024"]], "t": "A courtyard sits between the two bedrooms. The living room opens onto a balcony, with the dining area and kitchen along one side. Site photographs trace the construction of the masonry walls and openings.", "l": "", "i": [["kevinns-den-01.webp", 719, 589, "plan", "Floor plan"], ["kevinns-den-02.webp", 1280, 960, "site", "Construction progress · 1"], ["kevinns-den-03.webp", 1280, 960, "site", "Construction progress · 2"], ["kevinns-den-04.webp", 1280, 960, "site", "Construction progress · 3"], ["kevinns-den-05.webp", 960, 1280, "site", "Construction progress · 4"], ["kevinns-den-06.webp", 1280, 960, "site", "Construction progress · 5"], ["kevinns-den-07.webp", 1280, 960, "site", "Construction progress · 6"]]},
+  "padali-farmhouse": {"f": [["Year", "2023"], ["Location", "Maharashtra"], ["Area", "2,000 ft²"], ["Scope", "Architecture"], ["Studio", "MuseLAB"], ["Role", "Project Architect"], ["Dates", "From March 2023"]], "t": "", "l": "", "i": []},
+  "shrey-villa": {"f": [["Year", "2022"], ["Location", "Pune"], ["Area", "15,000 ft²"], ["Scope", "Architecture and interiors"], ["Studio", "MuseLAB"], ["Role", "Project Architect"], ["Dates", "August 2022 – August 2023 · Shelved"]], "t": "", "l": "", "i": []},
+  "raju-residence": {"f": [["Year", "2021"], ["Location", "Mumbai"], ["Area", "3,000 ft²"], ["Scope", "Interiors"], ["Studio", "MuseLAB"], ["Role", "Junior Architect"], ["Dates", "June 2021 – February 2022"]], "t": "", "l": "", "i": []},
+  "anklesaria-residence": {"f": [["Year", "2021"], ["Location", "Khattalwada, Gujarat"], ["Area", "2,000 ft²"], ["Scope", "Architecture and interiors"], ["Studio", "MuseLAB"], ["Role", "Junior Architect"], ["Dates", "March 2021 – September 2023"]], "t": "", "l": "", "i": []},
+
   "baushar-heights": {"f": [["Year", "2026"], ["Scope", "Concept design pitch for a six-villa development"]], "t": "The six-villa proposal includes a master plan and landscape concept for a 2,200 m² site, a primary villa with a penthouse and a corner villa variant.", "l": "", "i": []},
   "ajio": {"f": [["Year", "2026"], ["Scope", "Visualisation and drawings"]], "t": "", "l": "", "i": []},
   "lux": {"f": [["Year", "2026"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
@@ -217,12 +298,75 @@ window.KASU.PROJECTS = {
 
   "romalina-classic": {
     "f": [
-      ["Year", "2025"],
-      ["Type", "Interiors"]
+      [
+        "Year",
+        "2025"
+      ],
+      [
+        "Type",
+        "Interiors"
+      ]
     ],
-    "t": "",
+    "t": "The plan places the kitchen beside the entry, with a dining area at the centre and two bedrooms along the opposite side. The site photographs document the interior during construction.",
     "l": "",
-    "i": []
+    "i": [
+      [
+        "romalina-classic-01.webp",
+        788,
+        506,
+        "plan",
+        "Floor plan"
+      ],
+      [
+        "romalina-classic-02.webp",
+        1280,
+        720,
+        "site",
+        "Construction progress · 1"
+      ],
+      [
+        "romalina-classic-03.webp",
+        1280,
+        720,
+        "site",
+        "Construction progress · 2"
+      ],
+      [
+        "romalina-classic-04.webp",
+        780,
+        1040,
+        "site",
+        "Construction progress · 3"
+      ],
+      [
+        "romalina-classic-05.webp",
+        780,
+        1040,
+        "site",
+        "Construction progress · 4"
+      ],
+      [
+        "romalina-classic-06.webp",
+        780,
+        1040,
+        "site",
+        "Construction progress · 5"
+      ],
+      [
+        "romalina-classic-07.webp",
+        780,
+        1040,
+        "site",
+        "Construction progress · 6"
+      ],
+      [
+        "romalina-classic-08.webp",
+        780,
+        1040,
+        "site",
+        "Construction progress · 7"
+      ]
+    ]
   },
 
   "hyderabad-farmhouse": {
@@ -1318,7 +1462,10 @@ window.KASU.PROJECTS = {
       ["Year", "2019"],
       ["Type", "Interior and exterior renders"],
       ["Location", "Doha, Qatar"],
-      ["Role", "Trainee Architect, at MZP"]
+      ["Role", "Trainee Architect, at MZP"],
+      ["Commercial hotel", "5,000,000 ft²"],
+      ["Commercial complex", "2,000,000 ft²"],
+      ["Mall", "3,000,000 ft²"]
     ],
     "t": "",
     "l": "",

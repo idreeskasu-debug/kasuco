@@ -717,10 +717,16 @@ const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')
 function icon(k){const p=ICON[k];return '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+p[0]+'"/><path class="h" d="'+p[1]+'"/></svg>';}
 const idxInfo=$('idx-info');let idxN=0;
 function idxHint(){if(!idxN){idxInfo.textContent='No matching projects. Try another name or discipline.';return;}idxInfo.textContent=idxN+(idxN===1?' work':' works')+' by year · '+(matchMedia('(hover:hover)').matches?'Hover a project for details, click to open':'Tap a project to open it');}
+const projectAliases={
+  'beta-builder':'Beta Builders', 'gym':'Lavanya Gym', 'symphonic':'Redbull Symphonia',
+  'checkmate':'Redbull Chess', 'mumbai-indians':'MI', 'tvs':'TVS Bike Ad 2024',
+  'hyderabad-farmhouse':'Hyderabad Presentation', 'kevinns-den':"Kevinn's Den",
+  'panchgani-bungalow':'Panchgani Bunglow', 'singhal-farmhouse':'Singhal Residence'
+};
 const search=$('idx-search');
 function matchesWork(w){
   const query=search.value.trim().toLowerCase();
-  return (!idxFilter||w[2]===idxFilter) && [w[1],w[0],G[w[2]],w[3]].join(' ').toLowerCase().includes(query);
+  return (!idxFilter||w[2]===idxFilter) && [w[1],w[0],G[w[2]],w[3],projectAliases[w[5]]].join(' ').toLowerCase().includes(query);
 }
 search.addEventListener('input',buildIdx);
 function buildIdx(){const ys=[...new Set(WORKS.map(w=>w[0]))];let h='';idxN=0;
@@ -742,12 +748,12 @@ function setIdx(on){idxOpen=on;idx.classList.toggle('on',on);idx.setAttribute('a
 $('idxBtn').addEventListener('click',()=>setIdx(true));$('idx-close').addEventListener('click',()=>setIdx(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&idxOpen)setIdx(false);});
 const pressList=k=>'<div class="covs">'+PRESS[k].map((x,n)=>'<a class="cov'+(n%3===1?' k':n%3===2?' m':'')+'" href="'+x[2]+'" target="_blank" rel="noopener"><span class="cov-i">'+(x[3]?x[3]:'Feature')+'</span><b>'+esc(x[0])+'</b><span class="cov-t">'+esc(x[1])+'</span><span class="cov-r">Read the feature</span></a>').join('')+'</div>';
-const KIND={plan:'Plans',section:'Sections',elev:'Elevations',axo:'Axonometrics','3d':'3D views',built:'Built',detail:'Details',mood:'Moodboard',ill:'Illustrations'},KORD=['plan','section','elev','axo','3d','built','ill','detail','mood'];
+const KIND={plan:'Plans',section:'Sections',elev:'Elevations',axo:'Axonometrics','3d':'3D views',built:'Built',site:'On site',detail:'Details',mood:'Moodboard',ill:'Illustrations'},KORD=['plan','section','elev','axo','3d','built','site','ill','detail','mood'];
 const pj=$('pj'),pjS=$('pj-scroll'),lb=$('lb');let pjOpen=false,pjI=-1,lbL=[],lbI=0;
 function pjList(){return WORKS.map((w,i)=>i).filter(i=>matchesWork(WORKS[i]));}
 function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p.i.map(([file,...info])=>[(p.imageBase||'img/p/')+file,...info]),by={};im.forEach((x,n)=>{(by[x[3]]=by[x[3]]||[]).push(n);});
   const drawings=['plan','section','elev','axo','detail','ill'];
-  const ks=KORD.filter(k=>by[k]&&!drawings.includes(k)),hero=im.findIndex(x=>x[3]==='3d'||x[3]==='built'||x[3]==='mood'||x[3]==='ill'),hi=hero<0?0:hero;
+  const ks=KORD.filter(k=>by[k]&&!drawings.includes(k)),hero=im.findIndex(x=>x[3]==='3d'||x[3]==='built'||x[3]==='site'||x[3]==='mood'||x[3]==='ill'),hi=hero<0?0:hero;
   let h='<header class="pj-head"><div><p class="pj-k">'+G[w[2]]+(SPAN[w[5]]?' · '+SPAN[w[5]]:w[0]?' · '+w[0]:'')+'</p><h2>'+esc(w[1])+'</h2>'+(p.t?'<p class="pj-intro">'+esc(p.t)+'</p>':'')+'</div><dl>'+p.f.map(f=>'<dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd>').join('')+(p.l?'<dt>Film</dt><dd><a href="'+p.l+'" target="_blank" rel="noopener">Watch on YouTube</a></dd>':'')+'</dl></header>';
   if(p.x)h+='<div class="pj-film pj-live"><iframe src="'+p.x+'" title="'+esc(w[1])+', animated presentation" allow="fullscreen" allowfullscreen></iframe></div><p class="pj-fl">'+esc(p.xn||'')+'</p>';
   else if(hero>=0)h+='<img class="pj-hero" src="'+im[hi][0]+'" width="'+im[hi][1]+'" height="'+im[hi][2]+'" alt="'+esc(w[1])+'" decoding="async">';
@@ -805,9 +811,9 @@ const ABOUT=`<div class="ab"><header class="pj-head"><div><p class="pj-k">Studio
 <p>The studio designs buildings and interiors, draws and models sets for films and advertising, produces renders, and develops concepts for live events. Every project on this site, from a twelve thousand square foot house to a set drawn in a single day, starts the same way: a plan, a 3D model, and an image that shows the space before it exists.</p></div></header>
 <section class="pj-sec"><h3>What the studio does</h3><div class="ab-4">
 <div><h4>Set design</h4><b>${workCount('s')}</b><p>Productions between 2024 and 2026. Artist impressions, 3D sets, layouts and setting-out drawings made with production designers, for ads such as Crocs, Spotify, Tanishq, Oreo, Kohler and Mumbai Indians, and for the films Sarzameen and Aankhon Ki Gustakhiyan. Most are designed in one to five days.</p></div>
-<div><h4>Architecture and interiors</h4><b>${workCount('a')}</b><p>Projects shown here. Eight were carried out at MuseLAB between 2020 and 2024: homes, resort villas, a high-rise facade and an airport security hall, from design through execution and co-ordination. The studio’s own work includes Hyderabad Farmhouse, a 2026 concept proposal for a farm destination on 5.25 acres, Hatond Farmhouse, an ongoing architecture project begun in 2025, Romalina Classic, a 2025 interior, and an office in Khar for Studio Tunnel, also 2025. Olakh, the redesign of the T2 security check area at Mumbai airport, won first prize in competition.</p></div>
+<div><h4>Architecture and interiors</h4><b>${workCount('a')}</b><p>Projects shown here. The work at MuseLAB spanned several scales between 2020 and 2024: homes, resort villas, a high-rise facade and an airport security hall, from design through execution and co-ordination. The studio’s own work includes Hyderabad Farmhouse, a 2026 concept proposal for a farm destination on 5.25 acres, Hatond Farmhouse, an ongoing architecture project begun in 2025, Romalina Classic, a 2025 interior, and an office in Khar for Studio Tunnel, also 2025. Olakh, the redesign of the T2 security check area at Mumbai airport, won first prize in competition.</p></div>
 <div><h4>Visualisation</h4><b>${workCount('v')}</b><p>Render sets shown here, alongside the renders on each architecture page. Interior, exterior and product renders, several of them shown beside the finished building.</p></div>
-<div><h4>Experiences</h4><b>${workCount('e')}</b><p>Concepts for live events in 2025 and 2026: Boiler Room × The Cathedral of Music, Red Bull Checkmate, Red Bull Symphonic, Mood Indigo, Belly of the Beast, and the Tree of Life art walk at the Serendipity Arts Festival in Goa. Concept design, visual identity and visualisation of stages, arenas and after-parties.</p></div></div></section>
+<div><h4>Experiences</h4><b>${workCount('e')}</b><p>Selected concepts for live events in 2025 and 2026: Boiler Room × The Cathedral of Music, Red Bull Checkmate, Red Bull Symphonic, Mood Indigo, Belly of the Beast, and the Tree of Life art walk at the Serendipity Arts Festival in Goa. Concept design, visual identity and visualisation of stages, arenas and after-parties.</p></div></div></section>
 <section class="pj-sec"><h3>Idrees Kasu</h3><div class="ab-2"><div>
 <p class="lead">Architect, concept artist and 3D artist, based in Mumbai.</p>
 <p>Idrees Kasu began in architecture, at MZP in Qatar in 2019 and then for more than three years at MuseLAB in Mumbai, first as Junior Architect and then as Project Architect. The work there covered houses, apartment interiors, a resort master plan, a high-rise facade and the T2 airport project, taken from concept to working drawings and site.</p>
