@@ -809,14 +809,21 @@ search.addEventListener('input',buildIdx);
 function filmLink(work){
   if(idxFilter!=='films')return '';
   const url=PROJ[work[5]].l;
-  return `<a class="film-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Watch ${esc(work[1])} (${work[0]}) on YouTube">YouTube ↗</a>`;
+  return `<a class="film-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Watch ${esc(work[1])} (${work[0]}) on YouTube">YouTube</a>`;
+}
+const indexBrands={'project-24-33':'Indica Easy',tvs:'TVS',spicejet:'SpiceJet',oppo:'OPPO'};
+function indexName(w){return indexBrands[w[5]]||w[6]||w[1];}
+function indexLabel(w){
+  const dates=SPAN[w[5]]?' <em>'+esc(SPAN[w[5]])+'</em>':'';
+  const subtitle=w[6]?'<small class="film-title">'+esc(w[1])+'</small>':'';
+  return '<b>'+esc(indexName(w))+dates+subtitle+'</b>';
 }
 function buildIdx(){const ys=[...new Set(WORKS.map(w=>w[0]))];let h='';idxN=0;
   for(const y of ys){const ws=WORKS.filter(w=>w[0]===y&&matchesWork(w));if(!ws.length)continue;idxN+=ws.length;
     h+='<section class="yr"><h3'+(y?'':' class="w"')+'>'+(y||'Undated')+'<small>'+ws.length+(y?'':' · year to be confirmed')+'</small></h3><ul>'+
-      ws.map(w=>'<li tabindex="0" data-i="'+WORKS.indexOf(w)+'">'+icon(w[4])+'<b>'+esc(w[1])+(SPAN[w[5]]?' <em>'+SPAN[w[5]]+'</em>':'')+'</b>'+filmLink(w)+'</li>').join('')+'</ul></section>';}
+      ws.map(w=>'<li tabindex="0" data-i="'+WORKS.indexOf(w)+'">'+icon(w[4])+indexLabel(w)+filmLink(w)+'</li>').join('')+'</ul></section>';}
   idxBody.innerHTML=h;idxBody.scrollTop=0;idxHint();}
-function idxShow(e){const li=e.target.closest&&e.target.closest('li');if(!li)return;const w=WORKS[+li.dataset.i];idxInfo.innerHTML='<b>'+esc(w[1])+'</b> · '+G[w[2]]+(w[3]?' · '+esc(w[3]):'');}
+function idxShow(e){const li=e.target.closest&&e.target.closest('li');if(!li)return;const w=WORKS[+li.dataset.i];idxInfo.innerHTML='<b>'+esc(indexName(w))+'</b> · '+G[w[2]]+(w[3]?' · '+esc(w[3]):'');}
 idxBody.addEventListener('pointerover',idxShow);idxBody.addEventListener('focusin',idxShow);
 idxBody.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')idxHint();});
 

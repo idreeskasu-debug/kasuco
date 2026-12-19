@@ -69,6 +69,10 @@ canvas#cell,canvas#gl{position:fixed;z-index:0;display:block;pointer-events:none
 .yr svg .h{stroke-width:.8;opacity:.55}
 #idx-body.sm svg{stroke-width:2}#idx-body.sm svg .h{display:none}
 .yr b{font:400 clamp(10.5px,calc(var(--r)*.52),16px)/1.1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.yr .film-title{display:block;margin-top:3px;color:var(--muted);font:400 12px/1.35 var(--display);letter-spacing:0}
+.yr li:has(.film-title){align-items:flex-start;padding-block:9px}
+.yr li:has(.film-title) svg{width:23px;height:23px}
+.yr li:has(.film-title) .film-link{padding-top:3px}
 .yr .film-link{margin-left:auto;flex:none;padding:7px 0 7px 5px;font:500 11px var(--mono);color:var(--ink);text-underline-offset:3px}
 .yr li b{white-space:normal;overflow-wrap:anywhere;line-height:1.24}
 .yr li:hover svg,.yr li:focus svg{transform:scale(1.35) rotate(-4deg)}
