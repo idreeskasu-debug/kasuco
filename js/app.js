@@ -782,6 +782,7 @@ function icon(k){const p=ICON[k];return '<svg viewBox="0 0 48 48" aria-hidden="t
 const idxInfo=$('idx-info');let idxN=0;
 function idxHint(){if(!idxN){idxInfo.textContent='No matching projects. Try another name or discipline.';return;}idxInfo.textContent=idxN+(idxN===1?' work':' works')+' by year · '+(matchMedia('(hover:hover)').matches?'Hover a project for details, click to open':'Tap a project to open it');}
 const projectAliases={
+  'project-24-33':'Tamanna Bhatia',
   'aankhon-ki-gustakhiyan':'Ankhon Ki Gustakhiyan',
   'ananyaa-tattoo':'Ananya Tattoo',
   'jadeblue':'JB x JB', 'hatond-farmhouse':'Hatond Villa', 'hettich':'Hittech Hitech',

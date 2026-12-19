@@ -118,11 +118,11 @@ window.KASU.WORKS = [
 [2024, "Peack Park Reception", "a", "", "hacienda", "peack-park-reception"],
 [2024, "Atlantis Lawn Area", "a", "", "hacienda", "atlantis-lawn-area"],
 [2024, "Tiger Baby Office", "a", "", "hacienda", "tiger-baby-office"],
-[2024, "Project 24.12", "u", "", "ply", "project-24-12"],
+[2024, "LIXIL", "v", "Branding visuals · Design deck", "ply", "project-24-12"],
 [2024, "Soul AI", "u", "", "ply", "soul-ai"],
 [2024, "Crew Cut", "u", "", "ply", "crew-cut"],
 [2024, "Darwaza", "u", "", "ply", "darwaza"],
-[2024, "Project 24.33", "u", "", "ply", "project-24-33"],
+[2024, "Indica Easy — Tamannaah Bhatia", "s", "Set design", "vid", "project-24-33"],
 [2024, "Sovereign Spaces", "u", "", "ply", "sovereign-spaces"],
 [2024, "Bodo", "u", "", "ply", "bodo"],
 [2024, "Lavanya Set", "s", "", "vid", "lavanya-set"],
@@ -210,11 +210,17 @@ window.KASU.PROJECTS = {
   "peack-park-reception": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
   "atlantis-lawn-area": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
   "tiger-baby-office": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
-  "project-24-12": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "project-24-12": {
+    "f": [["Year", "2024"], ["Brand", "LIXIL"], ["Scope", "Branding visuals"], ["Format", "Design deck"]],
+    "t": "", "l": "", "i": []
+  },
   "soul-ai": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
   "crew-cut": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
   "darwaza": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
-  "project-24-33": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
+  "project-24-33": {
+    "f": [["Year", "2024"], ["Brand", "Indica Easy"], ["Featuring", "Tamannaah Bhatia"], ["Scope", "Set design"]],
+    "t": "", "l": "https://www.youtube.com/watch?v=DN2knzWA6IU", "i": []
+  },
   "sovereign-spaces": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
   "bodo": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
   "lavanya-set": {"f": [["Year", "2024"]], "t": "", "l": "", "i": []},
