@@ -416,7 +416,19 @@ const pods=[],ripples=[];const pointerPod={a:0,amp:0,sig:.32},dragPod={a:0,amp:0
 function wrap(a){a%=TAU;if(a>Math.PI)a-=TAU;if(a<-Math.PI)a+=TAU;return a;}
 function bump(a,p){if(p.amp===0)return 0;const d=wrap(a-p.a);return p.amp*Math.exp(-d*d/(2*p.sig*p.sig));}
 function radiusAt(a,t){let r=1;for(let m=0;m<modes.length;m++){const q=modes[m];r+=q[1]*Math.sin(q[0]*a+q[2]+q[3]*t);}
-  let R=baseR*r+bump(a,pointerPod)+bump(a,dragPod);for(let i=0;i<pods.length;i++)R+=bump(a,pods[i]);for(let i=0;i<ripples.length;i++)R+=bump(a,ripples[i]);return R;}
+  if(!reduce)r+=.018*Math.sin(t*1.7)+.013*Math.sin(3*a-t*1.25);
+  let R=baseR*r+bump(a,pointerPod)+bump(a,dragPod);for(let i=0;i<pods.length;i++)R+=bump(a,pods[i]);for(let i=0;i<ripples.length;i++)R+=bump(a,ripples[i]);
+  // Compress the last part of each reach before the membrane meets a label or screen edge.
+  const x=Math.cos(a),y=Math.sin(a);
+  const sideSpace=layout==='sides'?Math.min(baseR+94,W/2-156):W/2-8;
+  const verticalSpace=layout==='ends'?baseR*1.16+15:H/2-(y<0?padT+8:12);
+  const horizontalLimit=(Math.max(sideSpace,baseR*.94)-Math.sign(x)*(cx-ccx))/Math.max(.001,Math.abs(x));
+  const verticalLimit=(verticalSpace-Math.sign(y)*(cy-(layout==='ends'?ccy:H/2)))/Math.max(.001,Math.abs(y));
+  const limit=Math.min(horizontalLimit,verticalLimit,cvS/2-Math.hypot(cx-ccx,cy-ccy)-8);
+  const cushion=baseR*.16;
+  if(R<=limit-cushion)return R;
+  return limit-cushion*Math.exp((limit-cushion-R)/cushion);
+}
 function memR(a){let f=((a%TAU)+TAU)%TAU/TAU*N;const i=f|0;f-=i;return mem[i%N]*(1-f)+mem[(i+1)%N]*f;}
 
 /* ================= particles ================= */
@@ -432,6 +444,13 @@ function wavR(a,T,k){return (k?66:54)*(1+.085*Math.sin(6*a+T*(k?-.7:.9))+.05*Mat
 /* ================= pointer ================= */
 const ptr={x:-1e4,y:-1e4,active:false,down:false,downT:0,moved:0,target:null,vx:0,vy:0};
 let hovered=null,selected=null;
+const current={x:0,y:0,dx:0,dy:0};
+function sendWave(angle,strength){
+  if(reduce||ripples.length>6)return;
+  for(const direction of [-1,1]){
+    ripples.push({a:angle,amp:strength*baseR,sig:.14,life:1,speed:direction*2.3});
+  }
+}
 function local(e){return [e.clientX,e.clientY];}
 function onBody(o,x,y){return Math.hypot(x-cx-o.x,y-cy-o.y)<o.rad*S*o.scale*.9+(coarse?12:3);}
 function pick(x,y){let best=null,bd=1e9;
@@ -440,7 +459,14 @@ function pick(x,y){let best=null,bd=1e9;
 hit.addEventListener('pointerdown',e=>{const [x,y]=local(e);ptr.x=x;ptr.y=y;ptr.down=true;ptr.active=true;ptr.downT=performance.now();ptr.moved=0;ptr.vx=ptr.vy=0;
   const o=pick(x,y);ptr.target=o;if(o&&onBody(o,x,y)){o.drag=true;o.gx=o.x-(x-cx);o.gy=o.y-(y-cy);hit.classList.add('grabbing');}
   try{hit.setPointerCapture(e.pointerId)}catch(_){ } poke(x,y);hideHint();});
-hit.addEventListener('pointermove',e=>{const [x,y]=local(e);ptr.vx=x-ptr.x;ptr.vy=y-ptr.y;if(ptr.down)ptr.moved+=Math.hypot(ptr.vx,ptr.vy);ptr.x=x;ptr.y=y;ptr.active=true;
+hit.addEventListener('pointermove',e=>{const [x,y]=local(e);if(ptr.active&&!reduce){
+    current.dx+=x-ptr.x;
+    current.dy+=y-ptr.y;
+    const wasInside=Math.hypot(ptr.x-cx,ptr.y-cy)<memR(Math.atan2(ptr.y-cy,ptr.x-cx));
+    const angle=Math.atan2(y-cy,x-cx);
+    if(wasInside!==(Math.hypot(x-cx,y-cy)<memR(angle)))sendWave(angle,.042);
+  }
+  ptr.vx=x-ptr.x;ptr.vy=y-ptr.y;if(ptr.down)ptr.moved+=Math.hypot(ptr.vx,ptr.vy);ptr.x=x;ptr.y=y;ptr.active=true;
   if(!ptr.down&&!coarse){const h=pick(x,y);if(h!==hovered){hovered=h;hit.className=h?'point':'';}}},{passive:true});
 function up(){if(!ptr.down)return;ptr.down=false;const o=ptr.target;hit.classList.remove('grabbing');
   if(o){o.drag=false;const sp=Math.hypot(o.vx,o.vy);if(sp>900){o.vx*=900/sp;o.vy*=900/sp;}}
@@ -449,7 +475,7 @@ function up(){if(!ptr.down)return;ptr.down=false;const o=ptr.target;hit.classLis
 hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);
 hit.addEventListener('pointerleave',()=>{if(!ptr.down){ptr.active=false;hovered=null;ptr.x=-1e4;ptr.y=-1e4;}});
 function poke(x,y){const a=Math.atan2(y-cy,x-cx),d=Math.hypot(x-cx,y-cy),R=memR(a);
-  if(Math.abs(d-R)<46*S+20&&ripples.length<6)ripples.push({a,amp:(d<R?-1:1)*14*S,sig:.12,life:1});
+  if(d<R+baseR*.5)sendWave(a,.075);
   for(const g of gran){const dx=g.x+cx-x,dy=g.y+cy-y,q=dx*dx+dy*dy;if(q<9000){const s=Math.sqrt(q)+1,f=60/(s+20);g.vx+=dx/s*f;g.vy+=dy/s*f;}}}
 
 /* ================= card ================= */
@@ -478,17 +504,40 @@ let fx=0,fy=0,flowX=0,flowY=0;
 function field(x,y){const u=x/baseR,v=y/baseR,w=1-u*u-v*v;fx=Math.sin(v*3.1+T*.35)*7-v*9+flowX*w;fy=Math.cos(u*2.7-T*.3)*7+u*9+flowY*w;}
 function step(dt){
   T+=dt;const sp=reduce?.3:1;
-  let tx=ccx,ty=ccy;const pa=ptr.active&&ptr.x>-1e3;
-  if(pa){const dx=ptr.x-ccx,dy=ptr.y-ccy,d=Math.hypot(dx,dy)||1,k=Math.min(d,600)/600*26*(layout==='ends'?.5:1);tx+=dx/d*k;ty+=dy/d*k;}
-  cx+=(tx-cx)*Math.min(1,dt*.8);cy+=(ty-cy)*Math.min(1,dt*.8);
+  const pa=ptr.active&&ptr.x>-1e3;
+  const follow=pa&&!reduce&&!selected&&!ptr.down&&!hovered;
+  const dx=ptr.x-ccx,dy=ptr.y-ccy;
+  const distance=Math.max(1,Math.hypot(dx,dy));
+  const reach=follow?Math.min(distance*.16,baseR*.14):0;
+  const ease=1-Math.exp(-dt*(follow?4.5:2.8));
+  if(!ptr.down&&!hovered){
+    cx+=(ccx+dx/distance*reach-cx)*ease;
+    cy+=(ccy+dy/distance*reach-cy)*ease;
+  }
+  // Integrate motion once per frame so the wake is independent of mouse polling rate.
+  const speedLimit=Math.max(dt,Math.hypot(current.dx,current.dy)/1300);
+  const blend=1-Math.exp(-dt*8);
+  current.x+=((pa?current.dx/speedLimit:0)-current.x)*blend;
+  current.y+=((pa?current.dy/speedLimit:0)-current.y)*blend;
+  current.dx=current.dy=0;
   let target=0;
-  if(pa){const a=Math.atan2(ptr.y-cy,ptr.x-cx),d=Math.hypot(ptr.x-cx,ptr.y-cy);
-    if(d>baseR*.9&&d<baseR*1.9){target=Math.min(.32*baseR,(d-baseR*.9)*.5);pointerPod.a+=wrap(a-pointerPod.a)*Math.min(1,dt*4);}}
-  pointerPod.amp+=(target-pointerPod.amp)*Math.min(1,dt*(target>pointerPod.amp?1.6:1.1));if(pointerPod.amp<.01)pointerPod.amp=0;
+  if(pa&&!reduce&&!selected){
+    const angle=Math.atan2(ptr.y-cy,ptr.x-cx);
+    const range=Math.hypot(ptr.x-cx,ptr.y-cy)/baseR;
+    const edge=cl((range-.24)/.85);
+    const room=layout==='sides'?Math.abs(Math.cos(angle)):Math.abs(Math.sin(angle));
+    target=baseR*edge*(.13+.17*room)*(ptr.down ? .45 : 1);
+    pointerPod.a+=wrap(angle-pointerPod.a)*(1-Math.exp(-dt*10));
+    pointerPod.sig=.42-.16*edge;
+  }
+  pointerPod.amp+=(target-pointerPod.amp)*(1-Math.exp(-dt*(target>pointerPod.amp?7:3.6)));
+  if(pointerPod.amp<.01)pointerPod.amp=0;
   if(pods.length<2&&Math.random()<dt*.25)pods.push({a:Math.random()*TAU-Math.PI,amp:0,target:(.07+Math.random()*.07)*baseR,sig:.22+Math.random()*.16,life:5+Math.random()*4,age:0});
   for(let i=pods.length-1;i>=0;i--){const p=pods[i];p.age+=dt*sp;const k=p.age<p.life*.4?p.age/(p.life*.4):Math.max(0,1-(p.age-p.life*.4)/(p.life*.6));
     p.amp=p.target*(.5-.5*Math.cos(Math.PI*k));if(p.age>p.life)pods.splice(i,1);}
-  for(let i=ripples.length-1;i>=0;i--){const r=ripples[i];r.life-=dt*1.4;r.amp*=Math.pow(.2,dt);r.sig+=dt*.08;if(r.life<=0)ripples.splice(i,1);}
+  for(let i=ripples.length-1;i>=0;i--){const r=ripples[i];r.life-=dt*1.15;
+    if(r.speed)r.a+=r.speed*dt;
+    r.amp*=Math.exp(-dt*3.5);r.sig+=dt*.12;if(r.life<=0)ripples.splice(i,1);}
   const tt=T*sp;for(let i=0;i<N;i++)mem[i]=radiusAt(i/N*TAU,tt);
   let best=pointerPod;for(let i=0;i<pods.length;i++)if(pods[i].amp>best.amp)best=pods[i];
   const fs=best.amp/baseR;flowX=Math.cos(best.a)*fs*26;flowY=Math.sin(best.a)*fs*26;
@@ -497,7 +546,12 @@ function step(dt){
     if(fly){}else if(o.drag){let nx=pxl+o.gx,ny=pyl+o.gy;const dd=Math.hypot(nx,ny),mx=memR(Math.atan2(ny,nx))+baseR*.12;if(dd>mx){nx*=mx/dd;ny*=mx/dd;}o.vx=(nx-o.x)/dt*.5;o.vy=(ny-o.y)/dt*.5;o.x=nx;o.y=ny;}
     else{field(o.x,o.y);o.vx+=(fx*.35-o.vx)*dt*.6;o.vy+=(fy*.35-o.vy)*dt*.6;
       if(o.def){o.vx+=(o.def.home[0]*baseR-o.x)*dt*.06;o.vy+=(o.def.home[1]*baseR-o.y)*dt*.06;}
-      const dx=o.x-pxl,dy=o.y-pyl,d=Math.hypot(dx,dy),inf=r+70*S+30;
+      const dx=o.x-pxl,dy=o.y-pyl,d=Math.hypot(dx,dy),inf=r+100*S+30;
+      if(!reduce&&d<inf&&o!==hovered&&o!==selected){
+        const drift=(1-d/inf)*(o.def ? .65 : 1.6)*dt;
+        o.vx+=current.x*drift;
+        o.vy+=current.y*drift;
+      }
       if(d<inf&&o!==hovered&&o!==selected&&d>0){const f=(1-d/inf)*(ptr.down?520:240);o.vx+=dx/d*f*dt;o.vy+=dy/d*f*dt;}
       const dm=Math.pow(.35,dt);o.vx*=dm;o.vy*=dm;}
     if(!fly)for(let m=0;m<orgs.length;m++){if(m===n)continue;const q=orgs[m],dx=o.x-q.x,dy=o.y-q.y,d=Math.hypot(dx,dy)||.01,mm=(o.rad*o.scale+q.rad*q.scale)*S*.86+4;
@@ -507,18 +561,28 @@ function step(dt){
     if(d>lim&&!fly){if(o.drag){dragAmp=Math.max(dragAmp,Math.min(baseR*.5,d-lim));dragPod.a=a;}
       else{const k=lim/d,e=Math.min(1,dt*6);o.x+=(o.x*k-o.x)*e;o.y+=(o.y*k-o.y)*e;o.vx*=.9;o.vy*=.9;}}
     const hv=(o===hovered||o.drag)?1:0;o.hover+=(hv-o.hover)*Math.min(1,dt*8);o.sel+=((o===selected?1:0)-o.sel)*Math.min(1,dt*6);
-    o.scale=1+.1*o.hover+.06*o.sel;o.rot=(.1*Math.sin(T*.4*sp+o.ph)+.05*Math.sin(T*.23*sp+o.ph*2))+Math.max(-.25,Math.min(.25,o.vx*.0016));
+    o.scale=1+(reduce ? .1 : .18)*o.hover+.06*o.sel;o.rot=(.1*Math.sin(T*.4*sp+o.ph)+.05*Math.sin(T*.23*sp+o.ph*2))+Math.max(-.25,Math.min(.25,o.vx*.0016));
     if(phase===1){const d=n?1.9+n*.07:1.5,k=cl((T-d)/(n?2:1.2)),e=n?1-Math.pow(1-k,4):eo(k);o.appear=n?cl((T-d)/.5):cl((T-d)/.8);o.grow=n?.3+.7*e:.3+.7*e;
       if(k<1){const sg=n%2?1:-1,at=Math.atan2(o.ty0,o.tx0),rt=Math.hypot(o.tx0,o.ty0),Rs=n?.62*Math.hypot(W,H):0,a=at+(1-e)*1.25*sg+(o.ph-Math.PI)*.2*(1-e),R=Rs+(rt-Rs)*e;o.x=Math.cos(a)*R;o.y=Math.sin(a)*R;o.vx=o.vy=0;if(n)o.rot+=(1-e)*2.6*sg;}}
     else{o.appear=1;o.grow=1;}}
   if(phase===1){const mk2=cl((T-4.3)/1.9);memK=mk2*mk2*(3-2*mk2);if(T>IEND){phase=2;memK=1;lead.style.opacity='';document.documentElement.classList.remove('form');introCv=false;resize();fAcc=0;fN=0;}}
   dragPod.amp+=(dragAmp-dragPod.amp)*Math.min(1,dt*(dragAmp>dragPod.amp?10:2.4));if(dragPod.amp<.01)dragPod.amp=0;
-  const fR=80*S+30,gR=60*S+24;
+  const fR=105*S+30,gR=90*S+24;
+  function stir(p,range,strength){
+    const dx=p.x-pxl,dy=p.y-pyl,q=dx*dx+dy*dy;
+    if(q>=range*range)return;
+    const d=Math.sqrt(q)||1;
+    const falloff=1-d/range;
+    const push=falloff*strength/d;
+    const swirl=(dx*current.y-dy*current.x)/(range*range)*3;
+    p.vx+=(dx*push+(current.x*3-dy*swirl)*falloff)*dt;
+    p.vy+=(dy*push+(current.y*3+dx*swirl)*falloff)*dt;
+  }
   for(let i=0;i<ribo.length;i++){const p=ribo[i];field(p.x,p.y);p.vx+=(fx-p.vx)*dt*.8;p.vy+=(fy-p.vy)*dt*.8;
-    const dx=p.x-pxl,dy=p.y-pyl,q=dx*dx+dy*dy;if(q<fR*fR){const d=Math.sqrt(q)||1,f=(1-d/fR)*900;p.vx+=dx/d*f*dt;p.vy+=dy/d*f*dt;}
+    stir(p,fR,900);
     p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y);if(d>baseR*.7){const lim=memR(Math.atan2(p.y,p.x))-16*S;if(d>lim){p.x*=lim/d;p.y*=lim/d;p.vx*=-.3;p.vy*=-.3;}}}
   for(let i=0;i<gran.length;i++){const p=gran[i];field(p.x,p.y);p.vx+=(fx*1.3+(Math.random()-.5)*60-p.vx)*dt*1.2;p.vy+=(fy*1.3+(Math.random()-.5)*60-p.vy)*dt*1.2;
-    const dx=p.x-pxl,dy=p.y-pyl,q=dx*dx+dy*dy;if(q<gR*gR){const d=Math.sqrt(q)||1,f=(1-d/gR)*700;p.vx+=dx/d*f*dt;p.vy+=dy/d*f*dt;}
+    stir(p,gR,700);
     p.x+=p.vx*dt;p.y+=p.vy*dt;const d=Math.hypot(p.x,p.y);if(d>baseR*.7){const lim=memR(Math.atan2(p.y,p.x))-13*S;if(d>lim){p.x*=lim/d;p.y*=lim/d;p.vx*=-.3;p.vy*=-.3;}}}
   vesT-=dt;const golgi=orgs[2];
   if(vesT<=0&&vesicles.length<5){vesT=1.6+Math.random()*1.8;const a=Math.atan2(golgi.y,golgi.x)+(Math.random()-.5)*1.8;vesicles.push({x:golgi.x+(Math.random()-.5)*40*S,y:golgi.y+(Math.random()-.5)*30*S,a,sp:26+Math.random()*14,fused:0,born:0});}
