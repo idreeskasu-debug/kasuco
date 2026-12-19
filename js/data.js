@@ -132,7 +132,6 @@ window.KASU.WORKS = [
 [2024, "Balewadi Commercial Interior", "v", "3D visualisation", "towers", "balewadi"],
 [2024, "Merari", "v", "3D visualisation", "towers", "merari"],
 [2024, "Krisala", "v", "3D visualisation", "towers", "krisala"],
-[2024, "Indica", "s", "Set design", "vid", "indica"],
 [2024, "Limca", "s", "Set design", "vid", "limca"],
 [2024,'Tide','s','Ad · PD Anindya Choudhury (Bodo)','washer','tide'],
 [2024,'Spotify','s','Ad · PD Arzoo Ali','phones','spotify'],
@@ -263,7 +262,6 @@ window.KASU.PROJECTS = {
   "balewadi": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
   "merari": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
   "krisala": {"f": [["Year", "2024"], ["Scope", "3D visualisation"]], "t": "", "l": "", "i": []},
-  "indica": {"f": [["Year", "2024"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
   "limca": {"f": [["Year", "2024"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
   "three-palm-trees": {
     "f": [
