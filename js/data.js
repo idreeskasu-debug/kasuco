@@ -457,7 +457,7 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=Xlxa0NFjadM",
     "i": [
-      ["beardo-01.webp", 1600, 426, "3d", ""]
+      ["lit/beardo-01.webp", 1600, 426, "3d", ""]
     ]
   },
 
@@ -476,10 +476,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=hDiBL2e-5EU",
     "i": [
-      ["netflix-4700bc-01.webp", 1280, 589, "3d", ""],
-      ["netflix-4700bc-02.webp", 1260, 581, "3d", ""],
-      ["netflix-4700bc-03.webp", 1260, 581, "3d", ""],
-      ["netflix-4700bc-04.webp", 1260, 581, "3d", ""]
+      ["lit/netflix-4700bc-01.webp", 1280, 589, "3d", ""],
+      ["lit/netflix-4700bc-02.webp", 1260, 581, "3d", ""],
+      ["lit/netflix-4700bc-03.webp", 1260, 581, "3d", ""],
+      ["lit/netflix-4700bc-04.webp", 1260, 581, "3d", ""]
     ]
   },
 
@@ -498,10 +498,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=Hgv9G0Y9YHc",
     "i": [
-      ["star-cement-01.webp", 1440, 663, "3d", ""],
-      ["star-cement-02.webp", 1440, 663, "3d", ""],
-      ["star-cement-03.webp", 1440, 663, "3d", ""],
-      ["star-cement-04.webp", 1440, 663, "3d", ""]
+      ["lit/star-cement-01.webp", 1440, 663, "3d", ""],
+      ["lit/star-cement-02.webp", 1440, 663, "3d", ""],
+      ["lit/star-cement-03.webp", 1440, 663, "3d", ""],
+      ["lit/star-cement-04.webp", 1440, 663, "3d", ""]
     ]
   },
 
@@ -517,10 +517,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["cellecor-01.webp", 1440, 960, "3d", ""],
-      ["cellecor-02.webp", 1440, 960, "3d", ""],
-      ["cellecor-03.webp", 1440, 960, "3d", ""],
-      ["cellecor-04.webp", 1440, 960, "3d", ""]
+      ["lit/cellecor-01.webp", 1440, 960, "3d", ""],
+      ["lit/cellecor-02.webp", 1440, 960, "3d", ""],
+      ["lit/cellecor-03.webp", 1440, 960, "3d", ""],
+      ["lit/cellecor-04.webp", 1440, 960, "3d", ""]
     ]
   },
 
@@ -539,10 +539,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=WIou8ZCsWZg",
     "i": [
-      ["oppo-01.webp", 1440, 663, "3d", ""],
-      ["oppo-02.webp", 1440, 663, "3d", ""],
-      ["oppo-03.webp", 1422, 956, "3d", ""],
-      ["oppo-04.webp", 1422, 656, "3d", ""]
+      ["lit/oppo-01.webp", 1440, 663, "3d", ""],
+      ["lit/oppo-02.webp", 1440, 663, "3d", ""],
+      ["lit/oppo-03.webp", 1422, 956, "3d", ""],
+      ["lit/oppo-04.webp", 1422, 656, "3d", ""]
     ]
   },
 
@@ -558,10 +558,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["rendezvous-taj-01.webp", 1260, 709, "3d", ""],
-      ["rendezvous-taj-02.webp", 1280, 720, "3d", ""],
-      ["rendezvous-taj-03.webp", 1260, 709, "3d", ""],
-      ["rendezvous-taj-04.webp", 1280, 720, "3d", ""]
+      ["lit/rendezvous-taj-01.webp", 1260, 709, "3d", ""],
+      ["lit/rendezvous-taj-02.webp", 1280, 720, "3d", ""],
+      ["lit/rendezvous-taj-03.webp", 1260, 709, "3d", ""],
+      ["lit/rendezvous-taj-04.webp", 1280, 720, "3d", ""]
     ]
   },
 
@@ -577,9 +577,9 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["e3-01.webp", 1260, 581, "3d", ""],
-      ["e3-02.webp", 1440, 663, "3d", ""],
-      ["e3-03.webp", 1440, 663, "3d", ""]
+      ["lit/e3-01.webp", 1260, 581, "3d", ""],
+      ["lit/e3-02.webp", 1440, 663, "3d", ""],
+      ["lit/e3-03.webp", 1440, 663, "3d", ""]
     ]
   },
 
@@ -595,10 +595,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["sarzameen-01.webp", 1261, 581, "3d", ""],
-      ["sarzameen-02.webp", 1440, 663, "3d", ""],
-      ["sarzameen-03.webp", 1261, 581, "3d", ""],
-      ["sarzameen-04.webp", 2048, 945, "3d", ""]
+      ["lit/sarzameen-01.webp", 1261, 581, "3d", ""],
+      ["lit/sarzameen-02.webp", 1440, 663, "3d", ""],
+      ["lit/sarzameen-03.webp", 1261, 581, "3d", ""],
+      ["lit/sarzameen-04.webp", 2048, 945, "3d", ""]
     ]
   },
 
@@ -614,14 +614,14 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["aankhon-ki-gustakhiyan-01.webp", 1440, 663, "3d", ""],
-      ["aankhon-ki-gustakhiyan-02.webp", 1440, 663, "3d", ""],
-      ["aankhon-ki-gustakhiyan-03.webp", 1440, 663, "3d", ""],
-      ["aankhon-ki-gustakhiyan-04.webp", 1260, 581, "3d", ""],
-      ["aankhon-ki-gustakhiyan-05.webp", 1440, 663, "3d", ""],
-      ["aankhon-ki-gustakhiyan-06.webp", 1260, 581, "3d", ""],
-      ["aankhon-ki-gustakhiyan-07.webp", 1260, 581, "3d", ""],
-      ["aankhon-ki-gustakhiyan-08.webp", 1260, 581, "3d", ""]
+      ["lit/aankhon-ki-gustakhiyan-01.webp", 1440, 663, "3d", ""],
+      ["lit/aankhon-ki-gustakhiyan-02.webp", 1440, 663, "3d", ""],
+      ["lit/aankhon-ki-gustakhiyan-03.webp", 1440, 663, "3d", ""],
+      ["lit/aankhon-ki-gustakhiyan-04.webp", 1260, 581, "3d", ""],
+      ["lit/aankhon-ki-gustakhiyan-05.webp", 1440, 663, "3d", ""],
+      ["lit/aankhon-ki-gustakhiyan-06.webp", 1260, 581, "3d", ""],
+      ["lit/aankhon-ki-gustakhiyan-07.webp", 1260, 581, "3d", ""],
+      ["lit/aankhon-ki-gustakhiyan-08.webp", 1260, 581, "3d", ""]
     ]
   },
 
@@ -637,9 +637,9 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["van-heusen-01.webp", 2048, 945, "3d", ""],
-      ["van-heusen-02.webp", 945, 1260, "3d", ""],
-      ["van-heusen-03.webp", 2048, 945, "3d", ""]
+      ["lit/van-heusen-01.webp", 2048, 945, "3d", ""],
+      ["lit/van-heusen-02.webp", 945, 1260, "3d", ""],
+      ["lit/van-heusen-03.webp", 2048, 945, "3d", ""]
     ]
   },
 
@@ -677,9 +677,9 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=w0v1jGybJg0",
     "i": [
-      ["spotify-01.webp", 1440, 810, "3d", ""],
-      ["spotify-02.webp", 2048, 1152, "3d", ""],
-      ["spotify-03.webp", 1440, 810, "3d", ""]
+      ["lit/spotify-01.webp", 1440, 810, "3d", ""],
+      ["lit/spotify-02.webp", 2048, 1152, "3d", ""],
+      ["lit/spotify-03.webp", 1440, 810, "3d", ""]
     ]
   },
 
@@ -695,8 +695,8 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["tide-01.webp", 1425, 802, "3d", ""],
-      ["tide-02.webp", 1275, 717, "3d", ""]
+      ["lit/tide-01.webp", 1425, 802, "3d", ""],
+      ["lit/tide-02.webp", 1275, 717, "3d", ""]
     ]
   },
 
@@ -712,7 +712,7 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["dream-11-01.webp", 2048, 1152, "3d", ""]
+      ["lit/dream-11-01.webp", 2048, 1152, "3d", ""]
     ]
   },
 
@@ -730,10 +730,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=OSKRc2Tzmx4",
     "i": [
-      ["pilgrim-01.webp", 1111, 625, "3d", ""],
-      ["pilgrim-02.webp", 1272, 716, "3d", ""],
-      ["pilgrim-03.webp", 1272, 716, "3d", ""],
-      ["pilgrim-04.webp", 1272, 716, "3d", ""]
+      ["lit/pilgrim-01.webp", 1111, 625, "3d", ""],
+      ["lit/pilgrim-02.webp", 1272, 716, "3d", ""],
+      ["lit/pilgrim-03.webp", 1272, 716, "3d", ""],
+      ["lit/pilgrim-04.webp", 1272, 716, "3d", ""]
     ]
   },
 
@@ -752,10 +752,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=KNMwIoc7L2w",
     "i": [
-      ["plix-01.webp", 1272, 716, "3d", ""],
-      ["plix-02.webp", 1111, 625, "3d", ""],
-      ["plix-03.webp", 1272, 716, "3d", ""],
-      ["plix-04.webp", 1272, 716, "3d", ""]
+      ["lit/plix-01.webp", 1272, 716, "3d", ""],
+      ["lit/plix-02.webp", 1111, 625, "3d", ""],
+      ["lit/plix-03.webp", 1272, 716, "3d", ""],
+      ["lit/plix-04.webp", 1272, 716, "3d", ""]
     ]
   },
 
@@ -774,14 +774,14 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=fvpb6P0bkB8",
     "i": [
-      ["cmf-01.webp", 1271, 715, "3d", ""],
-      ["cmf-02.webp", 1271, 950, "3d", ""],
-      ["cmf-03.webp", 1271, 715, "3d", ""],
-      ["cmf-04.webp", 1271, 715, "3d", ""],
-      ["cmf-05.webp", 1271, 715, "3d", ""],
-      ["cmf-06.webp", 1271, 715, "3d", ""],
-      ["cmf-07.webp", 1271, 715, "3d", ""],
-      ["cmf-08.webp", 1271, 715, "3d", ""]
+      ["lit/cmf-01.webp", 1271, 715, "3d", ""],
+      ["lit/cmf-02.webp", 1271, 950, "3d", ""],
+      ["lit/cmf-03.webp", 1271, 715, "3d", ""],
+      ["lit/cmf-04.webp", 1271, 715, "3d", ""],
+      ["lit/cmf-05.webp", 1271, 715, "3d", ""],
+      ["lit/cmf-06.webp", 1271, 715, "3d", ""],
+      ["lit/cmf-07.webp", 1271, 715, "3d", ""],
+      ["lit/cmf-08.webp", 1271, 715, "3d", ""]
     ]
   },
 
@@ -797,10 +797,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["tata-capital-01.webp", 1110, 624, "3d", ""],
-      ["tata-capital-02.webp", 1110, 624, "3d", ""],
-      ["tata-capital-03.webp", 1110, 624, "3d", ""],
-      ["tata-capital-04.webp", 1110, 624, "3d", ""]
+      ["lit/tata-capital-01.webp", 1110, 624, "3d", ""],
+      ["lit/tata-capital-02.webp", 1110, 624, "3d", ""],
+      ["lit/tata-capital-03.webp", 1110, 624, "3d", ""],
+      ["lit/tata-capital-04.webp", 1110, 624, "3d", ""]
     ]
   },
 
@@ -819,8 +819,8 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=Z-wH69l0RWM",
     "i": [
-      ["wellbeing-nutrition-01.webp", 1024, 1024, "3d", ""],
-      ["wellbeing-nutrition-02.webp", 1536, 1024, "3d", ""]
+      ["lit/wellbeing-nutrition-01.webp", 1024, 1024, "3d", ""],
+      ["lit/wellbeing-nutrition-02.webp", 1536, 1024, "3d", ""]
     ]
   },
 
@@ -839,10 +839,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=pe9ICMILwX0",
     "i": [
-      ["hettich-01.webp", 1260, 709, "3d", ""],
-      ["hettich-02.webp", 1260, 709, "3d", ""],
-      ["hettich-03.webp", 1260, 709, "3d", ""],
-      ["hettich-04.webp", 1260, 709, "3d", ""]
+      ["lit/hettich-01.webp", 1260, 709, "3d", ""],
+      ["lit/hettich-02.webp", 1260, 709, "3d", ""],
+      ["lit/hettich-03.webp", 1260, 709, "3d", ""],
+      ["lit/hettich-04.webp", 1260, 709, "3d", ""]
     ]
   },
 
@@ -861,12 +861,12 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=A9BCkLcuB_U",
     "i": [
-      ["jadeblue-01.webp", 1260, 1260, "3d", ""],
-      ["jadeblue-02.webp", 1260, 1260, "3d", ""],
-      ["jadeblue-03.webp", 1101, 619, "3d", ""],
-      ["jadeblue-04.webp", 1101, 619, "3d", ""],
-      ["jadeblue-05.webp", 1101, 619, "3d", ""],
-      ["jadeblue-06.webp", 1101, 619, "3d", ""]
+      ["lit/jadeblue-01.webp", 1260, 1260, "3d", ""],
+      ["lit/jadeblue-02.webp", 1260, 1260, "3d", ""],
+      ["lit/jadeblue-03.webp", 1101, 619, "3d", ""],
+      ["lit/jadeblue-04.webp", 1101, 619, "3d", ""],
+      ["lit/jadeblue-05.webp", 1101, 619, "3d", ""],
+      ["lit/jadeblue-06.webp", 1101, 619, "3d", ""]
     ]
   },
 
@@ -885,10 +885,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=cZqwsd0QYdY",
     "i": [
-      ["tanishq-25-01.webp", 1536, 1024, "3d", ""],
-      ["tanishq-25-02.webp", 1536, 1024, "3d", ""],
-      ["tanishq-25-03.webp", 1536, 1024, "3d", ""],
-      ["tanishq-25-04.webp", 1536, 1024, "3d", ""]
+      ["lit/tanishq-25-01.webp", 1536, 1024, "3d", ""],
+      ["lit/tanishq-25-02.webp", 1536, 1024, "3d", ""],
+      ["lit/tanishq-25-03.webp", 1536, 1024, "3d", ""],
+      ["lit/tanishq-25-04.webp", 1536, 1024, "3d", ""]
     ]
   },
 
@@ -909,13 +909,13 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["serendipity-01.webp", 1536, 1024, "3d", ""],
-      ["serendipity-02.webp", 1536, 1024, "3d", ""],
-      ["serendipity-03.webp", 1024, 1024, "3d", ""],
-      ["serendipity-04.webp", 1536, 1024, "3d", ""],
-      ["serendipity-05.webp", 1024, 1536, "3d", ""],
-      ["serendipity-06.webp", 1024, 1536, "3d", ""],
-      ["serendipity-07.webp", 1536, 1024, "3d", ""]
+      ["lit/serendipity-01.webp", 1536, 1024, "3d", ""],
+      ["lit/serendipity-02.webp", 1536, 1024, "3d", ""],
+      ["lit/serendipity-03.webp", 1024, 1024, "3d", ""],
+      ["lit/serendipity-04.webp", 1536, 1024, "3d", ""],
+      ["lit/serendipity-05.webp", 1024, 1536, "3d", ""],
+      ["lit/serendipity-06.webp", 1024, 1536, "3d", ""],
+      ["lit/serendipity-07.webp", 1536, 1024, "3d", ""]
     ]
   },
 
@@ -934,10 +934,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=YAJZ6sAVko4",
     "i": [
-      ["spicejet-01.webp", 1110, 624, "3d", ""],
-      ["spicejet-02.webp", 1271, 715, "3d", ""],
-      ["spicejet-03.webp", 1271, 715, "3d", ""],
-      ["spicejet-04.webp", 1110, 624, "3d", ""]
+      ["lit/spicejet-01.webp", 1110, 624, "3d", ""],
+      ["lit/spicejet-02.webp", 1271, 715, "3d", ""],
+      ["lit/spicejet-03.webp", 1271, 715, "3d", ""],
+      ["lit/spicejet-04.webp", 1110, 624, "3d", ""]
     ]
   },
 
@@ -956,14 +956,14 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://youtu.be/tN4UhcaJmto?si=XYRLndJNoixO3gw3",
     "i": [
-      ["kohler-01.webp", 1036, 582, "3d", ""],
-      ["kohler-02.webp", 1171, 658, "3d", ""],
-      ["kohler-03.webp", 1171, 658, "3d", ""],
-      ["kohler-04.webp", 1339, 753, "3d", ""],
-      ["kohler-05.webp", 1198, 674, "3d", ""],
-      ["kohler-06.webp", 1048, 589, "3d", ""],
-      ["kohler-07.webp", 1048, 589, "3d", ""],
-      ["kohler-08.webp", 1048, 589, "3d", ""]
+      ["lit/kohler-01.webp", 1036, 582, "3d", ""],
+      ["lit/kohler-02.webp", 1171, 658, "3d", ""],
+      ["lit/kohler-03.webp", 1171, 658, "3d", ""],
+      ["lit/kohler-04.webp", 1339, 753, "3d", ""],
+      ["lit/kohler-05.webp", 1198, 674, "3d", ""],
+      ["lit/kohler-06.webp", 1048, 589, "3d", ""],
+      ["lit/kohler-07.webp", 1048, 589, "3d", ""],
+      ["lit/kohler-08.webp", 1048, 589, "3d", ""]
     ]
   },
 
@@ -981,7 +981,7 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=t3htXSUb-2Q",
     "i": [
-      ["gera-01.webp", 1280, 853, "3d", ""]
+      ["lit/gera-01.webp", 1280, 853, "3d", ""]
     ]
   },
 
@@ -1000,9 +1000,9 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=WSL48miOLBk",
     "i": [
-      ["tvs-01.webp", 1262, 581, "3d", ""],
-      ["tvs-02.webp", 1260, 581, "3d", ""],
-      ["tvs-03.webp", 1260, 581, "3d", ""]
+      ["lit/tvs-01.webp", 1262, 581, "3d", ""],
+      ["lit/tvs-02.webp", 1260, 581, "3d", ""],
+      ["lit/tvs-03.webp", 1260, 581, "3d", ""]
     ]
   },
 
@@ -1021,10 +1021,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://youtu.be/IuukMB96fe0?si=500MI-NSgLqz8Lkk",
     "i": [
-      ["colgate-01.webp", 1048, 589, "3d", ""],
-      ["colgate-02.webp", 1198, 674, "3d", ""],
-      ["colgate-03.webp", 1198, 674, "3d", ""],
-      ["colgate-04.webp", 1048, 589, "3d", ""]
+      ["lit/colgate-01.webp", 1048, 589, "3d", ""],
+      ["lit/colgate-02.webp", 1198, 674, "3d", ""],
+      ["lit/colgate-03.webp", 1198, 674, "3d", ""],
+      ["lit/colgate-04.webp", 1048, 589, "3d", ""]
     ]
   },
 
@@ -1040,8 +1040,8 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["lakme-01.webp", 1536, 1024, "3d", ""],
-      ["lakme-02.webp", 1536, 1024, "3d", ""]
+      ["lit/lakme-01.webp", 1536, 1024, "3d", ""],
+      ["lit/lakme-02.webp", 1536, 1024, "3d", ""]
     ]
   },
 
@@ -1060,10 +1060,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=xdqOKn-PsCQ",
     "i": [
-      ["mumbai-indians-01.webp", 1536, 1024, "3d", ""],
-      ["mumbai-indians-02.webp", 1536, 1024, "3d", ""],
-      ["mumbai-indians-03.webp", 1536, 1024, "3d", ""],
-      ["mumbai-indians-04.webp", 1536, 1024, "3d", ""]
+      ["lit/mumbai-indians-01.webp", 1536, 1024, "3d", ""],
+      ["lit/mumbai-indians-02.webp", 1536, 1024, "3d", ""],
+      ["lit/mumbai-indians-03.webp", 1536, 1024, "3d", ""],
+      ["lit/mumbai-indians-04.webp", 1536, 1024, "3d", ""]
     ]
   },
 
@@ -1082,14 +1082,14 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=JDsrAuph-ZY",
     "i": [
-      ["giva-01.webp", 1536, 1024, "3d", ""],
-      ["giva-02.webp", 1536, 1024, "3d", ""],
-      ["giva-03.webp", 1536, 1024, "3d", ""],
-      ["giva-04.webp", 1536, 1024, "3d", ""],
-      ["giva-05.webp", 1536, 1024, "3d", ""],
-      ["giva-06.webp", 1536, 1024, "3d", ""],
-      ["giva-07.webp", 1024, 1536, "3d", ""],
-      ["giva-08.webp", 1024, 1536, "3d", ""]
+      ["lit/giva-01.webp", 1536, 1024, "3d", ""],
+      ["lit/giva-02.webp", 1536, 1024, "3d", ""],
+      ["lit/giva-03.webp", 1536, 1024, "3d", ""],
+      ["lit/giva-04.webp", 1536, 1024, "3d", ""],
+      ["lit/giva-05.webp", 1536, 1024, "3d", ""],
+      ["lit/giva-06.webp", 1536, 1024, "3d", ""],
+      ["lit/giva-07.webp", 1024, 1536, "3d", ""],
+      ["lit/giva-08.webp", 1024, 1536, "3d", ""]
     ]
   },
 
@@ -1107,10 +1107,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=uFIY2NHCvWM",
     "i": [
-      ["quaker-01.webp", 1108, 623, "3d", ""],
-      ["quaker-02.webp", 1108, 623, "3d", ""],
-      ["quaker-03.webp", 1108, 623, "3d", ""],
-      ["quaker-04.webp", 1536, 1024, "3d", ""]
+      ["lit/quaker-01.webp", 1108, 623, "3d", ""],
+      ["lit/quaker-02.webp", 1108, 623, "3d", ""],
+      ["lit/quaker-03.webp", 1108, 623, "3d", ""],
+      ["lit/quaker-04.webp", 1536, 1024, "3d", ""]
     ]
   },
 
@@ -1129,11 +1129,11 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=OSmb-8JJWus",
     "i": [
-      ["wagh-bakri-01.webp", 1536, 1024, "3d", ""],
-      ["wagh-bakri-02.webp", 1536, 1024, "3d", ""],
-      ["wagh-bakri-03.webp", 1536, 1024, "3d", ""],
-      ["wagh-bakri-04.webp", 1536, 1024, "3d", ""],
-      ["wagh-bakri-05.webp", 1536, 1024, "3d", ""]
+      ["lit/wagh-bakri-01.webp", 1536, 1024, "3d", ""],
+      ["lit/wagh-bakri-02.webp", 1536, 1024, "3d", ""],
+      ["lit/wagh-bakri-03.webp", 1536, 1024, "3d", ""],
+      ["lit/wagh-bakri-04.webp", 1536, 1024, "3d", ""],
+      ["lit/wagh-bakri-05.webp", 1536, 1024, "3d", ""]
     ]
   },
 
@@ -1151,7 +1151,7 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=rTPqAzf_PUg",
     "i": [
-      ["oreo-01.webp", 1848, 750, "3d", ""]
+      ["lit/oreo-01.webp", 1848, 750, "3d", ""]
     ]
   },
 
@@ -1170,8 +1170,8 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=HgD4k2IWn48",
     "i": [
-      ["tanishq-26-01.webp", 1812, 868, "3d", ""],
-      ["tanishq-26-02.webp", 1556, 1011, "3d", ""]
+      ["lit/tanishq-26-01.webp", 1812, 868, "3d", ""],
+      ["lit/tanishq-26-02.webp", 1556, 1011, "3d", ""]
     ]
   },
 
@@ -1187,7 +1187,7 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["gym-01.webp", 1794, 877, "3d", ""]
+      ["lit/gym-01.webp", 1794, 877, "3d", ""]
     ]
   },
 
@@ -1203,9 +1203,9 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["sobisco-01.webp", 1448, 1086, "3d", ""],
-      ["sobisco-02.webp", 1796, 876, "3d", ""],
-      ["sobisco-03.webp", 1802, 872, "3d", ""]
+      ["lit/sobisco-01.webp", 1448, 1086, "3d", ""],
+      ["lit/sobisco-02.webp", 1796, 876, "3d", ""],
+      ["lit/sobisco-03.webp", 1802, 872, "3d", ""]
     ]
   },
 
@@ -1224,10 +1224,10 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "https://www.youtube.com/watch?v=RI0rdO5H5sw",
     "i": [
-      ["crocs-01.webp", 1829, 860, "3d", ""],
-      ["crocs-02.webp", 1812, 868, "3d", ""],
-      ["crocs-03.webp", 1528, 1029, "3d", ""],
-      ["crocs-04.webp", 1810, 869, "3d", ""]
+      ["lit/crocs-01.webp", 1829, 860, "3d", ""],
+      ["lit/crocs-02.webp", 1812, 868, "3d", ""],
+      ["lit/crocs-03.webp", 1528, 1029, "3d", ""],
+      ["lit/crocs-04.webp", 1810, 869, "3d", ""]
     ]
   },
 
@@ -1251,12 +1251,12 @@ window.KASU.PROJECTS = {
       ["hacienda-01.webp", 1280, 853, "built", ""],
       ["hacienda-02.webp", 2000, 1302, "plan", "Ground floor plan"],
       ["hacienda-03.webp", 2000, 1250, "plan", "First floor plan"],
-      ["hacienda-04.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-04.webp", 1280, 720, "3d", ""],
       ["hacienda-05.webp", 1280, 960, "built", "Under construction"],
-      ["hacienda-06.webp", 1280, 720, "3d", ""],
-      ["hacienda-07.webp", 1280, 720, "3d", ""],
-      ["hacienda-08.webp", 1280, 720, "3d", ""],
-      ["hacienda-09.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-06.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-07.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-08.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-09.webp", 1280, 720, "3d", ""],
       ["hacienda-10.webp", 1280, 853, "built", ""],
       ["hacienda-11.webp", 1280, 968, "built", ""],
       ["hacienda-12.webp", 853, 1280, "built", ""],
@@ -1276,17 +1276,17 @@ window.KASU.PROJECTS = {
       ["hacienda-26.webp", 1280, 895, "built", ""],
       ["hacienda-27.webp", 894, 1280, "built", ""],
       ["hacienda-28.webp", 924, 1280, "built", ""],
-      ["hacienda-29.webp", 1280, 711, "3d", ""],
-      ["hacienda-30.webp", 1280, 709, "3d", ""],
-      ["hacienda-31.webp", 1280, 720, "3d", ""],
-      ["hacienda-32.webp", 1280, 720, "3d", ""],
-      ["hacienda-33.webp", 1280, 720, "3d", ""],
-      ["hacienda-34.webp", 1280, 720, "3d", ""],
-      ["hacienda-35.webp", 1280, 723, "3d", ""],
-      ["hacienda-36.webp", 721, 1280, "3d", ""],
-      ["hacienda-37.webp", 720, 1280, "3d", ""],
-      ["hacienda-38.webp", 720, 1280, "3d", ""],
-      ["hacienda-39.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-29.webp", 1280, 711, "3d", ""],
+      ["lit/hacienda-30.webp", 1280, 709, "3d", ""],
+      ["lit/hacienda-31.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-32.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-33.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-34.webp", 1280, 720, "3d", ""],
+      ["lit/hacienda-35.webp", 1280, 723, "3d", ""],
+      ["lit/hacienda-36.webp", 721, 1280, "3d", ""],
+      ["lit/hacienda-37.webp", 720, 1280, "3d", ""],
+      ["lit/hacienda-38.webp", 720, 1280, "3d", ""],
+      ["lit/hacienda-39.webp", 1280, 720, "3d", ""],
       ["hacienda-40.webp", 2000, 1415, "plan", "Interiors: lighting plan"],
       ["hacienda-41.webp", 2000, 1413, "elev", "Interior elevations"],
       ["hacienda-42.webp", 2000, 1413, "elev", "Interior elevations"]
@@ -1357,22 +1357,22 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["singhal-farmhouse-01.webp", 1280, 720, "3d", ""],
+      ["lit/singhal-farmhouse-01.webp", 1280, 720, "3d", ""],
       ["singhal-farmhouse-02.webp", 1413, 2000, "plan", "Ground and first floor plans"],
       ["singhal-farmhouse-03.webp", 1413, 2000, "plan", "Ground and first floor plans"],
-      ["singhal-farmhouse-04.webp", 1280, 720, "3d", ""],
-      ["singhal-farmhouse-05.webp", 1280, 720, "3d", ""],
+      ["lit/singhal-farmhouse-04.webp", 1280, 720, "3d", ""],
+      ["lit/singhal-farmhouse-05.webp", 1280, 720, "3d", ""],
       ["singhal-farmhouse-06.webp", 1280, 960, "built", ""],
-      ["singhal-farmhouse-07.webp", 1280, 720, "3d", ""],
-      ["singhal-farmhouse-08.webp", 1280, 720, "3d", ""],
-      ["singhal-farmhouse-09.webp", 1280, 720, "3d", ""],
-      ["singhal-farmhouse-10.webp", 1280, 720, "3d", ""],
+      ["lit/singhal-farmhouse-07.webp", 1280, 720, "3d", ""],
+      ["lit/singhal-farmhouse-08.webp", 1280, 720, "3d", ""],
+      ["lit/singhal-farmhouse-09.webp", 1280, 720, "3d", ""],
+      ["lit/singhal-farmhouse-10.webp", 1280, 720, "3d", ""],
       ["singhal-farmhouse-11.webp", 960, 1280, "built", ""],
       ["singhal-farmhouse-12.webp", 960, 1280, "built", ""],
-      ["singhal-farmhouse-13.webp", 1202, 753, "3d", ""],
+      ["lit/singhal-farmhouse-13.webp", 1202, 753, "3d", ""],
       ["singhal-farmhouse-14.webp", 960, 1280, "built", ""],
       ["singhal-farmhouse-15.webp", 960, 1280, "built", ""],
-      ["singhal-farmhouse-16.webp", 1280, 720, "3d", ""]
+      ["lit/singhal-farmhouse-16.webp", 1280, 720, "3d", ""]
     ]
   },
 
@@ -1389,14 +1389,14 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["shiloh-01.webp", 1280, 720, "3d", ""],
+      ["lit/shiloh-01.webp", 1280, 720, "3d", ""],
       ["shiloh-02.webp", 2000, 1413, "plan", "Entrance level plan"],
       ["shiloh-03.webp", 2000, 1413, "plan", "Lower level floor plan"],
-      ["shiloh-04.webp", 1280, 719, "3d", ""],
-      ["shiloh-05.webp", 1280, 720, "3d", ""],
-      ["shiloh-06.webp", 1280, 720, "3d", ""],
-      ["shiloh-07.webp", 1280, 720, "3d", ""],
-      ["shiloh-08.webp", 1280, 720, "3d", ""],
+      ["lit/shiloh-04.webp", 1280, 719, "3d", ""],
+      ["lit/shiloh-05.webp", 1280, 720, "3d", ""],
+      ["lit/shiloh-06.webp", 1280, 720, "3d", ""],
+      ["lit/shiloh-07.webp", 1280, 720, "3d", ""],
+      ["lit/shiloh-08.webp", 1280, 720, "3d", ""],
       ["shiloh-09.webp", 2000, 1413, "plan", "Architecture: centre line plan"],
       ["shiloh-10.webp", 2000, 1413, "plan", "Architecture: landscape plan"],
       ["shiloh-11.webp", 2000, 1413, "section", "Architecture: sections"],
@@ -1417,13 +1417,13 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["kulkarni-01.webp", 1280, 720, "3d", ""],
+      ["lit/kulkarni-01.webp", 1280, 720, "3d", ""],
       ["kulkarni-02.webp", 1754, 1241, "plan", "Ground and first floor plans"],
       ["kulkarni-03.webp", 1754, 1241, "plan", "Ground and first floor plans"],
       ["kulkarni-04.webp", 1754, 1241, "plan", "Second floor and terrace / gym floor plans"],
       ["kulkarni-05.webp", 1754, 1241, "plan", "Second floor and terrace / gym floor plans"],
-      ["kulkarni-06.webp", 1280, 720, "3d", ""],
-      ["kulkarni-07.webp", 1280, 720, "3d", ""]
+      ["lit/kulkarni-06.webp", 1280, 720, "3d", ""],
+      ["lit/kulkarni-07.webp", 1280, 720, "3d", ""]
     ]
   },
 
@@ -1440,11 +1440,11 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["sr-khar-01.webp", 1280, 720, "3d", ""],
-      ["sr-khar-02.webp", 1280, 720, "3d", ""],
-      ["sr-khar-03.webp", 1280, 720, "3d", ""],
-      ["sr-khar-04.webp", 1280, 720, "3d", ""],
-      ["sr-khar-05.webp", 1280, 720, "3d", ""],
+      ["lit/sr-khar-01.webp", 1280, 720, "3d", ""],
+      ["lit/sr-khar-02.webp", 1280, 720, "3d", ""],
+      ["lit/sr-khar-03.webp", 1280, 720, "3d", ""],
+      ["lit/sr-khar-04.webp", 1280, 720, "3d", ""],
+      ["lit/sr-khar-05.webp", 1280, 720, "3d", ""],
       ["sr-khar-06.webp", 658, 1080, "elev", "Elevation"]
     ]
   },
@@ -1464,28 +1464,28 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["olakh-01.webp", 960, 540, "3d", ""],
+      ["lit/olakh-01.webp", 960, 540, "3d", ""],
       ["olakh-02.webp", 960, 540, "plan", "Master plan with modules"],
-      ["olakh-03.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
-      ["olakh-04.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
-      ["olakh-05.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
-      ["olakh-06.webp", 960, 540, "3d", "Module B: Non permissible items display within terrarium"],
-      ["olakh-07.webp", 960, 540, "3d", "Module B: Non permissible items display within terrarium"],
-      ["olakh-08.webp", 960, 540, "3d", "Module C: Portal (glass screen)"],
-      ["olakh-09.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
-      ["olakh-10.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
-      ["olakh-11.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
-      ["olakh-12.webp", 960, 540, "3d", "Module F: Frisking booth"],
-      ["olakh-13.webp", 960, 540, "3d", "Module G: Dfmd portals"],
-      ["olakh-14.webp", 960, 540, "3d", "Module G: Dfmd portals"],
-      ["olakh-15.webp", 960, 540, "3d", "Module H: Frisking booth"],
-      ["olakh-16.webp", 960, 540, "3d", "Module H: Frisking booth"],
-      ["olakh-17.webp", 960, 540, "3d", "Module I: Repackaging module"],
-      ["olakh-18.webp", 960, 540, "3d", "Module I: Repackaging module"],
-      ["olakh-19.webp", 960, 540, "3d", "Module J: Display module"],
-      ["olakh-20.webp", 960, 540, "3d", "Module J: Display module"],
-      ["olakh-21.webp", 960, 540, "3d", "Module J: Live cube"],
-      ["olakh-22.webp", 960, 540, "3d", "Module J: Live cube"]
+      ["lit/olakh-03.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
+      ["lit/olakh-04.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
+      ["lit/olakh-05.webp", 960, 540, "3d", "Module A: Collection kiosk with terrarium"],
+      ["lit/olakh-06.webp", 960, 540, "3d", "Module B: Non permissible items display within terrarium"],
+      ["lit/olakh-07.webp", 960, 540, "3d", "Module B: Non permissible items display within terrarium"],
+      ["lit/olakh-08.webp", 960, 540, "3d", "Module C: Portal (glass screen)"],
+      ["lit/olakh-09.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
+      ["lit/olakh-10.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
+      ["lit/olakh-11.webp", 960, 540, "3d", "Module D: Queuing manager terrariums"],
+      ["lit/olakh-12.webp", 960, 540, "3d", "Module F: Frisking booth"],
+      ["lit/olakh-13.webp", 960, 540, "3d", "Module G: Dfmd portals"],
+      ["lit/olakh-14.webp", 960, 540, "3d", "Module G: Dfmd portals"],
+      ["lit/olakh-15.webp", 960, 540, "3d", "Module H: Frisking booth"],
+      ["lit/olakh-16.webp", 960, 540, "3d", "Module H: Frisking booth"],
+      ["lit/olakh-17.webp", 960, 540, "3d", "Module I: Repackaging module"],
+      ["lit/olakh-18.webp", 960, 540, "3d", "Module I: Repackaging module"],
+      ["lit/olakh-19.webp", 960, 540, "3d", "Module J: Display module"],
+      ["lit/olakh-20.webp", 960, 540, "3d", "Module J: Display module"],
+      ["lit/olakh-21.webp", 960, 540, "3d", "Module J: Live cube"],
+      ["lit/olakh-22.webp", 960, 540, "3d", "Module J: Live cube"]
     ]
   },
 
@@ -1497,11 +1497,11 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["matunga-home-01.webp", 1280, 904, "3d", ""],
-      ["matunga-home-02.webp", 1280, 853, "3d", ""],
-      ["matunga-home-03.webp", 1280, 853, "3d", ""],
-      ["matunga-home-04.webp", 1280, 853, "3d", ""],
-      ["matunga-home-05.webp", 853, 1280, "3d", ""]
+      ["lit/matunga-home-01.webp", 1280, 904, "3d", ""],
+      ["lit/matunga-home-02.webp", 1280, 853, "3d", ""],
+      ["lit/matunga-home-03.webp", 1280, 853, "3d", ""],
+      ["lit/matunga-home-04.webp", 1280, 853, "3d", ""],
+      ["lit/matunga-home-05.webp", 853, 1280, "3d", ""]
     ]
   },
 
@@ -1518,9 +1518,9 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["mzp-01.webp", 1280, 905, "3d", ""],
-      ["mzp-02.webp", 1280, 905, "3d", ""],
-      ["mzp-03.webp", 1280, 907, "3d", ""]
+      ["lit/mzp-01.webp", 1280, 905, "3d", ""],
+      ["lit/mzp-02.webp", 1280, 905, "3d", ""],
+      ["lit/mzp-03.webp", 1280, 907, "3d", ""]
     ]
   },
 
@@ -1563,23 +1563,23 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["checkmate-01.webp", 1280, 720, "3d", ""],
-      ["checkmate-02.webp", 1280, 720, "3d", ""],
-      ["checkmate-03.webp", 1280, 720, "3d", ""],
-      ["checkmate-04.webp", 1280, 720, "3d", ""],
-      ["checkmate-05.webp", 1280, 720, "3d", ""],
-      ["checkmate-06.webp", 1280, 720, "3d", ""],
-      ["checkmate-07.webp", 1280, 720, "3d", ""],
-      ["checkmate-08.webp", 1280, 720, "3d", ""],
-      ["checkmate-09.webp", 1280, 720, "3d", ""],
-      ["checkmate-10.webp", 1280, 720, "3d", ""],
-      ["checkmate-11.webp", 1280, 720, "3d", ""],
-      ["checkmate-12.webp", 1280, 720, "3d", "Players' den, exterior"],
-      ["checkmate-13.webp", 1280, 720, "3d", "Players' den, interior"],
-      ["checkmate-14.webp", 1280, 720, "3d", ""],
-      ["checkmate-15.webp", 1280, 720, "3d", ""],
-      ["checkmate-16.webp", 1280, 720, "3d", ""],
-      ["checkmate-17.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-01.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-02.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-03.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-04.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-05.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-06.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-07.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-08.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-09.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-10.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-11.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-12.webp", 1280, 720, "3d", "Players' den, exterior"],
+      ["lit/checkmate-13.webp", 1280, 720, "3d", "Players' den, interior"],
+      ["lit/checkmate-14.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-15.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-16.webp", 1280, 720, "3d", ""],
+      ["lit/checkmate-17.webp", 1280, 720, "3d", ""],
       ["checkmate-18.webp", 1800, 1013, "plan", "Venue plan"],
       ["checkmate-19.webp", 1800, 1013, "plan", "Arena plan"],
       ["checkmate-20.webp", 1800, 1013, "elev", "Chess arena: plan and elevations"]
@@ -1615,8 +1615,8 @@ window.KASU.PROJECTS = {
     "t": "",
     "l": "",
     "i": [
-      ["mood-indigo-stage-155.webp", 1774, 887, "3d", "Concert stage · Blue lighting"],
-      ["mood-indigo-stage-146.webp", 1672, 941, "3d", "Concert stage · Red lighting"],
+      ["lit/mood-indigo-stage-155.webp", 1774, 887, "3d", "Concert stage · Blue lighting"],
+      ["lit/mood-indigo-stage-146.webp", 1672, 941, "3d", "Concert stage · Red lighting"],
       ["mood-indigo-01.webp", 1280, 720, "board", ""],
       ["mood-indigo-02.webp", 1280, 720, "board", ""]
     ]
