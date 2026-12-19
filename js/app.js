@@ -290,7 +290,7 @@ const SECTIONS=[
   m1:'Interior · Exterior · Product',m2:'',img:['render-1','render-2','render-3'],home:[-.4,.4]},
  {key:'experiences',mesh:mVacuole,latin:'Contractile vacuole',label:'Experiences',title:'Experiences & concepts',
   text:'Concept design and visualisation for live events. Boiler Room × The Cathedral of Music, Red Bull Checkmate, Red Bull Symphonic, Mood Indigo’s 56th edition, Belly of the Beast, and the Tree of Life art walk at the Serendipity Arts Festival in Goa.',
-  m1:workCount('e')+' concepts',m2:'2025–2026',img:['exp-1','exp-2','exp-3'],home:[.42,.38]},
+  m1:workCount('e')+' concepts',m2:'2024–2026',img:['exp-1','exp-2','exp-3'],home:[.42,.38]},
  {key:'contact',mesh:mCentro,latin:'Kasu & Co',label:'Contact',title:'Contact',
   text:'For commissions, collaborations and set work.',contact:'idreeskasuworks@gmail.com<br>+91 882 8889 882<br>Mumbai, India',
   m1:'Kasu & Co',m2:'',img:[],home:[.06,-.6]},
@@ -782,19 +782,25 @@ function icon(k){const p=ICON[k];return '<svg viewBox="0 0 48 48" aria-hidden="t
 const idxInfo=$('idx-info');let idxN=0;
 function idxHint(){if(!idxN){idxInfo.textContent='No matching projects. Try another name or discipline.';return;}idxInfo.textContent=idxN+(idxN===1?' work':' works')+' by year · '+(matchMedia('(hover:hover)').matches?'Hover a project for details, click to open':'Tap a project to open it');}
 const projectAliases={
+  'aankhon-ki-gustakhiyan':'Ankhon Ki Gustakhiyan',
+  'ananyaa-tattoo':'Ananya Tattoo',
   'jadeblue':'JB x JB', 'hatond-farmhouse':'Hatond Villa', 'hettich':'Hittech Hitech',
   'cmf':'CMF Nothing', 'edifice-show-flat':'Edifice Show Flat',
   'poetree-villa-2-3d-rustic':'Poetree Villa 2 3D Rustic',
   'niharikas-house':"Niharika's House", 'artzoo-movie-flat':'Arzoo Movie Flat',
   'beta-builder':'Beta Builders', 'gym':'Lavanya Gym', 'symphonic':'Redbull Symphonia',
-  'checkmate':'Redbull Chess', 'mumbai-indians':'MI', 'tvs':'TVS Bike Ad 2024',
+  'checkmate':'Redbull Chess', 'mumbai-indians':'MI', 'tvs':'TVS',
   'hyderabad-farmhouse':'Hyderabad Presentation', 'kevinns-den':"Kevinn's Den",
   'panchgani-bungalow':'Panchgani Bunglow', 'singhal-farmhouse':'Singhal Residence'
 };
 const search=$('idx-search');
 function matchesWork(w){
   const query=search.value.trim().toLowerCase();
-  return (!idxFilter||w[2]===idxFilter) && [w[1],w[0],G[w[2]],w[3],projectAliases[w[5]]].join(' ').toLowerCase().includes(query);
+  if(idxFilter&&w[2]!==idxFilter)return false;
+  if(/^\d{4}$/.test(query))return String(w[0])===query;
+  const codes=window.KASU.FOLDER_CODES[w[5]]||[];
+  if(/^\d{2}\.\d{2}$/.test(query))return codes.includes(query);
+  return [w[1],w[0],G[w[2]],w[3],projectAliases[w[5]],...codes].join(' ').toLowerCase().includes(query);
 }
 search.addEventListener('input',buildIdx);
 function buildIdx(){const ys=[...new Set(WORKS.map(w=>w[0]))];let h='';idxN=0;
