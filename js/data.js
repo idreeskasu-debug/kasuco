@@ -3,7 +3,7 @@
 
    GROUPS    The four disciplines. The key letter is used in WORKS.
    WORKS     One row per project, newest year first:
-             [year, name, group letter, one-line detail, icon key, slug]
+             [year, name, group letter, one-line detail, icon key, slug, optional campaign name for search]
              The slug links the row to its page in PROJECTS, its dates in SPAN and its articles in PRESS.
              Icon keys are drawn in js/app.js (search for "const ICON").
    SPAN      Optional date range shown beside a project name, by slug.
@@ -50,17 +50,17 @@ window.KASU.WORKS = [
 [2026,'D Decor','s','Set designs · PD Anindya Choudhury (Bodo)','drape','d-decor'],
 [2026,'Kohler','s','Set designs · PD Twisha Pal','tap','kohler-26'],
 [2026,'Dabur','s','Set designs · PD Anindya Choudhury (Bodo)','leaf','dabur'],
-[2026,'Crocs','s','Set designs · PD Lavanya Grover','clog','crocs'],
+[2026,"Monsoon Ready With Crocs feat. Rashmika Mandanna","s","Set designs · PD Lavanya Grover","clog","crocs","Crocs"],
 [2026,'Sobisco','s','Set designs · PD Lavanya Grover','biscuit','sobisco'],
 [2026,'Gym','s','Set designs · PD Lavanya Grover','dumbbell','gym'],
-[2026,'Tanishq','s','Set designs · PD Priya Ahluwalia','bangle','tanishq-26'],
-[2026,'Oreo','s','Set designs · PD Juhi Agarwal','cookie','oreo'],
-[2026,'Wagh Bakri','s','Set designs · PD Priya Ahluwalia','tea','wagh-bakri'],
-[2026,'Quaker','s','Ad · PD Priya Ahluwalia','bowl','quaker'],
-[2026,'Giva','s','Set designs · PD Arzoo Ali','necklace','giva'],
-[2026,'Mumbai Indians','s','Ad · PD Juhi Agarwal','stumps','mumbai-indians'],
+[2026,"Tanishq Festival of Diamonds | Ananya Panday | Make Every Moment Sparkle Brighter","s","Set designs · PD Priya Ahluwalia","bangle","tanishq-26","Tanishq"],
+[2026,"The All-New Oreo Golden!","s","Set designs · PD Juhi Agarwal","cookie","oreo","Oreo"],
+[2026,"Itti Si Wagh Bakri, Itti Kadak Swaad-bhari! | Wagh Bakri Tea New Campaign | Hindi","s","Set designs · PD Priya Ahluwalia","tea","wagh-bakri","Wagh Bakri"],
+[2026,"Quaker Oats | Protein and Fibre in one bowl | Hindi","s","Ad · PD Priya Ahluwalia","bowl","quaker","Quaker"],
+[2026,"Stepping into a new chapter with pieces that make my heart sing","s","Set designs · PD Arzoo Ali","necklace","giva","Giva"],
+[2026,"Inko sab pata hai… inhe fans kaise bulayein? Yeh toh humaare #FansNahiFam hai | #MumbaiIndians","s","Ad · PD Juhi Agarwal","stumps","mumbai-indians","Mumbai Indians"],
 [2026,'Lakme','s','Ad · PD Anindya Choudhury (Bodo)','lipstick','lakme'],
-[2026,'Colgate','s','Ad · PD Anindya Choudhury (Bodo)','brush','colgate'],
+[2026,"Colgate Visible White Purple | The Beauty Secret | Hindi","s","Ad · PD Anindya Choudhury (Bodo)","brush","colgate","Colgate"],
 [2026,'Boiler Room × The Cathedral of Music','e','Designed by PD Nikita Jain for Altair events','cathedral','boiler-room'],
 [2026,'Red Bull Checkmate','e','Concept proposal for Potatoheads','king','checkmate'],
 [2026,'Red Bull Symphonic','e','Sunidhi Chauhan concert','notes','symphonic'],
@@ -92,23 +92,23 @@ window.KASU.WORKS = [
 [2025,'Hatond Farmhouse','a','Architecture · ongoing','shed','hatond-farmhouse'],
 [2025,'Romalina Classic','a','Interiors','lamp','romalina-classic'],
 [2025,'Studio Tunnel Office','a','Office interiors, Khar, Mumbai','desk','studio-tunnel'],
-[2025,'Gera','s','Ad · PD Arzoo Ali','window','gera'],
-[2025,'Kohler','s','Ad · PD Anindya Choudhury (Bodo)','tap','kohler'],
-[2025,'Spicejet','s','Ad · PD Lavanya Grover','plane','spicejet'],
+[2025,"Gera X Hrithik Roshan Wellness Teaser","s","Ad · PD Arzoo Ali","window","gera","Gera"],
+[2025,"The Moment After The Moment.","s","Ad · PD Anindya Choudhury (Bodo)","tap","kohler","Kohler"],
+[2025,"Kripiya Dhyaan DJ | SpiceJet x Malaika Arora | Hip Hop India Season 2","s","Ad · PD Lavanya Grover","plane","spicejet","Spicejet"],
 [2025,'Serendipity: Tree of Life','e','Experiential art walk · Serendipity Arts Festival, Goa · PD Avyakta','tree','serendipity'],
-[2025,'Tanishq','s','Ad · PD Juhi Agarwal','ring','tanishq-25'],
-[2025,'JadeBlue Bespoke','s','Ad · PD Arzoo Ali','needle','jadeblue'],
-[2025,'Hettich','s','Ad · PD Daaku Aunties','drawers','hettich'],
-[2025,'Wellbeing Nutrition','s','Ad · PD Raveena Singh','pill','wellbeing-nutrition'],
+[2025,"Tanishq Festival of Diamonds | Ananya Panday | Give Wings to the Girl Within","s","Ad · PD Juhi Agarwal","ring","tanishq-25","Tanishq"],
+[2025,"JadeBlue Bespoke | JB x JB | What You Wear Matters | Jasprit Bumrah x JadeBlue","s","Ad · PD Arzoo Ali","needle","jadeblue","JadeBlue Bespoke"],
+[2025,"#FeelTheMagic in your Home with Hettich's Youngest Magician","s","Ad · PD Daaku Aunties","drawers","hettich","Hettich"],
+[2025,"Slow Release Supplements. Designed for Better Absorption.","s","Ad · PD Raveena Singh","pill","wellbeing-nutrition","Wellbeing Nutrition"],
 [2025,'Tata Capital','s','Ad · PD Arzoo Ali','coins','tata-capital'],
-[2025,'CMF','s','Ad · PD Arzoo Ali','buds','cmf'],
-[2025,'Plix','s','Ad · PD Arzoo Ali','jar','plix'],
-[2025,'Pilgrim','s','Set designs · PD Arzoo Ali','dropper','pilgrim'],
+[2025,"Introducing CMF Phone 2 Pro - Wonderful by design","s","Ad · PD Arzoo Ali","buds","cmf","CMF"],
+[2025,"Plix ACV | Shehnaaz Gill x Plix | Weight Loss Ka Big Boss","s","Ad · PD Arzoo Ali","jar","plix","Plix"],
+[2025,"Jennifer's Favorite Face Serum | Pilgrim 10% Vitamin C Serum","s","Set designs · PD Arzoo Ali","dropper","pilgrim","Pilgrim"],
 [2025,'Dream 11','s','Ad · PD Arzoo Ali','bat','dream-11'],
 [2024,'Wedding Lawn','e','','leafarch','wedding-lawn'],
 [2024,'Malad Flat','a','','armchair','malad-flat'],
 [2024,'Ananyaa Tattoo','u','','ply','ananyaa-tattoo'],
-[2024,'TVS Bike Ad','s','Ad · PD Raveena Singh','scooter','tvs'],
+[2024,"All New TVS Raider iGO - Fastest 125cc motorcycle in segment","s","Ad · PD Raveena Singh","scooter","tvs","TVS Bike Ad"],
 [2024, "Bait Al Riyam", "a", "", "hacienda", "bait-al-riyam"],
 [2024, "Muscat Master Plan", "a", "", "hacienda", "muscat-master-plan"],
 [2024, "Aashiyana", "a", "", "hacienda", "aashiyana"],
@@ -122,7 +122,7 @@ window.KASU.WORKS = [
 [2024, "Soul AI", "u", "", "ply", "soul-ai"],
 [2024, "Crew Cut", "u", "", "ply", "crew-cut"],
 [2024, "Darwaza", "u", "", "ply", "darwaza"],
-[2024, "Indica Easy — Tamannaah Bhatia", "s", "Set design", "vid", "project-24-33"],
+[2024,"Indica Easy | #AlwaysReady | Hindi TVC | Tamannaah Bhatia | CavinKare","s","Set design","vid","project-24-33","Indica Easy — Tamannaah Bhatia"],
 [2024, "Sovereign Spaces", "u", "", "ply", "sovereign-spaces"],
 [2024, "Bodo", "u", "", "ply", "bodo"],
 [2024, "Lavanya Set", "s", "", "vid", "lavanya-set"],
@@ -134,18 +134,18 @@ window.KASU.WORKS = [
 [2024, "Krisala", "v", "3D visualisation", "towers", "krisala"],
 [2024, "Limca", "s", "Set design", "vid", "limca"],
 [2024,'Tide','s','Ad · PD Anindya Choudhury (Bodo)','washer','tide'],
-[2024,'Spotify','s','Ad · PD Arzoo Ali','phones','spotify'],
-[2024,'Asian Paints','s','Ad · 3D modelling and setting out · PD Dhara Jain','roller','asian-paints'],
+[2024,"SPOTIFY ORRY X URFI","s","Ad · PD Arzoo Ali","phones","spotify","Spotify"],
+[2024,"Ultima Protek - \"The Safe House\" Powered by Graphene ft Ranbir Kapoor | Teaser","s","Ad · 3D modelling and setting out · PD Dhara Jain","roller","asian-paints","Asian Paints"],
 [2024,'Van Heusen','s','Ad · PD Raveena Singh','shirt','van-heusen'],
 [2024,'Aankhon Ki Gustakhiyan','s','Film · cottage and train sets · PD Daaku Aunties','train','aankhon-ki-gustakhiyan'],
 [2024,'Sarzameen','s','Film · turbine room sets · PD Daaku Aunties','turbine','sarzameen'],
 [2024,'E3','s','Plywood and veneer ad · PD Bhavani','ply','e3'],
 [2024,'Rendezvous Taj Event','s','Event · biophilic set · PD Lavanya Grover','leafarch','rendezvous-taj'],
-[2024,'Oppo','s','Phone ad · PD Arzoo Ali','phone','oppo'],
+[2024,"From dull to dazzling — the new OPPO F27 5G truly knows how to set the mood!","s","Phone ad · PD Arzoo Ali","phone","oppo","Oppo"],
 [2024,'Cellecor','s','Ad · PD Arzoo Ali','watch','cellecor'],
-[2024,'Star Cement','s','Cement ad · PD Arzoo Ali','wall','star-cement'],
-[2024,'Netflix × 4700 BC','s','Popcorn ad · PD Arzoo Ali','popcorn','netflix-4700bc'],
-[2024,'Beardo','s','Evolution of Man artwork · PD Arzoo Ali','beard','beardo'],
+[2024,"Har Ghar Mein Star - Riyan Parag","s","Cement ad · PD Arzoo Ali","wall","star-cement","Star Cement"],
+[2024,"Karan's Watch Party | 4700BC x Netflix | Best Enjoyed Together","s","Popcorn ad · PD Arzoo Ali","popcorn","netflix-4700bc","Netflix × 4700 BC"],
+[2024,"Redefining Grooming For Modern Man | Evolution Theory | Hrithik Roshan | Beardo","s","Evolution of Man artwork · PD Arzoo Ali","beard","beardo","Beardo"],
 [2024,'Matunga Home','v','Interior renders','window','matunga-home'],
 [2023, "Padali Farmhouse", "a", "Maharashtra · MuseLAB", "hacienda", "padali-farmhouse"],
 [2023,'Olakh: T2 security area','a','Mumbai airport · 1,50,000 ft² · 2023 to ongoing · with MuseLAB','portal','olakh'],
@@ -448,9 +448,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Evolution of Man Artwork for a hair product commercial"],
       ["Role", "AI Artwork Creation"],
-      ["Duration", "1 day"],
-      ["Medium", "Mid Journey"],
-      ["Film title", "Redefining Grooming For Modern Man | Evolution Theory | Hrithik Roshan | Beardo"],
       ["YouTube channel", "Beardo"],
       ["Film released", "23 Dec 2024"]
     ],
@@ -467,9 +464,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Set Design for a Popcorn Commercial"],
       ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "4 days"],
-      ["Medium", "SketchUp, ProCreate"],
-      ["Film title", "Karan's Watch Party | 4700BC x Netflix | Best Enjoyed Together"],
       ["YouTube channel", "Netflix India"],
       ["Film released", "4 Sep 2024"]
     ],
@@ -489,9 +483,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs for a Cement Commercial"],
       ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "3 days"],
-      ["Medium", "SketchUp, ProCreate"],
-      ["Film title", "Har Ghar Mein Star - Riyan Parag"],
       ["YouTube channel", "Star Cement"],
       ["Film released", "4 Oct 2024"]
     ],
@@ -510,9 +501,7 @@ window.KASU.PROJECTS = {
       ["Year", "2024"],
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
-      ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "Artist Impressions, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -530,9 +519,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs for a Phone Commercial"],
       ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "3 days"],
-      ["Medium", "SketchUp"],
-      ["Film title", "From dull to dazzling — the new OPPO F27 5G truly knows how to set the mood!"],
       ["YouTube channel", "OPPO India"],
       ["Film released", "23 Aug 2024"]
     ],
@@ -551,9 +537,7 @@ window.KASU.PROJECTS = {
       ["Year", "2024"],
       ["Production designer", "Lavanya Grover"],
       ["Brief", "Set Design with Conceptual Biophilic Elements"],
-      ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "5 days"],
-      ["Medium", "SketchUp, ProCreate"]
+      ["Role", "Artist Impressions, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -570,9 +554,7 @@ window.KASU.PROJECTS = {
       ["Year", "2024"],
       ["Production designer", "Bhavani"],
       ["Brief", "Plywood / Veneer Commercial"],
-      ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "3 days"],
-      ["Medium", "SketchUp"]
+      ["Role", "Artist Impressions, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -588,9 +570,7 @@ window.KASU.PROJECTS = {
       ["Year", "2024"],
       ["Production designer", "Daaku Aunties"],
       ["Brief", "Set Designs for a Turbine Room"],
-      ["Role", "3D Design, Drawings"],
-      ["Duration", "22 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Drawings"]
     ],
     "t": "",
     "l": "",
@@ -607,9 +587,7 @@ window.KASU.PROJECTS = {
       ["Year", "2024"],
       ["Production designer", "Daaku Aunties"],
       ["Brief", "Set Designs for a cottage and train set"],
-      ["Role", "3D Design, Drawings"],
-      ["Duration", "30 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Drawings"]
     ],
     "t": "",
     "l": "",
@@ -630,9 +608,7 @@ window.KASU.PROJECTS = {
       ["Year", "2024"],
       ["Production designer", "Raveena Singh"],
       ["Brief", "Multiple Set Designs"],
-      ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "Artist Impressions, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -649,9 +625,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Dhara Jain"],
       ["Brief", "Assisting team in modelling of 3D Set Designs, Setting Out Plan"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "1.5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Ultima Protek - \"The Safe House\" Powered by Graphene ft Ranbir Kapoor | Teaser"],
       ["YouTube channel", "Asian Paints"],
       ["Film released", "21 Nov 2024"]
     ],
@@ -669,9 +642,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "SPOTIFY ORRY X URFI"],
       ["YouTube channel", "Pranay Shedge"]
     ],
     "t": "",
@@ -688,9 +658,7 @@ window.KASU.PROJECTS = {
       ["Year", "2024"],
       ["Production designer", "Anindya Choudhury (Bodo)"],
       ["Brief", "Multiple Set Designs"],
-      ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -705,9 +673,7 @@ window.KASU.PROJECTS = {
       ["Year", "2025"],
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
-      ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -722,9 +688,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "3 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Jennifer's Favorite Face Serum | Pilgrim 10% Vitamin C Serum"],
       ["YouTube channel", "Pilgrim"]
     ],
     "t": "",
@@ -743,9 +706,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Plix ACV | Shehnaaz Gill x Plix | Weight Loss Ka Big Boss"],
       ["YouTube channel", "Plix TV"],
       ["Film released", "17 Jun 2024"]
     ],
@@ -765,9 +725,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "3 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Introducing CMF Phone 2 Pro - Wonderful by design"],
       ["YouTube channel", "CMF"],
       ["Film released", "2 May 2025"]
     ],
@@ -790,9 +747,7 @@ window.KASU.PROJECTS = {
       ["Year", "2025"],
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
-      ["Role", "3D Design, Layouts"],
-      ["Duration", "5 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -810,9 +765,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Raveena Singh"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "1 day"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Slow Release Supplements. Designed for Better Absorption."],
       ["YouTube channel", "Wellbeing Nutrition"],
       ["Film released", "29 Aug 2025"]
     ],
@@ -830,9 +782,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Daaku Aunties"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "10 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "#FeelTheMagic in your Home with Hettich's Youngest Magician"],
       ["YouTube channel", "Hettich India"],
       ["Film released", "9 Sep 2024"]
     ],
@@ -852,9 +801,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "3 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "JadeBlue Bespoke | JB x JB | What You Wear Matters | Jasprit Bumrah x JadeBlue"],
       ["YouTube channel", "JadeBlue Lifestyle"],
       ["Film released", "7 Dec 2025"]
     ],
@@ -876,9 +822,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Juhi Agarwal"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Tanishq Festival of Diamonds | Ananya Panday | Give Wings to the Girl Within"],
       ["YouTube channel", "TanishqJewellery"],
       ["Film released", "7 Jan 2026"]
     ],
@@ -902,9 +845,7 @@ window.KASU.PROJECTS = {
       ["Dates", "14 to 21 December 2025"],
       ["Production designer", "Avyakta"],
       ["Brief", "Set Designs"],
-      ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -925,9 +866,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Lavanya Grover"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Kripiya Dhyaan DJ | SpiceJet x Malaika Arora | Hip Hop India Season 2"],
       ["YouTube channel", "SpiceJet"],
       ["Film released", "22 May 2025"]
     ],
@@ -947,9 +885,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Anindya Choudhury (Bodo)"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "The Moment After The Moment."],
       ["YouTube channel", "KOHLER India"],
       ["Film released", "30 Dec 2025"]
     ],
@@ -972,9 +907,6 @@ window.KASU.PROJECTS = {
       ["Year", "2025"],
       ["Production designer", "Arzoo Ali"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Gera X Hrithik Roshan Wellness Teaser"],
       ["YouTube channel", "Real Estate Update"],
       ["Film released", "22 Apr 2026"]
     ],
@@ -991,9 +923,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Raveena Singh"],
       ["Brief", "Multiple Set Designs"],
       ["Role", "Artist Impressions, Layouts"],
-      ["Duration", "1 day"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "All New TVS Raider iGO - Fastest 125cc motorcycle in segment"],
       ["YouTube channel", "TVS Raider"],
       ["Film released", "24 Oct 2024"]
     ],
@@ -1012,9 +941,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Anindya Choudhury (Bodo)"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "1 day"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Colgate Visible White Purple | The Beauty Secret | Hindi"],
       ["YouTube channel", "Colgate India"],
       ["Film released", "12 Feb 2026"]
     ],
@@ -1033,9 +959,7 @@ window.KASU.PROJECTS = {
       ["Year", "2026"],
       ["Production designer", "Anindya Choudhury (Bodo)"],
       ["Brief", "Set Designs"],
-      ["Role", "3D Design, Layouts"],
-      ["Duration", "1 day"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -1051,9 +975,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Juhi Agarwal"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "2.5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Inko sab pata hai… inhe fans kaise bulayein? Yeh toh humaare #FansNahiFam hai | #MumbaiIndians"],
       ["YouTube channel", "Mumbai Indians"],
       ["Film released", "28 Mar 2026"]
     ],
@@ -1073,9 +994,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Arzoo Ali"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Stepping into a new chapter with pieces that make my heart sing"],
       ["YouTube channel", "GIVA"],
       ["Film released", "22 May 2026"]
     ],
@@ -1099,9 +1017,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Priya Ahluwalia"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "2.5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Quaker Oats | Protein and Fibre in one bowl | Hindi"],
       ["YouTube channel", "QuakerIndia"]
     ],
     "t": "",
@@ -1120,9 +1035,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Priya Ahluwalia"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "2.5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Itti Si Wagh Bakri, Itti Kadak Swaad-bhari! | Wagh Bakri Tea New Campaign | Hindi | 25 Secs"],
       ["YouTube channel", "WaghBakri"],
       ["Film released", "16 Jun 2026"]
     ],
@@ -1143,9 +1055,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Juhi Agarwal"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "The All-New Oreo Golden!"],
       ["YouTube channel", "Oreo India"]
     ],
     "t": "",
@@ -1161,9 +1070,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Priya Ahluwalia"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "5 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Tanishq Festival of Diamonds | Ananya Panday | Make Every Moment Sparkle Brighter"],
       ["YouTube channel", "TanishqJewellery"],
       ["Film released", "21 Jul 2026"]
     ],
@@ -1180,9 +1086,7 @@ window.KASU.PROJECTS = {
       ["Year", "2026"],
       ["Production designer", "Lavanya Grover"],
       ["Brief", "Set Designs"],
-      ["Role", "3D Design, Layouts"],
-      ["Duration", "2 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -1196,9 +1100,7 @@ window.KASU.PROJECTS = {
       ["Year", "2026"],
       ["Production designer", "Lavanya Grover"],
       ["Brief", "Set Designs"],
-      ["Role", "3D Design, Layouts"],
-      ["Duration", "2.5 days"],
-      ["Medium", "SketchUp, Layout"]
+      ["Role", "3D Design, Layouts"]
     ],
     "t": "",
     "l": "",
@@ -1215,9 +1117,6 @@ window.KASU.PROJECTS = {
       ["Production designer", "Lavanya Grover"],
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
-      ["Duration", "4 days"],
-      ["Medium", "SketchUp, Layout"],
-      ["Film title", "Monsoon Ready With Crocs feat. Rashmika Mandanna"],
       ["YouTube channel", "Crocs India"],
       ["Film released", "17 Jun 2026"]
     ],
