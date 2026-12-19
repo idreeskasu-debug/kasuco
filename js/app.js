@@ -782,6 +782,10 @@ function icon(k){const p=ICON[k];return '<svg viewBox="0 0 48 48" aria-hidden="t
 const idxInfo=$('idx-info');let idxN=0;
 function idxHint(){if(!idxN){idxInfo.textContent='No matching projects. Try another name or discipline.';return;}idxInfo.textContent=idxN+(idxN===1?' work':' works')+' by year · '+(matchMedia('(hover:hover)').matches?'Hover a project for details, click to open':'Tap a project to open it');}
 const projectAliases={
+  'jadeblue':'JB x JB', 'hatond-farmhouse':'Hatond Villa', 'hettich':'Hittech Hitech',
+  'cmf':'CMF Nothing', 'edifice-show-flat':'Edifice Show Flat',
+  'poetree-villa-2-3d-rustic':'Poetree Villa 2 3D Rustic',
+  'niharikas-house':"Niharika's House", 'artzoo-movie-flat':'Arzoo Movie Flat',
   'beta-builder':'Beta Builders', 'gym':'Lavanya Gym', 'symphonic':'Redbull Symphonia',
   'checkmate':'Redbull Chess', 'mumbai-indians':'MI', 'tvs':'TVS Bike Ad 2024',
   'hyderabad-farmhouse':'Hyderabad Presentation', 'kevinns-den':"Kevinn's Den",
