@@ -323,6 +323,13 @@ window.KASU.PROJECTS = {
     "l": "",
     "drawingPDF": "img/p/kohler-26/courtyard-r1.pdf",
     "i": [
+      ["kohler-26/view-4.jpg", 1423, 1105, "3d", "Courtyard bathroom · skylight and rain shower"],
+      ["kohler-26/view-1.jpg", 1424, 1105, "3d", "Circular bath and twin vanity"],
+      ["kohler-26/view-3.jpg", 1424, 1104, "3d", "View towards the planted courtyard"],
+      ["kohler-26/view-2.jpg", 1423, 1105, "3d", "Bath and glass enclosure"],
+      ["kohler-26/view-5.jpg", 1424, 1104, "3d", "Stone bench and glass partition"],
+      ["kohler-26/view-6.jpg", 1424, 1105, "3d", "Rain shower and recessed shelf"],
+      ["kohler-26/view-7.jpg", 1423, 1105, "3d", "Shower fittings · front view"],
       ["kohler-26/sheet-1.png", 3200, 2261, "plan", "B-01 · Dimensioned bathroom floor plan"],
       ["kohler-26/sheet-6.png", 3200, 2261, "plan", "B-06 · Reflected ceiling plan"],
       ["kohler-26/sheet-7.png", 3200, 2261, "plan", "C-01 · Corridor floor plan and sections D–D to F–F"],
