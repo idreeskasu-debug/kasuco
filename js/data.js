@@ -311,7 +311,19 @@ window.KASU.PROJECTS = {
     ],
     "t": "",
     "l": "https://www.instagram.com/reel/DhHd-EMoY6E/",
-    "i": []
+    "i": [
+      ["d-decor/view-01.webp", 1425, 1104, "3d", "White walls · Double-height living room"],
+      ["d-decor/view-02.webp", 1425, 1104, "3d", "White walls · Staircase and seating"],
+      ["d-decor/view-03.webp", 1425, 1104, "3d", "White walls · Lounge facing the staircase"],
+      ["d-decor/view-04.webp", 1424, 1105, "3d", "White walls · Curtains and upholstery"],
+      ["d-decor/view-05.webp", 1424, 1105, "3d", "White walls · View towards the entrance"],
+      ["d-decor/view-06.webp", 1424, 1105, "3d", "White walls · Terrace"],
+      ["d-decor/view-07.webp", 1425, 1104, "3d", "Warm palette · Living room from the entrance"],
+      ["d-decor/view-08.webp", 1424, 1105, "3d", "Warm palette · Double-height lounge"],
+      ["d-decor/view-09.webp", 1424, 1105, "3d", "Warm palette · Staircase and seating"],
+      ["d-decor/view-10.webp", 1424, 1104, "3d", "Warm palette · Lounge facing the staircase"],
+      ["d-decor/view-11.webp", 1424, 1105, "3d", "Warm palette · Terrace"]
+    ]
   },
 
   "kohler-26": {
