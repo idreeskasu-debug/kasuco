@@ -11,6 +11,7 @@
              f  facts shown at the top, as [label, value] pairs
              t  intro text ("" for none)
              l  YouTube or Instagram link for a film ("" for none)
+             moreFilms  optional additional YouTube films as [title, URL] pairs
              i  images, each ["file.webp", width, height, kind, caption]; the files live in img/p/
                 kinds: plan, section, elev, axo, 3d, built, site, ill, detail, mood, board (see KIND in js/app.js)
              x  optional embedded sub-page (used by Hyderabad Farmhouse), xn its caption
@@ -93,7 +94,7 @@ window.KASU.WORKS = [
 [2025,'Romalina Classic','a','Interiors','lamp','romalina-classic'],
 [2025,'Studio Tunnel Office','a','Office interiors, Khar, Mumbai','desk','studio-tunnel'],
 [2025,"Gera X Hrithik Roshan Wellness Teaser","s","Ad · PD Arzoo Ali","window","gera","Gera"],
-[2025,"The Moment After The Moment.","s","Ad · PD Anindya Choudhury (Bodo)","tap","kohler","Kohler"],
+[2025,"Anthem Digital Control · Spa at Home","s","Ad · PD Anindya Choudhury (Bodo)","tap","kohler","Kohler"],
 [2025,"Kripiya Dhyaan DJ | SpiceJet x Malaika Arora | Hip Hop India Season 2","s","Ad · PD Lavanya Grover","plane","spicejet","Spicejet"],
 [2025,'Serendipity: Tree of Life','e','Experiential art walk · Serendipity Arts Festival, Goa · PD Avyakta','tree','serendipity'],
 [2025,"Tanishq Festival of Diamonds | Ananya Panday | Give Wings to the Girl Within","s","Ad · PD Juhi Agarwal","ring","tanishq-25","Tanishq"],
@@ -886,10 +887,11 @@ window.KASU.PROJECTS = {
       ["Brief", "Set Designs"],
       ["Role", "3D Design, Layouts"],
       ["YouTube channel", "KOHLER India"],
-      ["Film released", "30 Dec 2025"]
+      ["The Moment After The Moment · release", "30 Dec 2025"]
     ],
     "t": "",
-    "l": "https://youtu.be/tN4UhcaJmto?si=XYRLndJNoixO3gw3",
+    "l": "https://www.youtube.com/watch?v=dcUSotdsB4o",
+    "moreFilms": [["The Moment After The Moment.", "https://youtu.be/tN4UhcaJmto?si=XYRLndJNoixO3gw3"]],
     "i": [
       ["lit/kohler-01.webp", 1036, 582, "3d", ""],
       ["lit/kohler-02.webp", 1171, 658, "3d", ""],

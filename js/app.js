@@ -804,7 +804,7 @@ function matchesWork(w){
   if(/^\d{4}$/.test(query))return String(w[0])===query;
   const codes=window.KASU.FOLDER_CODES[w[5]]||[];
   if(/^\d{2}\.\d{2}$/.test(query))return codes.includes(query);
-  return [w[1],w[0],G[w[2]],w[3],w[6],projectAliases[w[5]],...codes].join(' ').toLowerCase().includes(query);
+  return [w[1],w[0],G[w[2]],w[3],w[6],projectAliases[w[5]],...(PROJ[w[5]].moreFilms||[]).map(f=>f[0]),...codes].join(' ').toLowerCase().includes(query);
 }
 search.addEventListener('input',buildIdx);
 function filmPlatform(url){
@@ -856,14 +856,15 @@ function pjList(){return WORKS.map((w,i)=>i).filter(i=>matchesWork(WORKS[i]));}
 function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p.i.map(([file,...info])=>[(p.imageBase||'img/p/')+file,...info]),by={};im.forEach((x,n)=>{(by[x[3]]=by[x[3]]||[]).push(n);});
   const drawings=['plan','section','elev','axo','detail','ill'].filter(k=>by[k]);
   const ks=KORD.filter(k=>by[k]&&!drawings.includes(k));
-  const yt=p.l&&(p.l.match(/[?&]v=([\w-]{6,})/)||p.l.match(/youtu\.be\/([\w-]{6,})/));
+  const videos=p.l?[[w[1],p.l],...(p.moreFilms||[])]:[];
+  const filmLabel=videos.length>1?'Films':'Film';
   const year=SPAN[w[5]]||w[0];
   const facts=p.f.filter(([key,value])=>key!=='Year'||String(value)!==String(year));
   const tabs=ks.map(k=>[k,KIND[k],by[k].length]);
   if(drawings.length)tabs.push(['drawings','Drawings']);
   if(facts.length||p.t)tabs.push(['credits','Details']);
   if(PRESS[w[5]])tabs.push(['press','Press']);
-  if(p.l)tabs.push(['film','Film']);
+  if(p.l)tabs.push(['film',filmLabel]);
   let h=`<header class="pj-title">
     <p class="pj-k">${[G[w[2]],year].filter(Boolean).map(x=>esc(String(x))).join(' · ')}</p>
     <h2>${esc(indexName(w))}</h2>
@@ -901,15 +902,21 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
       <dl>${facts.map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></section>`;
   }
   if(PRESS[w[5]])h+='<section class="pj-sec" id="pj-press"><h3>Published in<small>'+PRESS[w[5]].length+'</small></h3>'+pressList(w[5])+'</section>';
-  if(p.l&&!yt){
-    h+=`<section class="pj-sec" id="pj-film"><h3>Film</h3>
-      <p class="pj-fl"><a href="${esc(p.l)}" target="_blank" rel="noopener">Watch reel on ${filmPlatform(p.l)} ↗</a></p></section>`;
-  }
-  if(yt){
-    const poster=im.length?' style="background-image:url('+im[0][0]+')"':'';
-    h+=`<section class="pj-sec" id="pj-film"><h3>Film</h3><div class="pj-film">
-      <button type="button" class="pj-play" data-yt="${yt[1]}"${poster} aria-label="Play ${esc(w[1])}"><span>Play film</span></button>
-      </div><p class="pj-fl"><a href="${esc(p.l)}" target="_blank" rel="noopener">Open on YouTube</a></p></section>`;
+  if(videos.length){
+    h+=`<section class="pj-sec" id="pj-film"><h3>${filmLabel}</h3>`;
+    videos.forEach(([title,url],n)=>{
+      if(videos.length>1)h+=`<h4 class="pj-cut">${esc(title)}</h4>`;
+      const yt=url.match(/(?:[?&]v=|youtu\.be\/)([\w-]{6,})/);
+      if(yt){
+        const image=im[n]||im[0];
+        const poster=image?' style="background-image:url('+image[0]+')"':'';
+        h+=`<div class="pj-film">
+          <button type="button" class="pj-play" data-yt="${yt[1]}" data-title="${esc(title)}"${poster} aria-label="Play ${esc(title)}"><span>Play film</span></button>
+          </div>`;
+      }
+      h+=`<p class="pj-fl"><a href="${esc(url)}" target="_blank" rel="noopener">${yt?'Open on YouTube':'Watch reel on Instagram ↗'}</a></p>`;
+    });
+    h+='</section>';
   }
   const L=pjList(),at=L.indexOf(i),pv=L[(at-1+L.length)%L.length],nx=L[(at+1)%L.length];
   if(L.length>1)h+='<nav class="pj-nav" aria-label="More projects"><button type="button" data-go="'+pv+'"><small>Previous</small>'+esc(indexName(WORKS[pv]))+'</button><button type="button" data-go="'+nx+'"><small>Next</small>'+esc(indexName(WORKS[nx]))+'</button></nav>';
@@ -917,7 +924,7 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
 function closeProj(home){if(abOpen){abOpen=false;pjOpen=false;pj.classList.remove('on');pj.setAttribute('aria-hidden','true');$('pj-back').textContent='Index';if(home||!idxOpen){if(idxOpen)setIdx(false);else{start();$('abBtn').focus();}}return;}pjOpen=false;pjS.querySelectorAll('iframe').forEach(f=>f.remove());pj.classList.remove('on');pj.setAttribute('aria-hidden','true');if(home)setIdx(false);else{const li=idxBody.querySelector('li[data-i="'+pjI+'"]');if(li)li.focus();}}
 function lbShow(n){lbI=(n+lbL.length)%lbL.length;const x=lbL[lbI];$('lb-img').src=x[0];$('lb-img').alt=x[4]||WORKS[pjI][1];$('lb-cap').textContent=x[4]||'';$('lb-n').textContent=(lbI+1)+' / '+lbL.length+' · '+KIND[x[3]];lb.classList.add('on');}
 function lbHide(){lb.classList.remove('on');$('lb-img').removeAttribute('src');}
-pjS.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.yt){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=WORKS[pjI][1];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);}else if(b.dataset.n){lbShow(+b.dataset.n);$('lb-close').focus();}else if(b.dataset.k){const t=$('pj-'+b.dataset.k);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}else if(b.dataset.go)openProj(+b.dataset.go);});
+pjS.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.yt){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f);}else if(b.dataset.n){lbShow(+b.dataset.n);$('lb-close').focus();}else if(b.dataset.k){const t=$('pj-'+b.dataset.k);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}else if(b.dataset.go)openProj(+b.dataset.go);});
 $('pj-back').addEventListener('click',()=>closeProj(false));$('pj-home').addEventListener('click',()=>closeProj(true));
 $('lb-close').addEventListener('click',lbHide);$('lb-prev').addEventListener('click',()=>lbShow(lbI-1));$('lb-next').addEventListener('click',()=>lbShow(lbI+1));
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lbHide();});
@@ -1050,6 +1057,7 @@ $('idx-filter').addEventListener('click',e=>{const b=e.target.closest('button');
     if(u>2.8&&!arrived){arrived=true;root.classList.remove('wait');}
     if(u>3)finish();};
   const params=new URLSearchParams(location.search);
+  const project=WORKS.findIndex(w=>w[5]===params.get('project'));
   const year=params.get('year');
   const films=params.get('view')==='films';
   const yearLink=year && WORKS.some(work=>String(work[0])===year);
@@ -1057,7 +1065,7 @@ $('idx-filter').addEventListener('click',e=>{const b=e.target.closest('button');
     root.classList.remove('pre');root.classList.add('wait','form');lead.style.opacity='0';gate.classList.add('go');T=0;phase=1;cx=ccx;cy=ccy;tc=performance.now();if(!t0)t0=tc;
     setTimeout(()=>gate.remove(),2600);
     const r=mk.getBoundingClientRect();LX=r.left+r.width/2;LY=r.top+r.height/2;LR=r.width/2;
-    if(reduce||yearLink||films||location.hash==='#skip'){
+    if(reduce||project>=0||yearLink||films||location.hash==='#skip'){
       T=IEND;
       root.classList.remove('wait');
       gate.remove();
@@ -1065,8 +1073,9 @@ $('idx-filter').addEventListener('click',e=>{const b=e.target.closest('button');
     }
   };
   gate.addEventListener('click',open);
-  if(yearLink||films||location.hash==='#skip')open();
-  if(yearLink||films)openIndex(films?'films':'',yearLink?year:'');
+  if(project>=0||yearLink||films||location.hash==='#skip')open();
+  if(project>=0){openIndex();openProj(project);}
+  else if(yearLink||films)openIndex(films?'films':'',yearLink?year:'');
 }
 document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
 start();
