@@ -782,6 +782,7 @@ function icon(k){const p=ICON[k];return '<svg viewBox="0 0 48 48" aria-hidden="t
 const idxInfo=$('idx-info');let idxN=0;
 function idxHint(){if(!idxN){idxInfo.textContent='No matching projects. Try another name or discipline.';return;}idxInfo.textContent=idxN+(idxN===1?' work':' works')+' by year · '+(matchMedia('(hover:hover)').matches?'Hover a project for details, click to open':'Tap a project to open it');}
 const projectAliases={
+  jw:'JW',lakme:'Lakme',nuhome:'Nuhome', 'd-decor':'D Decor DDecor', 'malabar-jeweller':'Malabar Jeweller',
   'project-24-33':'Tamanna Bhatia',
   'aankhon-ki-gustakhiyan':'Ankhon Ki Gustakhiyan',
   'ananyaa-tattoo':'Ananya Tattoo',
@@ -806,10 +807,13 @@ function matchesWork(w){
   return [w[1],w[0],G[w[2]],w[3],w[6],projectAliases[w[5]],...codes].join(' ').toLowerCase().includes(query);
 }
 search.addEventListener('input',buildIdx);
+function filmPlatform(url){
+  return url.startsWith('https://www.instagram.com/')?'Instagram':'YouTube';
+}
 function filmLink(work){
   if(idxFilter!=='films')return '';
-  const url=PROJ[work[5]].l;
-  return `<a class="film-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Watch ${esc(work[1])} (${work[0]}) on YouTube">YouTube</a>`;
+  const url=PROJ[work[5]].l,platform=filmPlatform(url);
+  return `<a class="film-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Watch ${esc(work[1])} (${work[0]}) on ${platform}">${platform}</a>`;
 }
 const indexBrands={'project-24-33':'Indica Easy',tvs:'TVS',spicejet:'SpiceJet',oppo:'OPPO'};
 function indexName(w){return indexBrands[w[5]]||w[6]||w[1];}
@@ -859,7 +863,7 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
   if(drawings.length)tabs.push(['drawings','Drawings']);
   if(facts.length||p.t)tabs.push(['credits','Details']);
   if(PRESS[w[5]])tabs.push(['press','Press']);
-  if(yt)tabs.push(['film','Film']);
+  if(p.l)tabs.push(['film','Film']);
   let h=`<header class="pj-title">
     <p class="pj-k">${[G[w[2]],year].filter(Boolean).map(x=>esc(String(x))).join(' · ')}</p>
     <h2>${esc(indexName(w))}</h2>
@@ -897,6 +901,10 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
       <dl>${facts.map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></section>`;
   }
   if(PRESS[w[5]])h+='<section class="pj-sec" id="pj-press"><h3>Published in<small>'+PRESS[w[5]].length+'</small></h3>'+pressList(w[5])+'</section>';
+  if(p.l&&!yt){
+    h+=`<section class="pj-sec" id="pj-film"><h3>Film</h3>
+      <p class="pj-fl"><a href="${esc(p.l)}" target="_blank" rel="noopener">Watch reel on ${filmPlatform(p.l)} ↗</a></p></section>`;
+  }
   if(yt){
     const poster=im.length?' style="background-image:url('+im[0][0]+')"':'';
     h+=`<section class="pj-sec" id="pj-film"><h3>Film</h3><div class="pj-film">
