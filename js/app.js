@@ -888,6 +888,7 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
   }
   if(drawings.length){
     h+='<section class="pj-sec" id="pj-drawings"><h3>Project drawings</h3>';
+    if(p.drawingPDF)h+=`<p class="pj-fl" style="margin-bottom:20px"><a href="${esc(p.drawingPDF)}" target="_blank" rel="noopener">Open full drawing set (PDF) ↗</a></p>`;
     for(const kind of drawings){
       const count=by[kind].length;
       h+=`<details class="pj-sheet" open>

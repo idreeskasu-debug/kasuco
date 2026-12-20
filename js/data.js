@@ -49,7 +49,7 @@ window.KASU.WORKS = [
 [2026,'Hyderabad Farmhouse','a','Farm destination, near Shamshabad · 5.25 acres · concept proposal','palm','hyderabad-farmhouse'],
 [2026,'Beta Builder','s','Invideo · Director Hridaye','vid','beta-builder'],
 [2026, "FabriCare · Don’t Handle with Care", "s", "Set designs · PD Anindya Choudhury (Bodo)", "drape", "d-decor", "D’Decor"],
-[2026,'Kohler','s','Set designs · PD Twisha Pal','tap','kohler-26'],
+[2026,'Courtyard Bathroom','s','Set design · PD Twisha Pal','tap','kohler-26','Kohler'],
 [2026,'Dabur','s','Set designs · PD Anindya Choudhury (Bodo)','leaf','dabur'],
 [2026,"Monsoon Ready With Crocs feat. Rashmika Mandanna","s","Set designs · PD Lavanya Grover","clog","crocs","Crocs"],
 [2026, "Butter Biscuit · Makhan Maarna", "s", "Set designs · PD Lavanya Grover", "biscuit", "sobisco", "Sobisco"],
@@ -319,9 +319,19 @@ window.KASU.PROJECTS = {
       ["Year", "2026"],
       ["Production designer", "Twisha Pal"]
     ],
-    "t": "",
+    "t": "A circular bath sits beneath a square skylight. Beyond the glass, a planted courtyard casts moving shadows across the stone floor. The twin vanity and rain shower face each other across the bath.",
     "l": "",
-    "i": []
+    "drawingPDF": "img/p/kohler-26/courtyard-r1.pdf",
+    "i": [
+      ["kohler-26/sheet-1.png", 3200, 2261, "plan", "B-01 · Dimensioned bathroom floor plan"],
+      ["kohler-26/sheet-6.png", 3200, 2261, "plan", "B-06 · Reflected ceiling plan"],
+      ["kohler-26/sheet-7.png", 3200, 2261, "plan", "C-01 · Corridor floor plan and sections D–D to F–F"],
+      ["kohler-26/sheet-4.png", 3200, 2261, "section", "B-04 · Bathroom sections A–A to C–C"],
+      ["kohler-26/sheet-5.png", 3200, 2261, "elev", "B-05 · Bathroom wall elevations E1–E4"],
+      ["kohler-26/sheet-8.png", 3200, 2261, "elev", "C-02 · Corridor wall elevations E5–E8"],
+      ["kohler-26/sheet-2.png", 3200, 2261, "detail", "B-02 · Steam enclosure glazing and bench section"],
+      ["kohler-26/sheet-3.png", 3200, 2261, "detail", "B-03 · Shower screen and garden glazing"]
+    ]
   },
 
   "dabur": {
