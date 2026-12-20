@@ -360,7 +360,16 @@ window.KASU.PROJECTS = {
     ],
     "t": "",
     "l": "",
-    "i": []
+    "i": [
+      ["dabur/view-1.webp", 2848, 2210, "3d", "Curved vanity and suspended mirror"],
+      ["dabur/view-3.webp", 2848, 2210, "3d", "Bath alcove and circular window"],
+      ["dabur/view-4.webp", 2848, 2210, "3d", "Tub and timber stool"],
+      ["dabur/view-2.webp", 2848, 2208, "3d", "Reverse view of the vanity"],
+      ["dabur/view-7.webp", 2848, 2208, "3d", "Wave partition and pendant"],
+      ["dabur/view-8.webp", 2848, 2210, "3d", "Entrance and vanity"],
+      ["dabur/view-5.webp", 2848, 2210, "axo", "Bathroom set · overhead cutaway"],
+      ["dabur/view-6.webp", 2848, 2210, "axo", "Bathroom set · reverse cutaway"]
+    ]
   },
 
   "hatond-farmhouse": {
