@@ -238,7 +238,14 @@ window.KASU.PROJECTS = {
   "bodo-bathroom": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
   "marina-bay": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
   "indriya-festive": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
-  "nuhome": {"f": [["Year", "2026"]], "t": "", "l": "https://www.youtube.com/watch?v=JW0sIBzRe8s", "i": []},
+  "nuhome": {"f": [["Year", "2026"]], "t": "", "l": "https://www.youtube.com/watch?v=JW0sIBzRe8s", "i": [
+      ["nuhome/scene-49.webp", 1424, 1104, "3d", "Seating group and suspended screen"],
+      ["nuhome/scene-50b.webp", 1672, 941, "3d", "Living room and arched banquette"],
+      ["nuhome/scene-52_1.webp", 1426, 1103, "3d", "Curved sofa and circular wall pieces"],
+      ["nuhome/scene-51_1.webp", 1672, 941, "3d", "Window wall and lounge"],
+      ["nuhome/scene-53.webp", 1424, 1104, "3d", "Timber arch and upholstered alcove"],
+      ["nuhome/scene-50.webp", 1672, 941, "3d", "View through the hanging screen"]
+    ]},
   "dove": {"f": [["Year", "2026"]], "t": "", "l": "https://www.instagram.com/reel/DamysM8O-8Q/", "i": []},
   "coca-cola": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
   "tunnel-set": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
