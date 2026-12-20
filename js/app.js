@@ -850,7 +850,7 @@ function openIndex(group='',query=''){
 $('idxBtn').addEventListener('click',()=>openIndex());$('idx-close').addEventListener('click',()=>setIdx(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&idxOpen)setIdx(false);});
 const pressList=k=>'<div class="covs">'+PRESS[k].map((x,n)=>'<a class="cov'+(n%3===1?' k':n%3===2?' m':'')+'" href="'+x[2]+'" target="_blank" rel="noopener"><span class="cov-i">'+(x[3]?x[3]:'Feature')+'</span><b>'+esc(x[0])+'</b><span class="cov-t">'+esc(x[1])+'</span><span class="cov-r">Read the feature</span></a>').join('')+'</div>';
-const KIND={plan:'Plans',section:'Sections',elev:'Elevations',axo:'Axonometrics','3d':'3D views',built:'Built',site:'On site',detail:'Details',mood:'Moodboard',board:'Presentation boards',ill:'Illustrations'},KORD=['plan','section','elev','axo','3d','built','site','ill','detail','mood','board'];
+const KIND={plan:'Plans',section:'Sections',elev:'Elevations',axo:'Axonometrics','3d':'3D views',built:'Built',site:'On site',detail:'Details',mood:'Moodboard',board:'Presentation boards',ill:'Illustrations',deck:'Design deck'},KORD=['plan','section','elev','axo','3d','built','site','ill','detail','mood','board','deck'];
 const pj=$('pj'),pjS=$('pj-scroll'),lb=$('lb');let pjOpen=false,pjI=-1,lbL=[],lbI=0;
 function pjList(){return WORKS.map((w,i)=>i).filter(i=>matchesWork(WORKS[i]));}
 function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p.i.map(([file,...info])=>[(p.imageBase||'img/p/')+file,...info]),by={};im.forEach((x,n)=>{(by[x[3]]=by[x[3]]||[]).push(n);});
@@ -884,7 +884,11 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
   }
   for(const kind of ks){
     h+=`<section class="pj-sec" id="pj-${kind}"><h3>${KIND[kind]}<small>${by[kind].length}</small></h3>
-      ${gallery(kind)}</section>`;
+      ${gallery(kind)}`;
+    if(kind==='deck' && p.deckPDF){
+      h+=`<p class="pj-fl"><a href="${esc(p.deckPDF)}" target="_blank" rel="noopener">Open design deck (PDF) ↗</a></p>`;
+    }
+    h+='</section>';
   }
   if(drawings.length){
     h+='<section class="pj-sec" id="pj-drawings"><h3>Project drawings</h3>';

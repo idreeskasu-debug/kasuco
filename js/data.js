@@ -13,7 +13,8 @@
              l  YouTube or Instagram link for a film ("" for none)
              moreFilms  optional additional YouTube films as [title, URL] pairs
              i  images, each ["file.webp", width, height, kind, caption]; the files live in img/p/
-                kinds: plan, section, elev, axo, 3d, built, site, ill, detail, mood, board (see KIND in js/app.js)
+                kinds: plan, section, elev, axo, 3d, built, site, ill, detail, mood, board, deck (see KIND in js/app.js)
+             deckPDF  optional PDF of the design deck
              x  optional embedded sub-page (used by Hyderabad Farmhouse), xn its caption
    PRESS     Magazine features by slug, each [publication, title, link, date]
 */
@@ -266,7 +267,20 @@ window.KASU.PROJECTS = {
   "ajio": {"f": [["Year", "2026"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
   "lux": {"f": [["Year", "2026"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
   "coke": {"f": [["Year", "2026"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
-  "tata-sierra": {"f": [["Year", "2026"], ["Scope", "Set construction"]], "t": "", "l": "https://www.youtube.com/watch?v=WQCzF13rGgI", "i": []},
+  "tata-sierra": {
+    "f": [["Year", "2026"], ["Scope", "Set construction"]],
+    "t": "",
+    "l": "https://www.youtube.com/watch?v=WQCzF13rGgI",
+    "deckPDF": "img/p/tata-sierra/design-deck.pdf",
+    "i": [
+      ["tata-sierra/final.webp", 1672, 941, "deck", "Final design · Backlit frame and angular walls in white light"],
+      ["tata-sierra/amber.webp", 1672, 941, "deck", "Amber · Diagonal sunlight across a fluted wall"],
+      ["tata-sierra/cobalt.webp", 1672, 941, "deck", "Cobalt · Backlit colonnade and wet floor"],
+      ["tata-sierra/crimson.webp", 1672, 941, "deck", "Crimson · Red light strips reflected in the bodywork"],
+      ["tata-sierra/silver.webp", 1672, 941, "deck", "Silver · Sunlight through the slatted roof"],
+      ["tata-sierra/white.webp", 1672, 941, "deck", "White · Stepped walls and a polished turntable"]
+    ]
+  },
   "google": {"f": [["Year", "2026"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
   "hinge": {"f": [["Year", "2026"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
   "ixigo": {"f": [["Year", "2026"], ["Scope", "3D visualisation and set drawings"]], "t": "", "l": "https://www.youtube.com/watch?v=QJ-O9gvWv-k", "i": []},
