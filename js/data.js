@@ -34,7 +34,7 @@ window.KASU.WORKS = [
 [2026, "Plasto Bathware · Taapsee Pannu", "s", "", "vid", "plasto", "Plasto"],
 [2026, "Bodo Bathroom", "u", "", "ply", "bodo-bathroom"],
 [2026, "Marina Bay", "u", "", "ply", "marina-bay"],
-[2026, "Indriya Festive", "u", "", "ply", "indriya-festive"],
+[2026, "Indriya Festive", "s", "", "vid", "indriya-festive"],
 [2026, "Art woven into every space", "s", "", "vid", "nuhome", "Nu Home"],
 [2026, "Dove", "s", "", "vid", "dove"],
 [2026, "Coca Cola", "u", "", "ply", "coca-cola"],
@@ -238,7 +238,7 @@ window.KASU.PROJECTS = {
   "plasto": {"f": [["Year", "2026"]], "t": "", "l": "https://www.youtube.com/watch?v=25q4uxjsgCU", "i": []},
   "bodo-bathroom": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
   "marina-bay": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
-  "indriya-festive": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
+  "indriya-festive": {"f":[["Year","2026"]],"t":"","l":"https://www.youtube.com/watch?v=aE9aURmKwSY","i":[["indriya/dining-room.webp",1672,941,"3d","Living room looking towards the dining table"],["indriya/arcade.webp",1672,941,"3d","Living room and arched gallery"],["indriya/french-doors.webp",1672,941,"3d","Dining table from the kitchen island"],["indriya/kitchen.webp",1672,941,"3d","Kitchen seen from the dining room"]]},
   "nuhome": {"f": [["Year", "2026"]], "t": "", "l": "https://www.youtube.com/watch?v=JW0sIBzRe8s", "i": [
       ["nuhome/scene-49.webp", 1424, 1104, "3d", "Seating group and suspended screen"],
       ["nuhome/scene-50b.webp", 1672, 941, "3d", "Living room and arched banquette"],
