@@ -93,6 +93,7 @@ canvas#cell,canvas#gl{position:fixed;z-index:0;display:block;pointer-events:none
 .pj-head h2{font:300 clamp(26px,4vw,46px)/1.15 var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0;text-wrap:balance}
 .pj-title{padding:22px 0 10px}
 .pj-title .pj-k{margin-bottom:8px;line-height:1.45;letter-spacing:.12em}
+.pj-film-title{margin:5px 0 0;font:400 clamp(14px,1.35vw,18px)/1.35 var(--display);color:var(--muted);max-width:70ch;text-wrap:pretty;overflow-wrap:anywhere}
 .pj-title h2{font:300 clamp(23px,3.1vw,39px)/1.13 var(--display);margin:0;max-width:52ch;overflow-wrap:anywhere;text-wrap:balance}
 #pj-credits dl{display:flex;flex-wrap:wrap;gap:7px 26px;margin:0;padding-top:12px;border-top:1px solid var(--faint)}
 #pj-credits dl div{display:flex;align-items:baseline;gap:7px;min-width:0}

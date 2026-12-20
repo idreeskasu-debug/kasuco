@@ -861,8 +861,9 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
   if(PRESS[w[5]])tabs.push(['press','Press']);
   if(yt)tabs.push(['film','Film']);
   let h=`<header class="pj-title">
-    <p class="pj-k">${[G[w[2]],year,w[6]].filter(Boolean).map(x=>esc(String(x))).join(' · ')}</p>
-    <h2>${esc(w[1])}</h2></header>`;
+    <p class="pj-k">${[G[w[2]],year].filter(Boolean).map(x=>esc(String(x))).join(' · ')}</p>
+    <h2>${esc(indexName(w))}</h2>
+    ${w[6]?'<p class="pj-film-title">'+esc(w[1])+'</p>':''}</header>`;
   if(tabs.length>1)h+='<nav id="pj-tabs" aria-label="Project sections">'+tabs.map(([k,label,n])=>
     `<button type="button" data-k="${k}">${label}${n?'<sup>'+n+'</sup>':''}</button>`).join('')+'</nav>';
   if(p.x)h+='<div class="pj-film pj-live"><iframe src="'+p.x+'" title="'+esc(w[1])+', animated presentation" allow="fullscreen" allowfullscreen></iframe></div><p class="pj-fl">'+esc(p.xn||'')+'</p>';
@@ -903,7 +904,7 @@ function openProj(i){const w=WORKS[i],p=PROJ[w[5]];if(!p)return;pjI=i;const im=p
       </div><p class="pj-fl"><a href="${esc(p.l)}" target="_blank" rel="noopener">Open on YouTube</a></p></section>`;
   }
   const L=pjList(),at=L.indexOf(i),pv=L[(at-1+L.length)%L.length],nx=L[(at+1)%L.length];
-  if(L.length>1)h+='<nav class="pj-nav" aria-label="More projects"><button type="button" data-go="'+pv+'"><small>Previous</small>'+esc(WORKS[pv][1])+'</button><button type="button" data-go="'+nx+'"><small>Next</small>'+esc(WORKS[nx][1])+'</button></nav>';
+  if(L.length>1)h+='<nav class="pj-nav" aria-label="More projects"><button type="button" data-go="'+pv+'"><small>Previous</small>'+esc(indexName(WORKS[pv]))+'</button><button type="button" data-go="'+nx+'"><small>Next</small>'+esc(indexName(WORKS[nx]))+'</button></nav>';
   pjS.innerHTML=h;pjS.scrollTop=0;lbL=im.map(x=>x);pjOpen=true;pj.classList.add('on');pj.setAttribute('aria-hidden','false');$('pj-back').focus();}
 function closeProj(home){if(abOpen){abOpen=false;pjOpen=false;pj.classList.remove('on');pj.setAttribute('aria-hidden','true');$('pj-back').textContent='Index';if(home||!idxOpen){if(idxOpen)setIdx(false);else{start();$('abBtn').focus();}}return;}pjOpen=false;pjS.querySelectorAll('iframe').forEach(f=>f.remove());pj.classList.remove('on');pj.setAttribute('aria-hidden','true');if(home)setIdx(false);else{const li=idxBody.querySelector('li[data-i="'+pjI+'"]');if(li)li.focus();}}
 function lbShow(n){lbI=(n+lbL.length)%lbL.length;const x=lbL[lbI];$('lb-img').src=x[0];$('lb-img').alt=x[4]||WORKS[pjI][1];$('lb-cap').textContent=x[4]||'';$('lb-n').textContent=(lbI+1)+' / '+lbL.length+' · '+KIND[x[3]];lb.classList.add('on');}
