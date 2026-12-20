@@ -244,7 +244,14 @@ window.KASU.PROJECTS = {
       ["nuhome/scene-52_1.webp", 1426, 1103, "3d", "Curved sofa and circular wall pieces"],
       ["nuhome/scene-51_1.webp", 1672, 941, "3d", "Window wall and lounge"],
       ["nuhome/scene-53.webp", 1424, 1104, "3d", "Timber arch and upholstered alcove"],
-      ["nuhome/scene-50-r2.webp", 1672, 941, "3d", "View through the hanging screen"]
+      ["nuhome/scene-50-r2.webp", 1672, 941, "3d", "View through the hanging screen"],
+      ["nuhome/living-01.webp", 2200, 1706, "3d", "Living room with striped lounge chairs"],
+      ["nuhome/bedroom-01a.webp", 2200, 1702, "3d", "Bedroom 01 · Navy bedding and timber panelling"],
+      ["nuhome/bedroom-02c.webp", 2200, 1702, "3d", "Bedroom 02 · Bed and upholstered bench"],
+      ["nuhome/bedroom-02a.webp", 2200, 1702, "3d", "Bedroom 02 · Landscape panels"],
+      ["nuhome/bedroom-02b.webp", 2200, 1702, "3d", "Bedroom 02 · Mirror and marble plinth"],
+      ["nuhome/bathroom-01.webp", 2200, 1702, "3d", "Bathroom · Pedestal basin and arched mirror"],
+      ["nuhome/bathroom-02.webp", 2200, 2200, "3d", "Bathroom · Red tiled alcove"]
     ]},
   "dove": {"f": [["Year", "2026"]], "t": "", "l": "https://www.instagram.com/reel/DamysM8O-8Q/", "i": []},
   "coca-cola": {"f": [["Year", "2026"]], "t": "", "l": "", "i": []},
