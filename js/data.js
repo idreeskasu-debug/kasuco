@@ -281,7 +281,7 @@ window.KASU.PROJECTS = {
       ["tata-sierra/white.webp", 1672, 941, "deck", "White · Stepped walls and a polished turntable"]
     ]
   },
-  "google": {"f": [["Year", "2026"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
+  "google": {"f":[["Year","2026"],["Scope","Set design"]],"t":"","l":"","i":[["google/living-courtyard.webp",1672,941,"3d","Living room facing the open courtyard"],["google/dining-courtyard.webp",1672,941,"3d","Courtyard through the dining room windows"],["google/living-window.webp",1672,941,"3d","Seating area and garden steps"],["google/dining.webp",1672,941,"3d","Dining room from the living room"],["google/bedroom.webp",1672,941,"3d","Bedroom with a view through to the dining room"]]},
   "hinge": {"f": [["Year", "2026"], ["Scope", "Set design"]], "t": "", "l": "", "i": []},
   "ixigo": {"f": [["Year", "2026"], ["Scope", "3D visualisation and set drawings"]], "t": "", "l": "https://www.youtube.com/watch?v=QJ-O9gvWv-k", "i": []},
   "del-monte": {"f": [["Year", "2025"], ["Scope", "Set design"]], "t": "", "l": "https://www.youtube.com/watch?v=e31zbpvpkLs", "i": []},
